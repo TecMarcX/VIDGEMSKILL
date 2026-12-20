@@ -14,11 +14,13 @@ El TXT contiene la misma skill en texto plano. El ZIP incluye el Markdown, este 
 
 ```text
 TEMA: Por qué las sombras cambian de tamaño durante el día
-DURACION: 45s
+DURACION: 40s a más
 MOOD: documental
 ENFOQUE: patio de una escuela
 EXTRAS: compara la sombra de una misma persona al mediodía y al atardecer
 ```
+
+Pon tu duración preferida en segundos y añade «a más» si quieres darle margen. Con `40s a más`, Gemini apunta a unos 40 segundos y puede alargar el video si hace falta para terminar la narración y cerrar bien la última toma.
 
 Con el tema basta. Si no pones duración, la skill apunta a 60 segundos. También puedes contarle a Gemini lo que quieres en líneas separadas, sin etiquetas. Para un tutorial, adjunta las capturas o los clips e indica qué pasos quieres mostrar.
 
@@ -61,7 +63,7 @@ Para hacer esta skill usé **Gemini Carbon en alto**, **Claude** y un poco de **
 VIDGEMSKILL helps you make striking vertical videos with **Gemini Helium, including the free version**. It was developed with Gemini Carbon on High, Claude, and a bit of ChatGPT Astra.
 
 1. [Download VIDGEMSKILL.md](https://github.com/TecMarcX/VIDGEMSKILL/blob/main/VIDGEMSKILL.md) using the download button next to **Raw**. Attach it in Gemini or paste the Markdown into the conversation.
-2. Tell Gemini to follow it. Give it a topic, desired length, tone and any extra context. Add your own screenshots or screen recordings for a walkthrough. To request English narration, add `EXTRAS: Use English narration`.
+2. Tell Gemini to follow it. Give it a topic, desired length, tone and any extra context. For a flexible target, try `DURACION: 40s or longer` so the narration and ending have room. Add your own screenshots or screen recordings for a walkthrough. To request English narration, add `EXTRAS: Use English narration`.
 3. Rendering requires a code-enabled session with the tools listed above. The intended outputs are a vertical MP4 and its editable source project.
 
 Found a problem? Open an [issue](https://github.com/TecMarcX/VIDGEMSKILL/issues/new) in your language. Include the skill version, the prompt you can share, the timestamp, and what you expected to see.
