@@ -2,7 +2,9 @@
 
 Una skill para crear **videos verticales sorprendentes con Gemini Helium, incluso en su versión gratis**. La hice para sacar partido de la opción más básica de Gemini y pasar de una idea a una historia animada en 2D o a un tutorial con tus propias capturas. Por el ritmo del montaje y el detalle de la animación, el resultado me recuerda a Claude.
 
-[Descargar la skill](https://github.com/TecMarcX/VIDGEMSKILL/blob/main/VIDGEMSKILL.md) · [Versiones](https://github.com/TecMarcX/VIDGEMSKILL/releases) · [Reportar un problema](https://github.com/TecMarcX/VIDGEMSKILL/issues/new) · [English](#quick-start-in-english)
+[Markdown (.md)](VIDGEMSKILL.md) · [Texto (.txt)](https://github.com/TecMarcX/VIDGEMSKILL/blob/main/VIDGEMSKILL.txt) · [Descargar ZIP](https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/heads/main/VIDGEMSKILL-v0.0.1.zip) · [Versiones](https://github.com/TecMarcX/VIDGEMSKILL/releases) · [Reportar un problema](https://github.com/TecMarcX/VIDGEMSKILL/issues/new) · [English](#quick-start-in-english)
+
+El TXT contiene la misma skill en texto plano. El ZIP incluye el Markdown, este README y la licencia.
 
 ## Cómo usarla en Gemini
 
