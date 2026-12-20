@@ -2,7 +2,7 @@
 
 Una skill para crear **videos verticales sorprendentes con Gemini Helium, incluso en su versión gratis**. La hice para sacar partido de la opción más básica de Gemini y pasar de una idea a una historia animada en 2D o a un tutorial con tus propias capturas. Por el ritmo del montaje y el detalle de la animación, el resultado me recuerda a Claude.
 
-[Descargar la skill](https://github.com/MarcoAF02X/VIDGEMSKILL/blob/main/VIDGEMSKILL.md) · [Versiones](https://github.com/MarcoAF02X/VIDGEMSKILL/releases) · [Reportar un problema](https://github.com/MarcoAF02X/VIDGEMSKILL/issues/new) · [English](#quick-start-in-english)
+[Descargar la skill](https://github.com/TecMarcX/VIDGEMSKILL/blob/main/VIDGEMSKILL.md) · [Versiones](https://github.com/TecMarcX/VIDGEMSKILL/releases) · [Reportar un problema](https://github.com/TecMarcX/VIDGEMSKILL/issues/new) · [English](#quick-start-in-english)
 
 ## Cómo usarla en Gemini
 
@@ -36,7 +36,7 @@ Para sacar el MP4 necesitas una sesión que pueda ejecutar código, manejar arch
 
 ## Si el video sale raro
 
-Si se adelantó un texto, se marcó el botón equivocado o se cortó la voz al final, cuéntame qué pasó en [Issues](https://github.com/MarcoAF02X/VIDGEMSKILL/issues). Puedes abrir un reporte o comentar en uno que ya describa el mismo fallo, en el idioma que prefieras. Con estos datos me ayudas a encontrar qué instrucción conviene ajustar.
+Si se adelantó un texto, se marcó el botón equivocado o se cortó la voz al final, cuéntame qué pasó en [Issues](https://github.com/TecMarcX/VIDGEMSKILL/issues). Puedes abrir un reporte o comentar en uno que ya describa el mismo fallo, en el idioma que prefieras. Con estos datos me ayudas a encontrar qué instrucción conviene ajustar.
 
 - La versión de la skill o el enlace a la revisión que usaste, y el modelo o entorno de Gemini.
 - El tema o fragmento del prompt, la duración y el segundo en que aparece el fallo.
@@ -44,9 +44,9 @@ Si se adelantó un texto, se marcó el botón equivocado o se cortó la voz al f
 
 ## Versiones y licencia
 
-La primera versión es [v0.0.1](https://github.com/MarcoAF02X/VIDGEMSKILL/releases/tag/v0.0.1). Para citarla o repetir una prueba, usa el [archivo de esa versión](https://github.com/MarcoAF02X/VIDGEMSKILL/blob/v0.0.1/VIDGEMSKILL.md). La descarga de arriba apunta a la versión actual de `main`.
+La primera versión es [v0.0.1](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.1). Para citarla o repetir una prueba, usa el [archivo de esa versión](https://github.com/TecMarcX/VIDGEMSKILL/blob/v0.0.1/VIDGEMSKILL.md). La descarga de arriba apunta a la versión actual de `main`.
 
-La skill y el README se publican bajo [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](LICENSE). Puedes compartirlos y adaptarlos, también para uso comercial, si das crédito a **MarcoAF02X**, enlazas la licencia e indicas qué cambiaste. Para citar la versión original puedes usar «VIDGEMSKILL v0.0.1, de MarcoAF02X, CC BY 4.0» con los enlaces al archivo y a la licencia.
+La skill y el README se publican bajo [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](LICENSE). Puedes compartirlos y adaptarlos, también para uso comercial, si das crédito a **TecMarcX** (antes MarcoAF02X), enlazas la licencia e indicas qué cambiaste. Para citar la versión original puedes usar «VIDGEMSKILL v0.0.1, de TecMarcX, CC BY 4.0» con los enlaces al archivo y a la licencia.
 
 Gemini, Remotion, HyperFrames y los recursos que uses en tu proyecto se rigen por sus propios términos y licencias. Revisa esos permisos antes de publicar un video y guarda las atribuciones en `FUENTES.md`.
 
@@ -58,8 +58,8 @@ Para hacer esta skill usé **Gemini Carbon en alto**, **Claude** y un poco de **
 
 VIDGEMSKILL helps you make striking vertical videos with **Gemini Helium, including the free version**. It was developed with Gemini Carbon on High, Claude, and a bit of ChatGPT Astra.
 
-1. [Download VIDGEMSKILL.md](https://github.com/MarcoAF02X/VIDGEMSKILL/blob/main/VIDGEMSKILL.md) using the download button next to **Raw**. Attach it in Gemini or paste the Markdown into the conversation.
+1. [Download VIDGEMSKILL.md](https://github.com/TecMarcX/VIDGEMSKILL/blob/main/VIDGEMSKILL.md) using the download button next to **Raw**. Attach it in Gemini or paste the Markdown into the conversation.
 2. Tell Gemini to follow it. Give it a topic, desired length, tone and any extra context. Add your own screenshots or screen recordings for a walkthrough. To request English narration, add `EXTRAS: Use English narration`.
 3. Rendering requires a code-enabled session with the tools listed above. The intended outputs are a vertical MP4 and its editable source project.
 
-Found a problem? Open an [issue](https://github.com/MarcoAF02X/VIDGEMSKILL/issues/new) in your language. Include the skill version, the prompt you can share, the timestamp, and what you expected to see.
+Found a problem? Open an [issue](https://github.com/TecMarcX/VIDGEMSKILL/issues/new) in your language. Include the skill version, the prompt you can share, the timestamp, and what you expected to see.
