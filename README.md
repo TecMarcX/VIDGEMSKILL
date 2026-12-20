@@ -1,6 +1,6 @@
 # VIDGEMSKILL
 
-Una skill para crear videos verticales con Gemini. La hice para contar historias con animación 2D y para armar tutoriales a partir de capturas o grabaciones de pantalla.
+Una skill para crear **videos verticales sorprendentes con Gemini Helium, incluso en su versión gratis**. La hice para sacar partido de la opción más básica de Gemini y pasar de una idea a una historia animada en 2D o a un tutorial con tus propias capturas. Por el ritmo del montaje y el detalle de la animación, el resultado me recuerda a Cloud.
 
 [Descargar la skill](https://github.com/MarcoAF02X/VIDGEMSKILL/blob/main/VIDGEMSKILL.md) · [Versiones](https://github.com/MarcoAF02X/VIDGEMSKILL/releases) · [Reportar un problema](https://github.com/MarcoAF02X/VIDGEMSKILL/issues/new) · [English](#quick-start-in-english)
 
@@ -22,11 +22,15 @@ Con el tema basta. Si no pones duración, la skill apunta a 60 segundos. Tambié
 
 En [Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/commands.md#L523-L538), guarda el archivo en tu carpeta de trabajo y empieza el mensaje con `@VIDGEMSKILL.md` seguido de tu pedido.
 
-## Qué hace la skill
+## Qué puedes hacer con la skill
 
-La locución marca el ritmo. La skill le pide a Gemini que tome el tiempo de cada palabra para saber cuándo destacar texto, mover un objeto o lanzar un efecto de sonido. Si usas capturas, también le pide medir la posición de cada botón para que el resaltado siga en su sitio al acercar la cámara.
-
-El video va en vertical a **1080 × 1920** y el cierre enlaza con el inicio tanto en la voz como en la imagen. Antes de exportar, la skill pide revisar los tiempos de todo el video y comprobar fotogramas del principio, la mitad y el final. La entrega prevista es el MP4 y el proyecto editable, con las fuentes y licencias de los recursos en `FUENTES.md`.
+- **Empezar con una idea.** Dale un tema y deja que Gemini arme la pieza. También puedes elegir cuánto dura, cómo suena y dónde transcurre.
+- **Contar la historia con animación 2D.** La skill pide escenarios hechos para cada plano, movimiento de cámara con profundidad y mapas con contornos reales cuando el tema lo necesita.
+- **Hacer que voz, imagen y sonido caigan juntos.** La locución marca el ritmo. Los textos de énfasis, las acciones y los efectos entran en el momento de la palabra que los dispara.
+- **Mostrar dónde hacer clic.** Si adjuntas capturas o grabaciones para un tutorial, el resaltado se apoya en las coordenadas del botón para seguirlo aunque la cámara se acerque.
+- **Hacer que el video vuelva a empezar con naturalidad.** La última frase enlaza con la primera y la imagen final conecta con la inicial.
+- **Detectar los fallos antes de exportar.** La skill pide revisar la sincronía de todo el metraje y mirar fotogramas del principio, la mitad y el final.
+- **Quedarte con el proyecto.** La entrega prevista es un MP4 vertical de **1080 × 1920** y el proyecto editable, con referencias y licencias de los recursos en `FUENTES.md`.
 
 Para sacar el MP4 necesitas una sesión que pueda ejecutar código, manejar archivos y usar Remotion, HyperFrames, Python y FFmpeg. La música nativa de Gemini es opcional. Si tu sesión permite armar el proyecto pero no exportar el video, la skill pide el proyecto y el comando de render.
 
@@ -46,7 +50,13 @@ La skill y el README se publican bajo [Creative Commons Atribución 4.0 Internac
 
 Gemini, Remotion, HyperFrames y los recursos que uses en tu proyecto se rigen por sus propios términos y licencias. Revisa esos permisos antes de publicar un video y guarda las atribuciones en `FUENTES.md`.
 
+## Cómo hice la skill
+
+Para hacer esta skill usé **Gemini Carbon en alto**, **Cloud** y un poco de **ChatGPT Astra**.
+
 ## Quick start in English
+
+VIDGEMSKILL helps you make striking vertical videos with **Gemini Helium, including the free version**. It was developed with Gemini Carbon on High, Cloud, and a bit of ChatGPT Astra.
 
 1. [Download VIDGEMSKILL.md](https://github.com/MarcoAF02X/VIDGEMSKILL/blob/main/VIDGEMSKILL.md) using the download button next to **Raw**. Attach it in Gemini or paste the Markdown into the conversation.
 2. Tell Gemini to follow it. Give it a topic, desired length, tone and any extra context. Add your own screenshots or screen recordings for a walkthrough. To request English narration, add `EXTRAS: Use English narration`.
