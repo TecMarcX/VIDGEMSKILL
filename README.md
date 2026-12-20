@@ -2,7 +2,7 @@
 
 Una skill para crear **videos verticales sorprendentes con Gemini Helium, incluso en su versión gratis**. La hice para sacar partido de la opción más básica de Gemini y pasar de una idea a una historia animada en 2D o a un tutorial con tus propias capturas. Por el ritmo del montaje y el detalle de la animación, el resultado me recuerda a Claude.
 
-[Markdown (.md)](VIDGEMSKILL.md) · [Texto (.txt)](https://github.com/TecMarcX/VIDGEMSKILL/blob/main/VIDGEMSKILL.txt) · [Descargar ZIP](https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/heads/main/VIDGEMSKILL-v0.0.1.zip) · [Versiones](https://github.com/TecMarcX/VIDGEMSKILL/releases) · [Reportar un problema](https://github.com/TecMarcX/VIDGEMSKILL/issues/new) · [English](#quick-start-in-english)
+[Markdown (.md)](VIDGEMSKILL.md) · [Texto (.txt)](VIDGEMSKILL.txt) · [Descargar ZIP](https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/heads/main/VIDGEMSKILL-v0.0.2.zip) · [Versión v0.0.2](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.2) · [Reportar un problema](https://github.com/TecMarcX/VIDGEMSKILL/issues/new) · [English](#quick-start-in-english)
 
 El TXT contiene la misma skill en texto plano. El ZIP incluye el Markdown, este README, la licencia y una [página HTML](index.html) con un botón de descarga. Si te falla la descarga directa del Markdown, extrae el ZIP y abre `index.html` en tu navegador.
 
@@ -16,8 +16,8 @@ El TXT contiene la misma skill en texto plano. El ZIP incluye el Markdown, este 
 TEMA: Por qué las sombras cambian de tamaño durante el día
 DURACION: 40s a más
 MOOD: documental
-ENFOQUE: patio de una escuela
-EXTRAS: compara la sombra de una misma persona al mediodía y al atardecer
+ENFOQUE: dos estudiantes comparan sus sombras en el patio al mediodía y al atardecer
+EXTRAS: personajes y fluidez
 ```
 
 Pon tu duración preferida en segundos y añade «a más» si quieres darle margen. Con `40s a más`, Gemini apunta a unos 40 segundos y puede alargar el video si hace falta para terminar la narración y cerrar bien la última toma.
@@ -25,6 +25,12 @@ Pon tu duración preferida en segundos y añade «a más» si quieres darle marg
 Con el tema basta. Si no pones duración, la skill apunta a 60 segundos. También puedes contarle a Gemini lo que quieres en líneas separadas, sin etiquetas. Para un tutorial, adjunta las capturas o los clips e indica qué pasos quieres mostrar.
 
 En [Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/commands.md#L523-L538), guarda el archivo en tu carpeta de trabajo y empieza el mensaje con `@VIDGEMSKILL.md` seguido de tu pedido.
+
+## Qué trae la v0.0.2
+
+- Con `EXTRAS: personajes y fluidez`, la skill pide encuadres más cercanos, poses intermedias y movimientos de las articulaciones más cuidados. Si hay diálogo, cada voz mueve la boca de su propio personaje.
+- Las referencias visuales sirven para dibujar objetos, productos y planetas reconocibles. La skill añade indicaciones para mostrar capas, reflejos y lupas con aumento real.
+- La revisión previa al render incluye el reparto de voces, la fluidez, la continuidad y la calidad de los objetos. Si un tramo falla, la skill pide corregirlo y volver a revisarlo.
 
 ## Qué puedes hacer con la skill
 
@@ -48,9 +54,9 @@ Si se adelantó un texto, se marcó el botón equivocado o se cortó la voz al f
 
 ## Versiones y licencia
 
-La primera versión es [v0.0.1](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.1). Para citarla o repetir una prueba, usa el [archivo de esa versión](https://github.com/TecMarcX/VIDGEMSKILL/blob/v0.0.1/VIDGEMSKILL.md). La descarga de arriba apunta a la versión actual de `main`.
+La versión actual es [v0.0.2](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.2). Para citarla o repetir una prueba, usa el [archivo de esa versión](https://github.com/TecMarcX/VIDGEMSKILL/blob/v0.0.2/VIDGEMSKILL.md). La [v0.0.1](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.1) sigue disponible en [Releases](https://github.com/TecMarcX/VIDGEMSKILL/releases).
 
-La skill y el README se publican bajo [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](LICENSE). Puedes compartirlos y adaptarlos, también para uso comercial, si das crédito a **TecMarcX** (antes MarcoAF02X), enlazas la licencia e indicas qué cambiaste. Para citar la versión original puedes usar «VIDGEMSKILL v0.0.1, de TecMarcX, CC BY 4.0» con los enlaces al archivo y a la licencia.
+La skill y el README se publican bajo [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](LICENSE). Puedes compartirlos y adaptarlos, también para uso comercial, si das crédito a **TecMarcX** (antes MarcoAF02X), enlazas la licencia e indicas qué cambiaste. Para citar esta versión puedes usar «VIDGEMSKILL v0.0.2, de TecMarcX, CC BY 4.0» con los enlaces al archivo y a la licencia.
 
 Gemini, Remotion, HyperFrames y los recursos que uses en tu proyecto se rigen por sus propios términos y licencias. Revisa esos permisos antes de publicar un video y guarda las atribuciones en `FUENTES.md`.
 
