@@ -1,6 +1,6 @@
 # VIDGEMSKILL
 
-Una skill para crear **videos verticales sorprendentes con Gemini Helium, incluso en su versión gratis**. La hice para sacar partido de la opción más básica de Gemini y pasar de una idea a una historia animada en 2D o a un tutorial con tus propias capturas. Por el ritmo del montaje y el detalle de la animación, el resultado me recuerda a Cloud.
+Una skill para crear **videos verticales sorprendentes con Gemini Helium, incluso en su versión gratis**. La hice para sacar partido de la opción más básica de Gemini y pasar de una idea a una historia animada en 2D o a un tutorial con tus propias capturas. Por el ritmo del montaje y el detalle de la animación, el resultado me recuerda a Claude.
 
 [Descargar la skill](https://github.com/MarcoAF02X/VIDGEMSKILL/blob/main/VIDGEMSKILL.md) · [Versiones](https://github.com/MarcoAF02X/VIDGEMSKILL/releases) · [Reportar un problema](https://github.com/MarcoAF02X/VIDGEMSKILL/issues/new) · [English](#quick-start-in-english)
 
@@ -52,11 +52,11 @@ Gemini, Remotion, HyperFrames y los recursos que uses en tu proyecto se rigen po
 
 ## Cómo hice la skill
 
-Para hacer esta skill usé **Gemini Carbon en alto**, **Cloud** y un poco de **ChatGPT Astra**.
+Para hacer esta skill usé **Gemini Carbon en alto**, **Claude** y un poco de **ChatGPT Astra**.
 
 ## Quick start in English
 
-VIDGEMSKILL helps you make striking vertical videos with **Gemini Helium, including the free version**. It was developed with Gemini Carbon on High, Cloud, and a bit of ChatGPT Astra.
+VIDGEMSKILL helps you make striking vertical videos with **Gemini Helium, including the free version**. It was developed with Gemini Carbon on High, Claude, and a bit of ChatGPT Astra.
 
 1. [Download VIDGEMSKILL.md](https://github.com/MarcoAF02X/VIDGEMSKILL/blob/main/VIDGEMSKILL.md) using the download button next to **Raw**. Attach it in Gemini or paste the Markdown into the conversation.
 2. Tell Gemini to follow it. Give it a topic, desired length, tone and any extra context. Add your own screenshots or screen recordings for a walkthrough. To request English narration, add `EXTRAS: Use English narration`.
