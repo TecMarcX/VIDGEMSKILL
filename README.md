@@ -4,7 +4,7 @@ Una skill para crear **videos verticales sorprendentes con Gemini Helium, inclus
 
 [Markdown (.md)](VIDGEMSKILL.md) · [Texto (.txt)](https://github.com/TecMarcX/VIDGEMSKILL/blob/main/VIDGEMSKILL.txt) · [Descargar ZIP](https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/heads/main/VIDGEMSKILL-v0.0.1.zip) · [Versiones](https://github.com/TecMarcX/VIDGEMSKILL/releases) · [Reportar un problema](https://github.com/TecMarcX/VIDGEMSKILL/issues/new) · [English](#quick-start-in-english)
 
-El TXT contiene la misma skill en texto plano. El ZIP incluye el Markdown, este README y la licencia.
+El TXT contiene la misma skill en texto plano. El ZIP incluye el Markdown, este README, la licencia y una [página HTML](index.html) con un botón de descarga. Si te falla la descarga directa del Markdown, extrae el ZIP y abre `index.html` en tu navegador.
 
 ## Cómo usarla en Gemini
 

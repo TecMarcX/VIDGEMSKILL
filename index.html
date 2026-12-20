@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Descarga VIDGEMSKILL.md, una skill de TecMarcX para crear videos verticales con Gemini Helium, incluso en su versión gratis.">
+  <meta name="theme-color" content="#f7f4ec">
+  <title>Descargar VIDGEMSKILL · TecMarcX</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f7f4ec;
+      --ink: #17211c;
+      --muted: #4f584e;
+      --line: #d5d9cd;
+      --green: #204a37;
+      --lime: #e1fb98;
+      font-family: system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      color: var(--ink);
+      background: var(--background);
+    }
+
+    a { color: inherit; }
+
+    a:focus-visible {
+      outline: 3px solid #215eb2;
+      outline-offset: 5px;
+    }
+
+    .wrap {
+      width: min(100% - 2.75rem, 68rem);
+      margin-inline: auto;
+    }
+
+    header, footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .75rem 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    header {
+      min-height: 5rem;
+      border-bottom: 1px solid var(--line);
+      font-size: .95rem;
+    }
+
+    header strong { letter-spacing: -.025em; }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 1fr);
+      align-items: center;
+      gap: clamp(2rem, 7vw, 6rem);
+      padding-block: clamp(3rem, 12vw, 8rem);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.45rem, 6.5vw, 6rem);
+      line-height: .96;
+      letter-spacing: -.08em;
+      overflow-wrap: anywhere;
+    }
+
+    .intro {
+      max-width: 30rem;
+      margin-block: 1.4rem 1.8rem;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2.1vw, 1.25rem);
+      line-height: 1.55;
+    }
+
+    .download {
+      display: inline-flex;
+      align-items: center;
+      gap: .75rem;
+      min-height: 3.5rem;
+      padding: .8rem 1.25rem;
+      border: 1px solid var(--green);
+      border-radius: .65rem;
+      background: var(--green);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .download:hover { background: #153627; }
+    .download span { color: var(--lime); }
+
+    .instructions {
+      margin: .95rem 0 0;
+      color: var(--muted);
+      font-size: .95rem;
+      line-height: 1.5;
+    }
+
+    .sample {
+      min-width: 0;
+      margin: 0;
+      padding: clamp(1.25rem, 4vw, 2.1rem);
+      border-radius: 1rem;
+      background: var(--lime);
+      box-shadow: .4rem .4rem 0 var(--green);
+    }
+
+    .sample figcaption {
+      padding-bottom: .9rem;
+      border-bottom: 1px solid #94ac56;
+      font-weight: 700;
+    }
+
+    pre {
+      margin: 1rem 0 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: .9rem;
+      line-height: 1.7;
+    }
+
+    footer {
+      padding-block: 1.25rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    @media (max-width: 48rem) {
+      main { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <strong>TecMarcX</strong>
+    <a href="https://github.com/TecMarcX/VIDGEMSKILL">Ver repositorio</a>
+  </header>
+  <main class="wrap">
+    <section aria-labelledby="titulo">
+      <h1 id="titulo">VIDGEMSKILL</h1>
+      <p class="intro">Crea videos verticales animados o tutoriales con tus capturas en Gemini Helium, incluso en su versión gratis.</p>
+      <a class="download" href="./VIDGEMSKILL.md" download="VIDGEMSKILL.md">
+        <span aria-hidden="true">↓</span> Descargar VIDGEMSKILL.md
+      </a>
+      <p class="instructions">Adjunta el archivo en Gemini y cuéntale qué video quieres. <a href="https://github.com/TecMarcX/VIDGEMSKILL#cómo-usarla-en-gemini">Ver instrucciones</a></p>
+    </section>
+    <figure class="sample">
+      <figcaption>Prueba con una idea</figcaption>
+      <pre><code>TEMA: Por qué cambian las sombras
+DURACION: 40s a más
+MOOD: documental</code></pre>
+    </figure>
+  </main>
+  <footer class="wrap">
+    <a href="https://github.com/TecMarcX/VIDGEMSKILL/blob/main/LICENSE">Licencia CC BY 4.0</a>
+    <a href="https://github.com/TecMarcX/VIDGEMSKILL/issues">Reportar un problema</a>
+  </footer>
+</body>
+</html>
