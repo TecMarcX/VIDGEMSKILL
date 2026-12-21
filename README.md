@@ -2,7 +2,7 @@
 
 Una skill para crear **videos verticales sorprendentes con Gemini Helium, incluso en su versión gratis**. La hice para sacar partido de la opción más básica de Gemini y pasar de una idea a una historia animada en 2D o a un tutorial con tus propias capturas. Por el ritmo del montaje y el detalle de la animación, el resultado me recuerda a Claude.
 
-[Markdown (.md)](VIDGEMSKILL.md) · [Texto (.txt)](VIDGEMSKILL.txt) · [Descargar ZIP](https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/heads/main/VIDGEMSKILL-v0.0.5.zip) · [Versión v0.0.5](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.5) · [Reportar un problema](https://github.com/TecMarcX/VIDGEMSKILL/issues/new) · [English](#quick-start-in-english)
+[Markdown (.md)](VIDGEMSKILL.md) · [Texto (.txt)](VIDGEMSKILL.txt) · [Descargar ZIP](https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/heads/main/VIDGEMSKILL-v0.0.6.zip) · [Versión v0.0.6](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.6) · [Reportar un problema](https://github.com/TecMarcX/VIDGEMSKILL/issues/new) · [English](#quick-start-in-english)
 
 El TXT contiene la misma skill en texto plano. El ZIP incluye el Markdown, este README, la licencia y una [página HTML](index.html) con un botón de descarga. Si te falla la descarga directa del Markdown, extrae el ZIP y abre `index.html` en tu navegador.
 
@@ -26,11 +26,11 @@ Con el tema basta. Si no pones duración, la skill apunta a 60 segundos. Tambié
 
 En [Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/commands.md#L523-L538), guarda el archivo en tu carpeta de trabajo y empieza el mensaje con `@VIDGEMSKILL.md` seguido de tu pedido.
 
-## Qué trae la v0.0.5
+## Qué trae la v0.0.6
 
-- La skill define cómo separar en capas el cabello, el cuello y la ropa para que sigan leyéndose bien en primeros planos. También amplía las pautas para dar rasgos faciales propios a cada personaje.
-- El modelado 2D y 2.5D incorpora más indicaciones sobre los detalles de los objetos, las referencias visuales y cómo revelar información dentro del plano.
-- El QA incluye 35 controles y pide revisar de cerca los rostros, la unión del cuello con la ropa y la continuidad de las posturas antes de exportar.
+- El acompañamiento predeterminado es un beat o una base lo-fi instrumental generada en el proyecto. Puedes pedir una pista en Google Flow Music, si está disponible, o indicar «sin música», «solo voz» o «sin audio».
+- La narración va en off por defecto. Puedes elegir narradora, pedir que quien narra salga en pantalla o usar diálogos en los que cada personaje mueve la boca al hablar.
+- El QA incluye 38 controles y amplía la revisión de la mezcla, las referencias audiovisuales y la continuidad entre tramos.
 
 ## Qué puedes hacer con la skill
 
@@ -42,7 +42,7 @@ En [Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/docs/refer
 - **Detectar los fallos antes de exportar.** La skill pide revisar la sincronía de todo el metraje y mirar fotogramas del principio, la mitad y el final.
 - **Quedarte con el proyecto.** La entrega prevista es un MP4 vertical de **1080 × 1920** y el proyecto editable, con referencias y licencias de los recursos en `FUENTES.md`.
 
-Para sacar el MP4 necesitas una sesión que pueda ejecutar código, manejar archivos y codificar video. La skill elige entre Remotion con HyperFrames, Remotion solo, un navegador sin interfaz o Python con FFmpeg. La entrega prevista es el MP4 vertical y el proyecto fuente en ZIP o carpeta ejecutable, según el entorno. La música debe ser instrumental y puede generarse en Gemini o sintetizarse con Python.
+Para sacar el MP4 necesitas una sesión que pueda ejecutar código, manejar archivos y codificar video. La skill elige entre Remotion con HyperFrames, Remotion solo, un navegador sin interfaz o Python con FFmpeg. La entrega prevista es el MP4 vertical y el proyecto fuente en ZIP o carpeta ejecutable, según el entorno.
 
 ## Si el video sale raro
 
@@ -54,9 +54,9 @@ Si se adelantó un texto, se marcó el botón equivocado o se cortó la voz al f
 
 ## Versiones y licencia
 
-La versión actual es [v0.0.5](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.5). Para citarla o repetir una prueba, usa el [archivo de esa versión](https://github.com/TecMarcX/VIDGEMSKILL/blob/v0.0.5/VIDGEMSKILL.md). Las versiones anteriores están en [Releases](https://github.com/TecMarcX/VIDGEMSKILL/releases).
+La versión actual es [v0.0.6](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.6). Para citarla o repetir una prueba, usa el [archivo de esa versión](https://github.com/TecMarcX/VIDGEMSKILL/blob/v0.0.6/VIDGEMSKILL.md). Las versiones anteriores están en [Releases](https://github.com/TecMarcX/VIDGEMSKILL/releases).
 
-La skill y el README se publican bajo [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](LICENSE). Puedes compartirlos y adaptarlos, también para uso comercial, si das crédito a **TecMarcX** (antes MarcoAF02X), enlazas la licencia e indicas qué cambiaste. Para citar esta versión puedes usar «VIDGEMSKILL v0.0.5, de TecMarcX, CC BY 4.0» con los enlaces al archivo y a la licencia.
+La skill y el README se publican bajo [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](LICENSE). Puedes compartirlos y adaptarlos, también para uso comercial, si das crédito a **TecMarcX** (antes MarcoAF02X), enlazas la licencia e indicas qué cambiaste. Para citar esta versión puedes usar «VIDGEMSKILL v0.0.6, de TecMarcX, CC BY 4.0» con los enlaces al archivo y a la licencia.
 
 Gemini, Remotion, HyperFrames y los recursos que uses en tu proyecto se rigen por sus propios términos y licencias. Revisa esos permisos antes de publicar un video y guarda las atribuciones en `FUENTES.md`.
 
