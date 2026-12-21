@@ -2,7 +2,7 @@
 
 Una skill para crear **videos verticales sorprendentes con Gemini Helium, incluso en su versión gratis**. La hice para sacar partido de la opción más básica de Gemini y pasar de una idea a una historia animada en 2D o a un tutorial con tus propias capturas. Por el ritmo del montaje y el detalle de la animación, el resultado me recuerda a Claude.
 
-[Markdown (.md)](VIDGEMSKILL.md) · [Texto (.txt)](VIDGEMSKILL.txt) · [Descargar ZIP](https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/heads/main/VIDGEMSKILL-v0.0.4.zip) · [Versión v0.0.4](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.4) · [Reportar un problema](https://github.com/TecMarcX/VIDGEMSKILL/issues/new) · [English](#quick-start-in-english)
+[Markdown (.md)](VIDGEMSKILL.md) · [Texto (.txt)](VIDGEMSKILL.txt) · [Descargar ZIP](https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/heads/main/VIDGEMSKILL-v0.0.5.zip) · [VIDGEM PRO 1.7.3 para Android](https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/heads/main/VIDGEM-PRO-1.7.3.apk) · [Reportar un problema](https://github.com/TecMarcX/VIDGEMSKILL/issues/new) · [English](#quick-start-in-english)
 
 El TXT contiene la misma skill en texto plano. El ZIP incluye el Markdown, este README, la licencia y una [página HTML](index.html) con un botón de descarga. Si te falla la descarga directa del Markdown, extrae el ZIP y abre `index.html` en tu navegador.
 
@@ -29,7 +29,36 @@ Si no pones duración, la skill apunta a 60 segundos. También puedes contarle a
 
 En [Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/commands.md#L523-L538), guarda el archivo en tu carpeta de trabajo y empieza el mensaje con `@VIDGEMSKILL.md` seguido de tu pedido.
 
-## Qué trae la v0.0.4
+## Qué trae la v0.0.5
+
+Se conservan todas las líneas de la v0.0.4. Las nuevas instrucciones añaden demostraciones sincronizadas con la voz, control de nitidez en movimiento y lectura de las fichas de VIDGEM PRO.
+
+### Cómo pedir más movimiento y 3D
+
+```text
+TEMA: ¿Por qué crece una sombra al acercar un objeto a la linterna?
+DURACION: 40s a más
+MOOD: tono documental moderado
+ENFOQUE: Mantén la pared fija y sigue dos rayos desde la luz hasta la sombra.
+EXTRAS: ejemplo cotidiano, narradora, el fenómeno explicado en 3D inmersivo, emergente
+Marca: sin marca de agua
+```
+
+- Las explicaciones nuevas muestran qué cambia y qué consecuencia se observa. El movimiento sigue los tiempos de la narración.
+- En **Usar 3D**, elige elemento clave, escenario, personajes o toda la escena. La intensidad puede ser sutil, moderada, marcada o inmersiva. Escribe «emergente» en los extras para pedir ese tipo de entrada, también en 2D.
+- Si ya te gusta el montaje, adjunta la pieza o su proyecto y pide «Corrige solo el 3D en este tramo. Conserva las entradas emergentes, los cortes y la voz». Añade el segundo del fallo si lo conoces.
+
+### Cómo usar VIDGEM PRO
+
+[Descargar APK firmado de VIDGEM PRO 1.7.3](https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/heads/main/VIDGEM-PRO-1.7.3.apk) · [Licencia de la aplicación](https://github.com/TecMarcX/VIDGEMSKILL/blob/main/Licencia-VIDGEM-PRO.txt)
+
+1. En Android 10 o posterior, elige una categoría o escribe tu idea en **Otro tema**. También puedes usar el modo tradicional. Configura voz, duración, marca y los ajustes visuales que quieras.
+2. **Sin API**, la app crea el encargo directo. **Con API**, pide tres ideas a Gemini Flash y prepara una ficha con la seleccionada. La consulta de ideas se hace antes de crear el video. No pegues claves en el mensaje.
+3. Adjunta el Markdown en Gemini y pega el encargo completo, incluida la última línea. Si ya elegiste una idea, el agente debe producir solo esa. Puedes ver ejemplos de entradas, respuestas simuladas y errores en «Contrato de la API de ideas» dentro de la skill.
+
+La versión 1.7.3 incluye la skill v0.0.5 para instalaciones nuevas y conserva el código y la firma de 1.7.2. Si actualizas una instalación que ya tenía un Markdown guardado, usa **Adjuntar** con conexión y espera «OK · Última versión». Comprueba que adjuntas la copia actual. También puedes descargar el Markdown directamente desde este repositorio. La app tiene [licencia propia](https://github.com/TecMarcX/VIDGEMSKILL/blob/main/Licencia-VIDGEM-PRO.txt) y se distribuye por separado del ZIP de la skill.
+
+### Qué se conserva de la v0.0.4
 
 - El acompañamiento predeterminado es un beat o una base lo-fi instrumental generada en el proyecto. Puedes pedir una pista en Google Flow Music, si está disponible, o indicar «sin música», «solo voz» o «sin audio».
 - La narración va en off por defecto. Puedes elegir narradora, pedir que quien narra salga en pantalla o usar diálogos en los que cada personaje mueve la boca al hablar.
@@ -57,11 +86,15 @@ Si se adelantó un texto, se marcó el botón equivocado o se cortó la voz al f
 
 ## Versiones y licencia
 
-La versión actual es [v0.0.4](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.4). Para citarla o repetir una prueba, usa el [archivo de esa versión](https://github.com/TecMarcX/VIDGEMSKILL/blob/v0.0.4/VIDGEMSKILL.md). Las versiones anteriores están en [Releases](https://github.com/TecMarcX/VIDGEMSKILL/releases).
+La versión actual es [v0.0.5](https://github.com/TecMarcX/VIDGEMSKILL/blob/main/VIDGEMSKILL-v0.0.5.zip). Para comparar, puedes consultar el [Markdown de la v0.0.4](https://github.com/TecMarcX/VIDGEMSKILL/blob/v0.0.4/VIDGEMSKILL.md). Las versiones anteriores están en [Releases](https://github.com/TecMarcX/VIDGEMSKILL/releases).
 
-La skill y el README se publican bajo [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](LICENSE). Puedes compartirlos y adaptarlos, también para uso comercial, si das crédito a **TecMarcX** (antes MarcoAF02X), enlazas la licencia e indicas qué cambiaste. Para citar esta versión puedes usar «VIDGEMSKILL v0.0.4, de TecMarcX, CC BY 4.0» con los enlaces al archivo y a la licencia.
+La skill y el README se publican bajo [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](LICENSE). Puedes compartirlos y adaptarlos, también para uso comercial, si das crédito a **TecMarcX** (antes MarcoAF02X), enlazas la licencia e indicas qué cambiaste. Para citar esta versión puedes usar «VIDGEMSKILL v0.0.5, de TecMarcX, CC BY 4.0» con los enlaces al archivo y a la licencia.
 
 Gemini, Remotion, HyperFrames y los recursos que uses en tu proyecto se rigen por sus propios términos y licencias. Revisa esos permisos antes de publicar un video y guarda las atribuciones en `FUENTES.md`.
+
+## Pruebas locales
+
+Desde la raíz del repositorio, ejecuta `python3 -B -m unittest discover -s tests -v`. Las pruebas comprueban la conservación de la v0.0.4, el contenido del APK y el ZIP, los ejemplos de entrada y las funciones de proyección, nitidez y sincronía. Se ejecutan sin claves ni llamadas a Gemini. Para verificar la firma de Android, usa `apksigner verify --verbose --print-certs VIDGEM-PRO-1.7.3.apk` y compara el certificado con el de la versión anterior.
 
 ## Cómo hice la skill
 
