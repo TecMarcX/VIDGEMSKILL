@@ -56,7 +56,7 @@ Marca: sin marca de agua
 2. **Sin API**, la app crea el encargo directo. **Con API**, pide tres ideas a Gemini Flash y prepara una ficha con la seleccionada. La consulta de ideas se hace antes de crear el video. No pegues claves en el mensaje.
 3. Adjunta el Markdown en Gemini y pega el encargo completo, incluida la última línea. Si ya elegiste una idea, el agente debe producir solo esa. Puedes ver ejemplos de entradas, respuestas simuladas y errores en «Contrato de la API de ideas» dentro de la skill.
 
-La versión 1.7.4 incluye la skill v0.0.5 y conserva la firma de las versiones 1.7.2 y 1.7.3. Puedes instalarla directamente o actualizar sin desinstalar. En **Créditos → Dar un café ☕** puedes copiar la dirección de Binance para aportes en USDT por la red Ethereum (ERC20). El botón solo copia la dirección.
+La versión 1.7.4 incluye la skill v0.0.5 y conserva la firma de TecMarcX. Puedes instalarla directamente o actualizar sin desinstalar. En **Créditos → Dar un café ☕** puedes copiar la dirección de Binance para aportes en USDT por la red Ethereum (ERC20). El botón solo copia la dirección.
 
 Para obtener la última versión, toca **Adjuntar** con conexión a internet. La app consulta [VIDGEMSKILL.md en la rama principal](https://github.com/TecMarcX/VIDGEMSKILL/blob/main/VIDGEMSKILL.md) y guarda el archivo en `Descargas/VIDGEMSKILL/VIDGEMSKILL.md`. Espera **OK · Última versión** y en Gemini selecciona el archivo manualmente desde **Tarea → + → Archivos**. Toca **Guía** para ver el tutorial.
 
