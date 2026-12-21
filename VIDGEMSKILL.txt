@@ -15,6 +15,12 @@ description: "Dirige, anima, renderiza y verifica videos verticales 2D y 2.5D co
 4. **Resuelve la música antes de crear recursos.** Elige el estado en el apartado «Decisión musical». Aplica el mismo resultado al guion técnico, la generación de recursos, los motores de render, la mezcla, las previsualizaciones y el control 33. La plantilla de entrada al final es opcional.
 5. **Usa el documento completo.** Mantén activos los trece pilares y los 38 controles. En una tarea larga, divide la implementación por tramos y conserva una sola línea de tiempo. Consulta de nuevo las secciones pertinentes al retomar el trabajo. Nunca conviertas un resumen temporal en sustituto de las reglas completas.
 
+## Marca de agua
+
+- **Texto o confirmación del usuario.** Acepta `Marca:`, `Cuenta:`, `Usuario:` o `Marca/cuenta/usuario:`, sin importar las mayúsculas. Por ejemplo, con `Marca: TecMarcX` usa únicamente el texto `TecMarcX`. Si el usuario pide «sin marca de agua», continúa sin ella. Si omite el campo o lo deja vacío, pregunta una sola vez «¿Quieres continuar sin marca de agua?». Espera su confirmación o el texto que quiera usar antes de producir el video.
+- **Posición y acabado.** Superpón una sola línea de texto gris semitransparente, pequeña y apenas visible. Usa como punto de partida un tamaño de `28 px` a `1080×1920` y una opacidad del `12 %`. Ajusta el tono y la opacidad una vez para que se distinga sin distraer. Centra el texto en `(50 % del ancho, 50 % del alto)` como una capa fija del video completo, desde el primer fotograma hasta el último, también en los cortes, fundidos y transiciones. Usa el valor únicamente en esta capa.
+- **Comprobación.** Revisa la marca en el MP4 al inicio, a mitad, al final y durante las transiciones. Confirma que se mantengan su texto, centro y opacidad. Si el usuario eligió un video sin marca, comprueba que esa capa esté ausente.
+
 ## Decisión musical
 
 Elige por separado si el video lleva acompañamiento y de dónde sale. La narración, el diálogo, los efectos de acciones y el ambiente natural siguen las instrucciones del encargo en cualquiera de las rutas. **Quitar Flow y quitar toda la música son dos instrucciones diferentes.**
@@ -730,4 +736,5 @@ MOOD: [ej. insultador / dramatico, sarcastico, invasivo, jerguero / psicologico 
 ENFOQUE: [Opcional — déjalo vacío o bórralo si no aplica]
 EXTRAS: [Opcional — por defecto va con narrador hombre en voz en off sin personajes hablando; escribe "narradora" para voz de mujer en off, o "que se vea la narradora / el narrador" solo si quieres presentador(a) visible en pantalla]
 EXTRA: [Opcional. Vacío = beats o lo-fi locales. Para pedir Flow escribe aquí «usa música generada por flow». Para quitarla escribe «sin música».]
+Marca: [Escribe tu marca, cuenta o usuario. Ej. TecMarcX. Para omitirla, indica «sin marca de agua».]
 ```

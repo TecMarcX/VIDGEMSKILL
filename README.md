@@ -18,11 +18,14 @@ DURACION: 40s a más
 MOOD: documental
 ENFOQUE: dos estudiantes comparan sus sombras en el patio al mediodía y al atardecer
 EXTRAS: personajes y fluidez
+Marca: TecMarcX
 ```
 
 Pon tu duración preferida en segundos y añade «a más» si quieres darle margen. Con `40s a más`, Gemini apunta a unos 40 segundos y puede alargar el video si hace falta para terminar la narración y cerrar bien la última toma.
 
-Con el tema basta. Si no pones duración, la skill apunta a 60 segundos. También puedes contarle a Gemini lo que quieres en líneas separadas, sin etiquetas. Para un tutorial, adjunta las capturas o los clips e indica qué pasos quieres mostrar.
+Indica el tema y tu marca. `Marca:`, `Cuenta:` o `Usuario:` añaden un texto gris tenue en el centro del video. Si prefieres omitirlo, escribe «sin marca de agua». Si no indicas ninguna opción, Gemini te preguntará si quieres continuar sin ella.
+
+Si no pones duración, la skill apunta a 60 segundos. También puedes contarle a Gemini lo que quieres en líneas separadas, sin etiquetas. Para un tutorial, adjunta las capturas o los clips e indica qué pasos quieres mostrar.
 
 En [Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/commands.md#L523-L538), guarda el archivo en tu carpeta de trabajo y empieza el mensaje con `@VIDGEMSKILL.md` seguido de tu pedido.
 
@@ -69,7 +72,7 @@ Para hacer esta skill usé **Gemini Carbon en alto**, **Claude** y un poco de **
 VIDGEMSKILL helps you make striking vertical videos with **Gemini Helium, including the free version**. It was developed with Gemini Carbon on High, Claude, and a bit of ChatGPT Astra.
 
 1. [Download VIDGEMSKILL.md](https://github.com/TecMarcX/VIDGEMSKILL/blob/main/VIDGEMSKILL.md) using the download button next to **Raw**. Attach it in Gemini or paste the Markdown into the conversation.
-2. Tell Gemini to follow it. Give it a topic, desired length, tone and any extra context. For a flexible target, try `DURACION: 40s or longer` so the narration and ending have room. Add your own screenshots or screen recordings for a walkthrough. To request English narration, add `EXTRAS: Use English narration`.
+2. Tell Gemini to follow it. Give it a topic and add `Marca: YourName` for a faint, centered watermark, or say «sin marca de agua» to skip it. For a flexible length, try `DURACION: 40s or longer`. Add screenshots or recordings for a walkthrough. To request English narration, add `EXTRAS: Use English narration`.
 3. Rendering requires a code-enabled session that can encode video. The skill picks a supported rendering route and asks for a vertical MP4 plus the editable source project as a ZIP or a runnable folder.
 
 Found a problem? Open an [issue](https://github.com/TecMarcX/VIDGEMSKILL/issues/new) in your language. Include the skill version, the prompt you can share, the timestamp, and what you expected to see.
