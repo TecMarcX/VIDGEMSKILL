@@ -43,9 +43,9 @@ En [Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/docs/refer
 - **Mostrar dónde hacer clic.** Si adjuntas capturas o grabaciones para un tutorial, el resaltado se apoya en las coordenadas del botón para seguirlo aunque la cámara se acerque.
 - **Hacer que el video vuelva a empezar con naturalidad.** La última frase enlaza con la primera y la imagen final conecta con la inicial.
 - **Detectar los fallos antes de exportar.** La skill pide revisar la sincronía de todo el metraje y mirar fotogramas del principio, la mitad y el final.
-- **Quedarte con el proyecto.** La entrega prevista es un MP4 vertical de **1080 × 1920** y el proyecto editable, con referencias y licencias de los recursos en `FUENTES.md`.
+- **Tener listo el texto para publicar.** Recibes el MP4 vertical de **1080 × 1920** y un TXT con títulos, descripciones y hashtags para TikTok y YouTube.
 
-Para sacar el MP4 necesitas una sesión que pueda ejecutar código, manejar archivos y codificar video. La skill elige entre Remotion con HyperFrames, Remotion solo, un navegador sin interfaz o Python con FFmpeg. La entrega prevista es el MP4 vertical y el proyecto fuente en ZIP o carpeta ejecutable, según el entorno.
+Para sacar el MP4 necesitas una sesión que pueda ejecutar código, manejar archivos y codificar video. La skill elige entre Remotion con HyperFrames, Remotion solo, un navegador sin interfaz o Python con FFmpeg. Si quieres editar el video por tu cuenta, puedes pedir el ZIP del proyecto fuente con las referencias y licencias de los recursos en `FUENTES.md`.
 
 ## Si el video sale raro
 
@@ -73,6 +73,6 @@ VIDGEMSKILL helps you make striking vertical videos with **Gemini Helium, includ
 
 1. [Download VIDGEMSKILL.md](https://github.com/TecMarcX/VIDGEMSKILL/blob/main/VIDGEMSKILL.md) using the download button next to **Raw**. Attach it in Gemini or paste the Markdown into the conversation.
 2. Tell Gemini to follow it. Give it a topic and add `Marca: YourName` for a faint, centered watermark, or say «sin marca de agua» to skip it. For a flexible length, try `DURACION: 40s or longer`. Add screenshots or recordings for a walkthrough. To request English narration, add `EXTRAS: Use English narration`.
-3. Rendering requires a code-enabled session that can encode video. The skill picks a supported rendering route and asks for a vertical MP4 plus the editable source project as a ZIP or a runnable folder.
+3. Rendering requires a code-enabled session that can encode video. The skill delivers a vertical MP4 and a TXT with suggested titles, descriptions and hashtags for TikTok and YouTube. The editable project ZIP is available on request.
 
 Found a problem? Open an [issue](https://github.com/TecMarcX/VIDGEMSKILL/issues/new) in your language. Include the skill version, the prompt you can share, the timestamp, and what you expected to see.

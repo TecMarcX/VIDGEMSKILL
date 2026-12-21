@@ -236,16 +236,35 @@ const mouthOpen = isOwnerOfTurn ? smoothedRmsBySpeaker[character.id][frame] : 0;
 
 ---
 
-# CONTRATO ESTRICTO DE SALIDA (ENTREGA OBLIGATORIA DE `.MP4` + PROYECTO FUENTE)
-Entrega **únicamente dos archivos reales**:
+# CONTRATO ESTRICTO DE SALIDA (ENTREGA DE `.MP4` + `.TXT` POR DEFECTO)
+La entrega predeterminada consta de **dos archivos reales**.
+
 1. El archivo final de video vertical renderizado en **`.mp4`** (`1080×1920`, `h264`, `crf 15–16`, `yuv420p`, audio normalizado a `-14 LUFS`).
-2. El proyecto fuente completo, limpio, modular y ejecutable (empaquetado en `.zip` o carpeta fuente ejecutable según tu entorno, incluyendo `FUENTES.md` en la raíz y excluyendo `node_modules` o cachés temporales pesados).
+2. Un **`.txt` en UTF-8** con títulos y descripciones para TikTok y YouTube. Nómbralo con el tema del video o con un título breve y atractivo que funcione en ambas plataformas. Usa un nombre válido de archivo.
+
+**Proyecto fuente a pedido.** Conserva el proyecto completo, limpio, modular y ejecutable para producir o corregir el video. Crea y adjunta su `.zip` únicamente si el usuario lo solicita. Incluye entonces `FUENTES.md` en la raíz y excluye `node_modules` y las cachés temporales pesadas.
 
 **Prohibiciones absolutas en tu entrega y mensaje:**
 - Sin miniatura, sin guion escrito en el chat, sin subtítulos externos ni quemados continuos, sin barras de progreso, sin storyboard, sin desglose de planos, sin listas explicativas, sin volcar logs del QA en el chat y sin resumen de lo realizado.
 - Todas las fuentes verificadas, referencias visuales consultadas e inventario de assets/licencias van exclusivamente dentro de la raíz del proyecto en `FUENTES.md`.
-- Tu mensaje al entregar **solo nombra los dos archivos**.
+- Tu mensaje al entregar **solo nombra los archivos que correspondan al encargo**.
 - Única excepción permitida (en **una sola línea** adicional y nada más): si fue imposible obtener el logo oficial de una marca mencionada tras buscarlo (habiéndolo resuelto en escena sin cajas vacías).
+
+## TXT para publicar en TikTok y YouTube
+
+- Escribe un título y una descripción propios para cada plataforma. Parte del tema y de lo que muestra el video terminado. Adapta la voz al `MOOD` detectado o al tono que le convenga al contenido. Usa un gancho concreto, con palabras que diría una persona y una promesa que el video cumpla. Para TikTok, entra rápido en el gancho. Para YouTube, deja claro desde el título de qué trata el video.
+- Al final de **cada descripción**, añade varios hashtags relevantes para ese tema y el tipo de video. Por ejemplo, `#VideosInformativos` encaja con una explicación o un documental. Para una receta, un tutorial o una historia, elige etiquetas de ese contenido y del asunto específico.
+- Rellena los cuatro campos del formato siguiente y guárdalos en el TXT.
+
+```text
+Tiktok:
+Título sugerido: " "
+Descripción sugerida: " "
+
+Youtube:
+Título sugerido: " "
+Descripción sugerida: " "
+```
 
 ---
 
@@ -709,7 +728,8 @@ Extrae e inspecciona **un still por cada plano**:
 
 ## FASE 4 — RENDER FINAL DEL `.MP4` REAL Y CHEQUEO POST-EMPAQUETADO (`ffprobe`)
 - Solo tras obtener `0 ERRORS / 100% PASS`, ejecuta el render completo del `.mp4` (`h264`, `crf 15–16`, `yuv420p`) con el motor activo de la cascada y masteriza el audio a `-14 LUFS` (`TP -1.0 dBTP`).
-- Comprueba con `ffprobe` que el archivo `.mp4` existe, no está vacío, tiene resolución `1080×1920`, coincidencia de duración A/V (`±0.05s`), tasa de `fps` elegida y puente verbal + visual continuo hacia el `Frame 0` antes de entregar únicamente el `.mp4` final y el proyecto fuente completo.
+- Comprueba con `ffprobe` que el archivo `.mp4` existe, no está vacío, tiene resolución `1080×1920`, coincidencia de duración A/V (`±0.05s`), tasa de `fps` elegida y puente verbal + visual continuo hacia el `Frame 0`.
+- Antes de entregar, abre también el `.txt` y comprueba que estén los títulos y descripciones de ambas plataformas y que los hashtags correspondan al video. Entrega el `.mp4` y el `.txt`. Adjunta el ZIP del proyecto solo si se solicitó.
 
 ---
 
