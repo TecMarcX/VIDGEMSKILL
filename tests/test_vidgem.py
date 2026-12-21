@@ -1,5 +1,6 @@
 """Run from the checkout with python3 -m unittest discover -s tests -v."""
 import base64
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -10,7 +11,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 MD = (ROOT / "VIDGEMSKILL.md").read_bytes()
 SKILL = MD.decode("utf-8")
-APK = ROOT / "VIDGEM-PRO-1.7.3.apk"
+APK = ROOT / "VIDGEM-PRO-1.7.4.apk"
 
 
 def example(heading, language, index=0):
@@ -48,6 +49,21 @@ class Distribution(unittest.TestCase):
             for topic in topics:
                 self.assertIn(topic["target"], SKILL)
 
+    def test_credits_and_distribution(self):
+        link = f"https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.5/{APK.name}"
+        for doc in ("README.md", "index.html"):
+            self.assertIn(link, (ROOT / doc).read_text(encoding="utf-8"))
+        with zipfile.ZipFile(APK) as current, zipfile.ZipFile(ROOT / "VIDGEM-PRO-1.7.3.apk") as old:
+            self.assertEqual(set(current.namelist()), set(old.namelist()))
+            for path in old.namelist():
+                if path not in {"AndroidManifest.xml", "classes.dex"} and not path.startswith("META-INF/"):
+                    self.assertEqual(current.read(path), old.read(path), path)
+            code = current.read("classes.dex")
+            for value in ("Dar un café ☕", "Copiar dirección", "USDT (ERC20) · Ethereum · Binance",
+                          "0x8ad2e67b81d55d8eee63e6f71dd3bfd33e67e3e3",
+                          "https://api.github.com/repos/TecMarcX/VIDGEMSKILL/contents/VIDGEMSKILL.md"):
+                self.assertIn(value.encode(), code, value)
+
     def test_sync_limits(self):
         self.assertNotIn(b"\0", MD)
         self.assertLessEqual(len(MD), 524288)
@@ -61,7 +77,14 @@ class Distribution(unittest.TestCase):
         with zipfile.ZipFile(ROOT / "VIDGEMSKILL-v0.0.5.zip") as archive:
             self.assertEqual(sorted(archive.namelist()),
                              ["LICENSE", "README.md", "VIDGEMSKILL.md", "index.html"])
-            for path in archive.namelist():
+            # The released ZIP retains its original docs, including the 1.7.3 links.
+            archived_docs = {
+                "README.md": "776116e4b006d1d958f5de338652233fb46a290c2da36028074b71eaf4e15249",
+                "index.html": "aae5a3cdb33335b55a89de0eecf65a98c396722b780e709d33c6ce405e75c3d0",
+            }
+            for path, digest in archived_docs.items():
+                self.assertEqual(hashlib.sha256(archive.read(path)).hexdigest(), digest)
+            for path in ("LICENSE", "VIDGEMSKILL.md"):
                 self.assertEqual(archive.read(path), (ROOT / path).read_bytes())
 
     def test_json_and_selected_prompt(self):

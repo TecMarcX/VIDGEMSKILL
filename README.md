@@ -2,7 +2,7 @@
 
 Una skill para crear **videos verticales sorprendentes con Gemini Helium, incluso en su versión gratis**. La hice para sacar partido de la opción más básica de Gemini y pasar de una idea a una historia animada en 2D o a un tutorial con tus propias capturas. Por el ritmo del montaje y el detalle de la animación, el resultado me recuerda a Claude.
 
-[Markdown (.md)](VIDGEMSKILL.md) · [Texto (.txt)](VIDGEMSKILL.txt) · [Descargar ZIP](https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/heads/main/VIDGEMSKILL-v0.0.5.zip) · [VIDGEM PRO 1.7.3 para Android](https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/heads/main/VIDGEM-PRO-1.7.3.apk) · [Reportar un problema](https://github.com/TecMarcX/VIDGEMSKILL/issues/new) · [English](#quick-start-in-english)
+[Markdown (.md)](VIDGEMSKILL.md) · [Texto (.txt)](VIDGEMSKILL.txt) · [Descargar ZIP](https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/heads/main/VIDGEMSKILL-v0.0.5.zip) · [VIDGEM PRO 1.7.4 para Android](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.5/VIDGEM-PRO-1.7.4.apk) · [Reportar un problema](https://github.com/TecMarcX/VIDGEMSKILL/issues/new) · [English](#quick-start-in-english)
 
 El TXT contiene la misma skill en texto plano. El ZIP incluye el Markdown, este README, la licencia y una [página HTML](index.html) con un botón de descarga. Si te falla la descarga directa del Markdown, extrae el ZIP y abre `index.html` en tu navegador.
 
@@ -50,13 +50,17 @@ Marca: sin marca de agua
 
 ### Cómo usar VIDGEM PRO
 
-[Descargar APK firmado de VIDGEM PRO 1.7.3](https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/heads/main/VIDGEM-PRO-1.7.3.apk) · [Licencia de la aplicación](https://github.com/TecMarcX/VIDGEMSKILL/blob/main/Licencia-VIDGEM-PRO.txt)
+[Descargar APK firmado de VIDGEM PRO 1.7.4](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.5/VIDGEM-PRO-1.7.4.apk) · [Licencia de la aplicación](https://github.com/TecMarcX/VIDGEMSKILL/blob/main/Licencia-VIDGEM-PRO.txt)
 
 1. En Android 10 o posterior, elige una categoría o escribe tu idea en **Otro tema**. También puedes usar el modo tradicional. Configura voz, duración, marca y los ajustes visuales que quieras.
 2. **Sin API**, la app crea el encargo directo. **Con API**, pide tres ideas a Gemini Flash y prepara una ficha con la seleccionada. La consulta de ideas se hace antes de crear el video. No pegues claves en el mensaje.
 3. Adjunta el Markdown en Gemini y pega el encargo completo, incluida la última línea. Si ya elegiste una idea, el agente debe producir solo esa. Puedes ver ejemplos de entradas, respuestas simuladas y errores en «Contrato de la API de ideas» dentro de la skill.
 
-La versión 1.7.3 incluye la skill v0.0.5 para instalaciones nuevas y conserva el código y la firma de 1.7.2. Si actualizas una instalación que ya tenía un Markdown guardado, usa **Adjuntar** con conexión y espera «OK · Última versión». Comprueba que adjuntas la copia actual. También puedes descargar el Markdown directamente desde este repositorio. La app tiene [licencia propia](https://github.com/TecMarcX/VIDGEMSKILL/blob/main/Licencia-VIDGEM-PRO.txt) y se distribuye por separado del ZIP de la skill.
+La versión 1.7.4 incluye la skill v0.0.5 y conserva la firma de las versiones 1.7.2 y 1.7.3. Puedes instalarla directamente o actualizar sin desinstalar. En **Créditos → Dar un café ☕** puedes copiar la dirección de Binance para aportes en USDT por la red Ethereum (ERC20). El botón solo copia la dirección.
+
+Para obtener la última versión, toca **Adjuntar** con conexión a internet. La app consulta [VIDGEMSKILL.md en la rama principal](https://github.com/TecMarcX/VIDGEMSKILL/blob/main/VIDGEMSKILL.md) y guarda el archivo en `Descargas/VIDGEMSKILL/VIDGEMSKILL.md`. Espera **OK · Última versión** y en Gemini selecciona el archivo manualmente desde **Tarea → + → Archivos**. Toca **Guía** para ver el tutorial.
+
+La app tiene [licencia propia](https://github.com/TecMarcX/VIDGEMSKILL/blob/main/Licencia-VIDGEM-PRO.txt) y se distribuye por separado del ZIP de la skill.
 
 ### Qué se conserva de la v0.0.4
 
@@ -94,7 +98,7 @@ Gemini, Remotion, HyperFrames y los recursos que uses en tu proyecto se rigen po
 
 ## Pruebas locales
 
-Desde la raíz del repositorio, ejecuta `python3 -B -m unittest discover -s tests -v`. Las pruebas comprueban la conservación de la v0.0.4, el contenido del APK y el ZIP, los ejemplos de entrada y las funciones de proyección, nitidez y sincronía. Se ejecutan sin claves ni llamadas a Gemini. Para verificar la firma de Android, usa `apksigner verify --verbose --print-certs VIDGEM-PRO-1.7.3.apk` y compara el certificado con el de la versión anterior.
+Desde la raíz del repositorio, ejecuta `python3 -B -m unittest discover -s tests -v`. Las pruebas comprueban la conservación de la v0.0.4, el contenido del APK y el ZIP, los ejemplos de entrada y las funciones de proyección, nitidez y sincronía. Se ejecutan sin claves ni llamadas a Gemini. Para verificar la firma de Android, usa `apksigner verify --verbose --print-certs VIDGEM-PRO-1.7.4.apk` y compara el certificado con el de la versión anterior.
 
 ## Cómo hice la skill
 
