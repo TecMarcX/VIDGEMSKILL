@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 MD = (ROOT / "VIDGEMSKILL.md").read_bytes()
 SKILL = MD.decode("utf-8")
 APK = ROOT / "VIDGEM-PRO-1.7.4.apk"
+with zipfile.ZipFile(ROOT / "VIDGEMSKILL-v0.0.5.zip") as previous:
+    V005 = previous.read("VIDGEMSKILL.md")
 
 
 def example(heading, language, index=0):
@@ -21,25 +23,81 @@ def example(heading, language, index=0):
 
 # Exercise the published implementations directly, without maintaining a second copy.
 helpers = {}
-for title in ("Referencia mínima para recorte", "Prueba de borde", "Comprobación del reloj"):
+for title in ("Referencia mínima para recorte", "Prueba de borde", "Comprobación del reloj",
+              "Verificación de la composición", "QA visual cuadro a cuadro",
+              "Verificación de cada acción", "Verificación de escenarios"):
     exec(compile(example(title, "python"), title, "exec"), helpers)
 
 
+class SkillLayout(unittest.TestCase):
+    # SHA-256 of the supplied manuscript: 986f120db7b0b2f3de6d9895b406261edef5548495a24c460f1b078935e114ce.
+    # The expected digests below come from the unedited sections, joined with LF.
+    def check_section(self, lines, expected):
+        self.assertEqual(hashlib.sha256("\n".join(lines).encode()).hexdigest(), expected)
+
+    def test_code_and_examples(self):
+        blocks = re.findall(r"^ *```\w+\n.*?^ *```$", SKILL, re.M | re.S)
+        self.assertEqual(len(blocks), 22)
+        self.check_section(blocks, "b27ae9aa91fdfd92d2cbae8537b2932c56f792256202838704b2d4b48f40c811")
+
+    def test_pillars_and_controls(self):
+        for count, start, end, digest in (
+            (13, "Tu prioridad absoluta se sostiene", "## Cascada de renderizado",
+             "a9f487a812a75832a792c68d1c76549d5402db7dda52f9430fe304eeb792ac55"),
+            (38, "Marca `FAIL` inmediato si falla cualquiera", "### Comprobaciones del control 33",
+             "a0002c483d7eeb449e2db1161df2348dc7976b5ee0df258c279b2c062aa25f16"),
+        ):
+            with self.subTest(count=count):
+                section = SKILL.split(start, 1)[1].split(end, 1)[0]
+                numbers = [int(n) for n in re.findall(r"^(\d+)\. ", section, re.M)]
+                self.assertEqual(numbers, list(range(1, count + 1)))
+                lines = [s for s in section.splitlines() if re.match(r"^(?:\d+\. | +\- )", s)]
+                self.check_section(lines, digest)
+
+    def test_regression_examples(self):
+        section = SKILL.split("### Otros casos de regresión de la entrada", 1)[1]
+        section = section.split("## Lectura de referencias audiovisuales", 1)[0]
+        rows = []
+        for group in section.split("#### ")[1:]:
+            title, body = group.split("\n", 1)
+            for line in body.splitlines():
+                if line.startswith("| ") and not line.startswith(("| Entrada ", "| ---")):
+                    # Restore the shared prefix for the seven entries under this heading.
+                    if title == "Acciones en 3D":
+                        line = line.replace("| «", "| En 3D «", 1)
+                    rows.append(line)
+        self.assertEqual(len(rows), 43)
+        self.check_section(rows, "856b8eaa2d9ef1aa431b1c0570f4717d91710fd8c40b537f95316d5378b9e0a7")
+
+    def test_tables_are_contiguous(self):
+        tables = re.findall(r"(?:^\| [^\n]+\|\n)+", SKILL, re.M)
+        self.assertEqual(len(tables), 37)
+        for block in tables:
+            rows = block.splitlines()
+            with self.subTest(header=rows[0]):
+                self.assertGreaterEqual(len(rows), 3)
+                self.assertRegex(rows[1], r"^\|(?: :?-{3,}:? \|)+$")
+                for row in rows:
+                    self.assertEqual(row.count("|"), rows[0].count("|"))
+                    self.assertTrue(all(c.strip() for c in row[1:-1].split("|")))
+
+
 class Distribution(unittest.TestCase):
-    def test_original_lines_in_order(self):
+    def test_v005_preserves_v004_lines_in_order(self):
         with zipfile.ZipFile(ROOT / "VIDGEMSKILL-v0.0.4.zip") as archive:
             original = archive.read("VIDGEMSKILL.md").splitlines(keepends=True)
         self.assertEqual(len(original), 760)
-        current = iter(MD.splitlines(keepends=True))
+        current = iter(V005.splitlines(keepends=True))
         for index, line in enumerate(original, start=1):
             self.assertIn(line, current, f"Original line {index} changed or removed")
-        self.assertGreater(len(MD.splitlines()), len(original))
+        self.assertGreater(len(V005.splitlines()), len(original))
 
     def test_apk_and_plain_text(self):
         self.assertEqual((ROOT / "VIDGEMSKILL.txt").read_bytes(), MD)
         with zipfile.ZipFile(APK) as z:
             self.assertIsNone(z.testzip())
-            self.assertEqual(z.read("assets/VIDGEMSKILL.md"), MD)
+            # The signed 1.7.4 bundle ships v0.0.5. Its updater downloads the current MD.
+            self.assertEqual(z.read("assets/VIDGEMSKILL.md"), V005)
             self.assertEqual(z.read("assets/LICENCIA-TecMarcX.txt"),
                              (ROOT / "Licencia-VIDGEM-PRO.txt").read_bytes())
             self.assertFalse(any(p.lower().endswith((".p12", ".jks", ".keystore", ".pem"))
@@ -50,7 +108,7 @@ class Distribution(unittest.TestCase):
                 self.assertIn(topic["target"], SKILL)
 
     def test_credits_and_distribution(self):
-        link = f"https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.5/{APK.name}"
+        link = f"https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.6/{APK.name}"
         for doc in ("README.md", "index.html"):
             self.assertIn(link, (ROOT / doc).read_text(encoding="utf-8"))
         self.assertEqual(list(ROOT.glob("VIDGEM-PRO-*.apk")), [APK])
@@ -78,7 +136,7 @@ class Distribution(unittest.TestCase):
         self.assertEqual(base64.b64decode(encoded), MD)
 
     def test_published_zip(self):
-        with zipfile.ZipFile(ROOT / "VIDGEMSKILL-v0.0.5.zip") as archive:
+        with zipfile.ZipFile(ROOT / "VIDGEMSKILL-v0.0.6.zip") as archive:
             self.assertEqual(sorted(archive.namelist()),
                              ["LICENSE", "README.md", "VIDGEMSKILL.md", "index.html"])
             for path in archive.namelist():
@@ -180,3 +238,46 @@ class Animation(unittest.TestCase):
                                     (48, 200, 41), (48, 200, 35)):
             with self.assertRaises(ValueError):
                 anchor(1.6, 30, impact, total, prep)
+
+    def test_mixed_technique_and_word_timing(self):
+        verify = helpers["verifica_composicion"]
+        plan = dict(id="entrega", inicio=0, fin=60, lectura=[5, 55], escala="accion",
+                    tecnica="2D+3D", foco="mano", apoyos=["ficha", "bandeja"],
+                    respuesta="la ficha se frena", enfasis={"e": ["palabra", "ficha", 1.0]})
+        seen = dict(plan, incidencias=[], enfasis={"e": ["palabra", "ficha", 22, 30, 49, 55]})
+        self.assertEqual(verify([plan], [seen], 30, 60), (1, 1))
+        for change in (dict(apoyos=["bandeja"]), dict(tecnica="3D"), dict(lectura=[7, 55]),
+                       dict(incidencias=["mano tapada"]), dict(enfasis={}),
+                       dict(enfasis={"e": ["palabra", "ficha", 22, 33, 49, 55]})):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                verify([plan], [dict(seen, **change)], 30, 60)
+
+    def test_action_and_location(self):
+        actions = helpers["verifica_guion_3d"]
+        locations = helpers["verifica_escenarios_3d"]
+        units = ["ajusta la bicicleta", "la prueba"]
+        plan = [
+            dict(id="a", sujeto="mecánica", accion="ajusta", resultado="cadena tensa",
+                 inicio=0, fin=30, segundo=0.5, origen=units[0], lugar="taller"),
+            dict(id="b", sujeto="mecánica", accion="pedalea", resultado="bici en marcha",
+                 inicio=30, fin=60, segundo=1.5, origen=units[1], lugar="pista", despues_de=["a"]),
+        ]
+        seen = [dict(p, hito=h, prueba=[h - 5, h, h + 5]) for p, h in zip(plan, (15, 45))]
+        route = [(0, 30, "taller", "banco"), (30, 60, "pista", "curva")]
+        self.assertEqual(actions(plan, seen, [], 30, 60), 2)
+        self.assertEqual(locations(units, plan, seen, route, 0, 60), 2)
+        with self.assertRaises(ValueError):
+            actions(plan, seen[:1], [], 30, 60)
+        with self.assertRaises(ValueError):
+            actions(plan, seen, ["sustituto"], 30, 60)
+        for wrong in ((31, 60, "pista", "curva"), (30, 60, "pista", "banco")):
+            with self.subTest(wrong=wrong), self.assertRaises(ValueError):
+                locations(units, plan, seen, [route[0], wrong], 0, 60)
+
+    def test_frame_cadence_and_flashes(self):
+        verify = helpers["verifica_senal_3d"]
+        frames = [(i, i / 30, y, 0, 0) for i, y in enumerate((0, 2, 0, 15))]
+        self.assertEqual(verify(frames, 4, 30, 1, 10), [(2, 0), (3, 15)])
+        for bad in (frames[:3], frames[1:], [*frames[:3], (3, 2 / 30, 2, 0, 0)]):
+            with self.assertRaises(ValueError):
+                verify(bad, 4, 30, 1, 10)
