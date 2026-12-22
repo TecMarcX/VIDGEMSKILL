@@ -12,7 +12,7 @@ import unittest
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-APK = ROOT / "VIDGEM-PRO-1.7.5.apk"
+APK = ROOT / "VIDGEM-PRO-1.8.0.apk"
 CURRENT = (ROOT / "VIDGEMSKILL.md").read_bytes()
 TEXT = CURRENT.decode("utf-8")
 SCULTA = TEXT.split("### Sculta como motor opcional", 1)[1].split("\n### ", 1)[0]
@@ -178,10 +178,28 @@ class AndroidPackage(unittest.TestCase):
     @unittest.skipUnless(shutil.which("aapt"), "Requires Android SDK build-tools")
     def test_android_manifest(self):
         info = subprocess.check_output(["aapt", "dump", "badging", APK], text=True)
-        self.assertIn("name='com.techmarx.perfiles.studio' versionCode='21' versionName='1.7.5'", info)
+        self.assertIn("name='com.techmarx.perfiles.studio' versionCode='22' versionName='1.8.0'", info)
         self.assertIn("sdkVersion:'29'", info)
         self.assertIn("targetSdkVersion:'36'", info)
         self.assertEqual(re.findall(r"^uses-permission: name='([^']+)'", info, re.M),
                          ["android.permission.INTERNET"])
-        self.assertIn("launchable-activity: name='com.techmarx.perfiles.MainActivity'", info)
+        # aapt badging omits launcher aliases. Check the actual launcher filters and icons.
+        tree = subprocess.check_output(["aapt", "dump", "xmltree", APK, "AndroidManifest.xml"], text=True)
+        entries = tree.split("E: activity-alias ")[1:]
+        self.assertEqual(len(entries), 10)
+        self.assertEqual(tree.count('"android.intent.category.LAUNCHER" (Raw:'), 10)
+        icons = set()
+        for i, entry in enumerate(entries):
+            name = "MainActivity" if i == 0 else f"Icon{i}"
+            self.assertIn(f'android:name(0x01010003)="com.techmarx.perfiles.{name}"', entry)
+            self.assertIn('android:targetActivity(0x01010202)="com.techmarx.perfiles.EntryActivity"', entry)
+            self.assertIn("android.intent.action.MAIN", entry)
+            self.assertIn("android.intent.category.LAUNCHER", entry)
+            self.assertIn("android:exported(0x01010010)=(type 0x12)0xffffffff", entry)
+            state = "0xffffffff" if i == 0 else "0x0"
+            self.assertIn(f"android:enabled(0x0101000e)=(type 0x12){state}\n", entry)
+            icon = re.search(r"android:icon\(0x01010002\)=@(0x[0-9a-f]+)", entry).group(1)
+            self.assertIn(f"android:roundIcon(0x0101052c)=@{icon}", entry)
+            icons.add(icon)
+        self.assertEqual(len(icons), 10)
 

@@ -11,7 +11,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 MD = (ROOT / "VIDGEMSKILL.md").read_bytes()
 SKILL = MD.decode("utf-8")
-APK = ROOT / "VIDGEM-PRO-1.7.5.apk"
+APK = ROOT / "VIDGEM-PRO-1.8.0.apk"
 with zipfile.ZipFile(ROOT / "VIDGEMSKILL-v0.0.5.zip") as previous:
     V005 = previous.read("VIDGEMSKILL.md")
 
@@ -107,18 +107,19 @@ class Distribution(unittest.TestCase):
                 self.assertIn(topic["target"], SKILL)
 
     def test_credits_and_distribution(self):
-        link = f"https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.8/{APK.name}"
+        link = f"https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/tags/vidgem-pro-v1.8.0/{APK.name}"
         for doc in ("README.md", "index.html"):
             self.assertIn(link, (ROOT / doc).read_text(encoding="utf-8"))
         self.assertEqual(list(ROOT.glob("VIDGEM-PRO-*.apk")), [APK])
         with zipfile.ZipFile(APK) as current:
-            # Pin the translated 1.7.5 resources without distributing a second installer.
+            # All original assets and the logo must remain byte-identical to 1.7.5.
             resources = hashlib.sha256()
             for path in sorted(current.namelist()):
-                if path not in {"AndroidManifest.xml", "classes.dex"} and not path.startswith("META-INF/"):
+                if ((path.startswith("assets/") and not path.startswith("assets/motion/"))
+                        or path == "res/drawable-nodpi/vidgem_pro.png"):
                     resources.update(path.encode() + b"\0" + hashlib.sha256(current.read(path)).digest())
             self.assertEqual(resources.hexdigest(),
-                             "b119d0286a77c9e532ed19534f7ca2ab663d49d53e7e867db8806e882c36636a")
+                             "59e2c97382d353fc6cc8f0e1c81811aab2afdc95fb4d6c7d322fa951a51b4460")
             code = current.read("classes.dex")
             for value in ("Dar un café ☕", "Copiar dirección", "USDT · Ethereum (ERC20)",
                           "Dirección de Binance · Solo red ERC20",
@@ -136,11 +137,17 @@ class Distribution(unittest.TestCase):
         self.assertEqual(base64.b64decode(encoded), MD)
 
     def test_published_zip(self):
-        with zipfile.ZipFile(ROOT / "VIDGEMSKILL-v0.0.8.zip") as archive:
+        # The already published skill includes the documentation from the 1.7.5 release.
+        snapshot = ROOT / "VIDGEMSKILL-v0.0.8.zip"
+        self.assertEqual(hashlib.sha256(snapshot.read_bytes()).hexdigest(),
+                         "496be967364c59cf1696928c56b92e5ee3300d276e8cebc250f0cadd7d842cbf")
+        with zipfile.ZipFile(snapshot) as archive:
             self.assertEqual(sorted(archive.namelist()),
                              ["LICENSE", "README.md", "VIDGEMSKILL.md", "index.html"])
-            for path in archive.namelist():
+            for path in ("LICENSE", "VIDGEMSKILL.md"):
                 self.assertEqual(archive.read(path), (ROOT / path).read_bytes())
+            for path in ("README.md", "index.html"):
+                self.assertIn(b"VIDGEM-PRO-1.7.5.apk", archive.read(path))
 
     def test_json_and_selected_prompt(self):
         title = "Ensayo A"
