@@ -30,22 +30,22 @@ for title in ("Referencia mínima para recorte", "Prueba de borde", "Comprobaci�
 
 
 class SkillLayout(unittest.TestCase):
-    # SHA-256 of the supplied manuscript: 986f120db7b0b2f3de6d9895b406261edef5548495a24c460f1b078935e114ce.
+    # SHA-256 of the supplied manuscript: 0787b4f480e9dddc91f217d534884b6db39814b8e9482405e90244f135102302.
     # The expected digests below come from the unedited sections, joined with LF.
     def check_section(self, lines, expected):
         self.assertEqual(hashlib.sha256("\n".join(lines).encode()).hexdigest(), expected)
 
     def test_code_and_examples(self):
         blocks = re.findall(r"^ *```\w+\n.*?^ *```$", SKILL, re.M | re.S)
-        self.assertEqual(len(blocks), 22)
-        self.check_section(blocks, "b27ae9aa91fdfd92d2cbae8537b2932c56f792256202838704b2d4b48f40c811")
+        self.assertEqual(len(blocks), 26)
+        self.check_section(blocks, "e17ac1c03d3d7353cf11799ab8e07dba9858113e3dbc2fca1616807c54538d96")
 
     def test_pillars_and_controls(self):
         for count, start, end, digest in (
             (13, "Tu prioridad absoluta se sostiene", "## Cascada de renderizado",
              "a9f487a812a75832a792c68d1c76549d5402db7dda52f9430fe304eeb792ac55"),
             (38, "Marca `FAIL` inmediato si falla cualquiera", "### Comprobaciones del control 33",
-             "a0002c483d7eeb449e2db1161df2348dc7976b5ee0df258c279b2c062aa25f16"),
+             "09e0326f748bbe30f31b6e06f67ec35dcee8526d9ed78439c5161fd5c884e182"),
         ):
             with self.subTest(count=count):
                 section = SKILL.split(start, 1)[1].split(end, 1)[0]
@@ -57,21 +57,14 @@ class SkillLayout(unittest.TestCase):
     def test_regression_examples(self):
         section = SKILL.split("### Otros casos de regresión de la entrada", 1)[1]
         section = section.split("## Lectura de referencias audiovisuales", 1)[0]
-        rows = []
-        for group in section.split("#### ")[1:]:
-            title, body = group.split("\n", 1)
-            for line in body.splitlines():
-                if line.startswith("| ") and not line.startswith(("| Entrada ", "| ---")):
-                    # Restore the shared prefix for the seven entries under this heading.
-                    if title == "Acciones en 3D":
-                        line = line.replace("| «", "| En 3D «", 1)
-                    rows.append(line)
-        self.assertEqual(len(rows), 43)
-        self.check_section(rows, "856b8eaa2d9ef1aa431b1c0570f4717d91710fd8c40b537f95316d5378b9e0a7")
+        rows = [line for line in section.splitlines()
+                if line.startswith("| ") and not line.startswith(("| Entrada ", "| ---"))]
+        self.assertEqual(len(rows), 52)
+        self.check_section(rows, "3783cc8efa8c9047c6844146c4540db307e4f2be9fd321308de196652ffb9aa7")
 
     def test_tables_are_contiguous(self):
         tables = re.findall(r"(?:^\| [^\n]+\|\n)+", SKILL, re.M)
-        self.assertEqual(len(tables), 37)
+        self.assertEqual(len(tables), 43)
         for block in tables:
             rows = block.splitlines()
             with self.subTest(header=rows[0]):
@@ -108,7 +101,7 @@ class Distribution(unittest.TestCase):
                 self.assertIn(topic["target"], SKILL)
 
     def test_credits_and_distribution(self):
-        link = f"https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.6/{APK.name}"
+        link = f"https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.7/{APK.name}"
         for doc in ("README.md", "index.html"):
             self.assertIn(link, (ROOT / doc).read_text(encoding="utf-8"))
         self.assertEqual(list(ROOT.glob("VIDGEM-PRO-*.apk")), [APK])
@@ -136,7 +129,7 @@ class Distribution(unittest.TestCase):
         self.assertEqual(base64.b64decode(encoded), MD)
 
     def test_published_zip(self):
-        with zipfile.ZipFile(ROOT / "VIDGEMSKILL-v0.0.6.zip") as archive:
+        with zipfile.ZipFile(ROOT / "VIDGEMSKILL-v0.0.7.zip") as archive:
             self.assertEqual(sorted(archive.namelist()),
                              ["LICENSE", "README.md", "VIDGEMSKILL.md", "index.html"])
             for path in archive.namelist():
@@ -227,7 +220,7 @@ class Animation(unittest.TestCase):
     def test_global_clock(self):
         frame = helpers["cuadro_global"]
         anchor = helpers["verifica_ancla"]
-        for fps in (30, 60):
+        for fps in (30, 45, 60):
             for seconds, expected in zip((1.6, 3.2, 4.8, 6.4), (48, 96, 144, 192)):
                 pos = expected * fps // 30
                 self.assertEqual(frame(seconds, fps), pos)
@@ -244,13 +237,15 @@ class Animation(unittest.TestCase):
         plan = dict(id="entrega", inicio=0, fin=60, lectura=[5, 55], escala="accion",
                     tecnica="2D+3D", foco="mano", apoyos=["ficha", "bandeja"],
                     respuesta="la ficha se frena", enfasis={"e": ["palabra", "ficha", 1.0]})
-        seen = dict(plan, incidencias=[], enfasis={"e": ["palabra", "ficha", 22, 30, 49, 55]})
-        self.assertEqual(verify([plan], [seen], 30, 60), (1, 1))
+        seen = dict(plan, incidencias=[], enfasis={"e": ["palabra", "ficha", 37, 45, 52, 55]})
+        self.assertEqual(verify([plan], [seen], 45, 60), (1, 1))
+        with self.assertRaisesRegex(ValueError, "45 fps"):
+            verify([plan], [seen], 30, 60)
         for change in (dict(apoyos=["bandeja"]), dict(tecnica="3D"), dict(lectura=[7, 55]),
                        dict(incidencias=["mano tapada"]), dict(enfasis={}),
-                       dict(enfasis={"e": ["palabra", "ficha", 22, 33, 49, 55]})):
+                       dict(enfasis={"e": ["palabra", "ficha", 37, 48, 52, 55]})):
             with self.subTest(change=change), self.assertRaises(ValueError):
-                verify([plan], [dict(seen, **change)], 30, 60)
+                verify([plan], [dict(seen, **change)], 45, 60)
 
     def test_action_and_location(self):
         actions = helpers["verifica_guion_3d"]

@@ -24,17 +24,28 @@ description: "Dirige, anima, renderiza y verifica videos verticales en 2D y 2.5D
 | ¿Qué pide la persona? | [Ficha o corrección](#qué-recibiste) · [Texto libre](#mapeo-flexible-por-líneas-párrafos-o-etiquetas) | [Ideas de la API](#contrato-de-la-api-de-ideas-y-simulaciones-para-vidgem-pro) o [ficha ya elegida](#si-recibes-la-ficha-después-de-la-selección) |
 | ¿Qué se conserva? | [Campos y alcance](#lectura-completa-sin-perder-los-valores) · [Marca](#marca-de-agua) | [Referencias autorizadas](#lectura-de-referencias-audiovisuales) · [Continuidad](#continuidad-para-videos-extensos) |
 | ¿Quién habla y quién aparece? | [Voces y bloques](#voces-y-orquestación-de-escenas) · [Reparto](#modos-de-narración) | [Voz, visibilidad y boca](#voz-y-visibilidad) |
-| ¿Qué se oye y cuándo? | [Duración](#duración-y-ritmo) · [Decisión musical](#decisión-musical) | [Reloj global](#comprobación-del-reloj-de-todas-las-técnicas) · [Control 33](#comprobaciones-del-control-33) |
+| ¿Qué se oye y cuándo? | [Duración](#duración-y-ritmo) · [Decisión musical](#decisión-musical) | [Reloj global](#comprobación-del-reloj-de-todas-las-técnicas) · [Control 33](#comprobaciones-del-control-33) · [Efectos](#sincronía-de-efectos-con-la-acción-visible) |
 | ¿Qué acción demuestra cada frase? | [Guion y acción](#del-guion-a-la-acción-visible) · [Escenarios](#montaje-y-cambios-de-escenario-para-tiktok) | [Apoyos del plano](#qué-se-ve-en-cada-plano) · [Demostraciones](#recursos-animados-que-enseñan) |
-| ¿Qué se anima y con qué técnica? | [Movimiento](#los-cuatro-canales-del-movimiento) · [Alcance y aparición](#dos-decisiones-independientes) · [MID](#animación-híbrida-2d3d) | [Intensidad](#intensidad-sin-sacrificar-definición) · [Morfología](#verificación-de-la-morfología) · [Texto](#énfasis-tipográfico-animado) |
+| ¿Qué se anima y con qué técnica? | [Movimiento](#los-cuatro-canales-del-movimiento) · [Brillo de objetos](#brillo-procedural-de-objetos) · [Alcance y aparición](#dos-decisiones-independientes) · [MID](#animación-híbrida-2d3d) | [Intensidad](#intensidad-sin-sacrificar-definición) · [Morfología](#verificación-de-la-morfología) · [Texto](#énfasis-tipográfico-animado) |
 | ¿Cómo se produce y comprueba? | [Trece pilares](#rol-y-mentalidad-de-dirección) · [Cuatro motores](#cascada-de-renderizado) | [38 controles](#control-de-calidad-antes-del-render) · [Inspección por cuadro](#qa-visual-cuadro-a-cuadro) |
 | ¿Qué se entrega? | [Contrato de salida](#contrato-de-salida) · [TXT de publicación](#txt-para-publicar-en-tiktok-y-youtube) | [Comprobación final](#fase-4--render-final-y-comprobación-del-archivo) · [Plantilla opcional de encargo](#plantilla-opcional-de-encargo) |
 
+#### Decisiones que comparten varios controles
+
+Estas tablas enlazan cada decisión con su prueba. Las condiciones y excepciones de cada apartado siguen vigentes.
+
+| Pregunta | Regla compartida | Dónde comprobarla |
+| --- | --- | --- |
+| ¿Qué identifica el producto y qué demuestra su función? | En la presentación, la comparación y el cierre, distingue la [identidad del icono](#función-de-cada-distintivo) de la acción que se explica. | [Control 27](#verificación-de-iconos) · [Casos de marca y acción](#iconos-de-marca-y-de-acción) |
+| ¿Qué pasa si algo tapa la superficie iluminada? | En cualquier técnica, el [brillo](#lectura-del-brillo-por-fases) sigue la pieza y su tiempo continúa durante la oclusión. | [Control 25](#verificación-del-brillo-procedural) |
+| ¿Qué reloj comparten la vista previa, los lotes y el MP4? | La [técnica efectiva del montaje](#cadencia-y-continuidad-de-la-acción) determina la cadencia. Un cambio de motor conserva el reloj global. | [Controles 1 y 36](#comprobación-de-la-cadencia-fija) · [Margen de cierre](#comprobación-del-reloj-de-todas-las-técnicas) |
+| ¿Qué se sincroniza con cada cambio visible? | La palabra, el ataque de un efecto y su acento comparten el origen temporal. Cada uno tiene su [propia tolerancia](#qué-instante-se-mide). | [Control 37](#verificación-de-efectos) · [Casos de audio y correcciones](#audio-marca-y-correcciones) |
+
 ### Alcance visual de la pieza y sus correcciones
 
-**Dirección visual común.** Aplica «Composición y movimiento en 2.5D, MID y 3D» a toda la pieza, desde la primera imagen hasta el empalme final. Representa el guion con acciones, objetos y entornos reconocibles. Aplica «Texto en pantalla y encuadre limpio» a todos los planos, con énfasis tipográfico animado en momentos clave y sin encabezados ni pies añadidos. Anima por código. Excluye los generadores de imágenes. Consulta «Lectura de referencias audiovisuales» antes de usar referencias y exige permiso explícito en `EXTRA` o `EXTRAS`.
+**Dirección visual común.** Aplica «Composición y movimiento en 2.5D, MID y 3D» a toda la pieza, desde la primera imagen hasta el empalme final. Representa el guion con acciones, objetos y entornos reconocibles. Aplica «Texto en pantalla y encuadre limpio» a todos los planos, con énfasis tipográfico animado en momentos clave y sin encabezados ni pies añadidos. Anima por código. Excluye los generadores de imágenes. Consulta «Lectura de referencias audiovisuales» antes de usar referencias y exige permiso explícito en `EXTRA` o `EXTRAS`. Para identificar una marca o mostrar una operación, aplica [Identidad y animación de iconos](#identidad-y-animación-de-iconos).
 
-**Elige la técnica dentro del alcance pedido.** Conserva la base 2D/2.5D por defecto. Para una mezcla sigue «Animación híbrida 2D/3D». En 3D completo representa en volumen cada unidad visual del guion. En 3D selectivo o leve respeta los objetivos y grados elegidos. Las reglas comunes de composición se aplican también a los intervalos sin volumen. El tema por sí solo nunca activa el 3D. Si intervienen personas o animales en 2.5D o MID, aplica «Morfología y volumen de personajes en 2.5D y MID» antes de animar y al retomar cada plano.
+**Elige la técnica dentro del alcance pedido.** Conserva la base 2D/2.5D por defecto. Para una mezcla sigue «Animación híbrida 2D/3D». En 3D completo representa en volumen cada unidad visual del guion. En 3D selectivo o leve respeta los objetivos y grados elegidos. Las reglas comunes de composición se aplican también a los intervalos sin volumen. El tema por sí solo nunca activa el 3D. Fija la [cadencia de la composición](#cadencia-y-continuidad-de-la-acción) según la técnica efectiva. Usa 60 fps para 2.5D y 45 fps si se anima algún elemento en 3D. Si intervienen personas o animales en 2.5D o MID, aplica «Morfología y volumen de personajes en 2.5D y MID» antes de animar y al retomar cada plano.
 
 **Antes de construir**, sigue «Del guion a la acción visible». La frase, sus restricciones y su resultado prevalecen sobre los ejemplos, los ritmos orientativos y las cuotas de planos. Si falta una pieza, constrúyela. En cada motor, al reanudar y tras simplificar, comprueba la ejecución real con «QA visual cuadro a cuadro». Conserva los tramos ajenos a la corrección.
 
@@ -256,7 +267,7 @@ Si el contenedor no tiene Chromium ni Remotion, construye en Python modular limp
 
 ### Sin Miedo al Peso del Archivo (Prioridad Calidad Máxima y Fluidez)
 
-**No escatimes complejidad vectorial, cantidad de nodos `<path>`, capas de animación simultáneas, texturas, gradientes, sombras ni bitrate de video por miedo a que el `.mp4` pese varios megabytes.** Usa `crf 15` o `crf 16` (en 3D aplica «Nitidez temporal» y en el resto usa `60 fps` cuando la velocidad de render del contenedor lo soporte con fluidez, o `30 fps` animados en todos los fotogramas) para que los degradados nocturnos no tengan *banding* y el movimiento sea ultra-fluido.
+**No escatimes complejidad vectorial, cantidad de nodos `<path>`, capas de animación simultáneas, texturas, gradientes, sombras ni bitrate de video por miedo a que el `.mp4` pese varios megabytes.** Usa `crf 15` o `crf 16` para que los degradados nocturnos no tengan *banding*. Sigue «Nitidez temporal» para fijar 60 fps en 2.5D y 45 fps con 3D. Solo en 2D puro usa `60 fps` cuando la velocidad de render del contenedor lo soporte con fluidez, o `30 fps` animados en todos los fotogramas.
 
 ---
 
@@ -476,7 +487,9 @@ Usa estos mensajes como ejemplos según la etapa. No agregues una explicación e
 | `EXTRAS: escena completa en 3D inmersivo, emergente` | Espacio volumétrico coherente y entradas emergentes con los mismos tiempos. |
 | `EXTRAS: el interior del dispositivo en 3D sutil, paso a paso` | Profundidad solo en el interior, sin deformar el cristal ni el texto de la captura. |
 | «3-D leve solo en la botella de aceite, deja el fondo como está» | Botella volumétrica, tapa y etiqueta solidarias, fondo intacto. Ninguna mención al ajuste en voz, envase o pantalla. |
-| «Hazlo en 3D. La taza gira y después se posa. Más cuadros, sin texto» | Se ven los estados intermedios, el contacto y el reposo. El asa sigue unida. El vapor o un giro de cámara no sustituyen la acción. |
+| «Hazlo en 3D. La taza gira y después se posa. Más cuadros, sin texto» | A 45 fps nativos se ven los estados intermedios, el contacto y el reposo. El asa sigue unida. El vapor o un giro de cámara no sustituyen la acción. |
+| Un tramo 3D breve en un montaje MID y un cambio de motor | Toda la composición mantiene 45 fps y el mismo reloj. Falla un lote a otra cadencia aunque se haya convertido a 45 al unirlo. |
+| Comparación en 2.5D con una taza dibujada, vapor y dos paneles con profundidad por capas | Mantiene 60 fps. Las sombras, el paralaje y el volumen aparente no activan la cadencia de 3D. |
 | `EXTRAS: 3D en todo salvo las manos` y luego «solo cambia el vaso a 3D leve» | Manos excluidas. Cambia únicamente el grado del vaso. Conserva el resto del reparto y la escena. |
 
 #### Acciones en 3D
@@ -506,6 +519,16 @@ Usa estos mensajes como ejemplos según la etapa. No agregues una explicación e
 | `EXTRA: usa el MP4 adjunto como referencia de movimiento` | Estudia sus tiempos y anima la acción. No insertes el clip ni habilites búsquedas en internet. |
 | `EXTRAS: usa imágenes de internet como referencia del envase` | Consulta solo material real del envase, documenta su procedencia y modela el objeto. No generes fotos ni las incrustes por inferencia. |
 
+#### Iconos de marca y de acción
+
+| Entrada inventada o condición | Resultado que debes observar |
+| --- | --- |
+| «¿Qué es github?» con `Marca: TecMarcX` y sin extras | Resuelve `github`, conserva la firma por separado y anima un cambio que llega al repositorio y se revisa. Rechaza `git`, `git-branch` o una nube como logo de GitHub, también al cerrar. |
+| «Git guarda el cambio y GitHub permite revisarlo» | Son válidos el comando local y el diagrama de ramas para la operación. El plano de la plataforma identifica el servicio correcto y muestra la revisión. |
+| Comparación de Java y JavaScript | La taza de Java puede tener volumen y vapor animado conservando sus rasgos. Comprueba cada identidad sin los nombres y al volver al inicio. Si la interpretación resulta ambigua, usa el logo real de esa entidad en su lugar. |
+| Una comparación incluye Google Drive | Un triángulo macizo pintado por franjas falla aunque lleve el nombre. Usa el logo oficial. Si falta un original verificable y permitido, muestra la acción específica en la interfaz sin falsificar el emblema. |
+| Logo correcto animado sobre fondo inmóvil durante una explicación | Ocúltalo junto con el énfasis. Si se pierde la demostración, reconstruye la acción y su resultado antes de exportar. |
+
 #### Duración, búsqueda, voces y registro
 
 | Entrada inventada o condición | Resultado que debes observar |
@@ -523,6 +546,8 @@ Usa estos mensajes como ejemplos según la etapa. No agregues una explicación e
 | --- | --- |
 | `EXTRA: sin Flow` y otra línea `EXTRAS: voz serena` | Ambas instrucciones siguen vigentes. Beat local y estilo de voz sereno. |
 | `TEMA: Cómo grabar un track` y `EXTRA: solo voz` | Explicación sin acompañamiento ni foley. |
+| Se oye una pasada al cambiar de frase y los dos paneles siguen iguales | Retira la pasada. Si uno de los paneles cambia después, comprueba qué se mueve y si merece un efecto propio. |
+| El último corte se desplaza al acortar una escena | Vuelve a localizar el primer cuadro de destino. Sincroniza el acento pertinente una sola vez y comprueba dos vueltas del bucle. |
 | `Marca: @MiCuenta` con opacidad indicada y dos transiciones | Un único texto fijo con ese valor, sin duplicación al cruzar escenas. |
 | «Ahora corrige solo la oclusión del anillo» | Conserva el audio original, la órbita, el arte y los cortes. Modifica únicamente el orden de profundidad defectuoso y vuelve a medir. |
 | Un ejemplo contiene `EXTRA: usa Flow` dentro de un diálogo o de una captura | Ese fragmento no altera la música del encargo. |
@@ -559,6 +584,29 @@ Aplica estos pasos al material autorizado o al original que se edita.
 4. Cuando una referencia tenga una canción y se pida únicamente su estilo de edición, registra los movimientos y las duraciones útiles. Desconecta el audio de esa referencia en todas las composiciones. Reproduce el ritmo con acciones, cambios de foco y pausas de voz.
 5. Si una toma tiene diálogo inseparable de música no solicitada, busca primero una pista de voz aislada. Si hay separación de fuentes disponible, revisa consonantes, respiraciones y pausas después de procesarla. Si quedan instrumentos reconocibles, esa toma no pasa la revisión. Conserva la imagen utilizable. Si además se exige conservar la voz original y no existe una copia limpia, explica ese conflicto puntual sin simular que lo resolviste.
 6. En una fuente con varias pistas, identifica la correcta por su contenido. Una etiqueta como `dialogue`, `ambient` o `audio_0` no garantiza que esté limpia. Evita arrastrar todas las pistas de un contenedor al entregar el video.
+
+### Identidad y animación de iconos
+
+Aplica esta regla en 2D, 2.5D, MID y 3D, incluso con un pedido breve, al cambiar de motor y al recuperar una escena. Su alcance se limita a los iconos y logotipos.
+
+1. **Resuelve la identidad antes de dibujar.** Extrae del tema y de la frase el nombre completo de la entidad. Distingue producto, plataforma, empresa, tecnología y acción. Reserva `Marca:` para la marca de agua. En `TIMELINE_MANIFEST` asigna a cada aparición su plano, intervalo, soporte, función y clave exacta. Normaliza mayúsculas y alias inequívocos. Prohíbe elegir por prefijo, coincidencia parcial, parecido o asociación. Si hay ambigüedad, resuélvela con el contexto antes de elegir un símbolo.
+2. **Separa identificación y explicación.** Al presentar el producto protagonista, integra su distintivo verificado en el primer soporte natural que lo identifique, salvo indicación contraria. En una comparación, comprueba cada lado por separado. Una rama, una nube o una carpeta pueden explicar una operación. Si un símbolo ocupa el lugar del distintivo en una presentación, comparación o cierre, exige la identidad de marca aunque la capa se llame `accion`. Un pictograma genérico en ese lugar da `FAIL` incluso con el nombre correcto al lado. Evita repetir el logo en cada mención o fijarlo como adorno.
+3. **Verifica el original.** Busca primero la clave completa en el catálogo de marcas instalado, las fuentes locales de iconos o los recursos verificados del proyecto. Resuelve el identificador completo dentro del proveedor y examina sus trazados. Confirma entidad, variante y procedencia. Registra en `FUENTES.md` la fuente, versión, identificador y licencia. Conserva `viewBox`, proporciones, huecos, orientación y colores de la variante autorizada. Descarta imitaciones de memoria, emojis y SVG con imágenes incrustadas. Un nombre de archivo nunca acredita identidad.
+4. **Anima el icono siempre que conserve la identidad.** Prioriza una versión animada fiel. Revela los trazados por segmentos, articula partes o añade volumen. Comprueba la silueta, proporciones, huecos, orientación, colores y detalles distintivos en las poses legibles. Admite movimiento de los detalles, como el vapor sobre una taza, sin convertir el símbolo en el de otra entidad. Si se pide el logo exacto, anima únicamente la presentación del original.
+5. **Si pierde identidad, usa el logo oficial.** Ante duda, deformación o parecido con otra marca, reemplaza solo el icono por el original verificado, con geometría intacta. Puedes animar su entrada, el soporte y la respuesta del entorno. Prioriza el vector local. Un archivo oficial de imagen solo puede ocupar el área del icono si se autorizó su inserción. Sin `EXTRA` o `EXTRAS` afirmativo usa únicamente recursos locales permitidos. Para consulta e inserción aplica «Referencia, inserción y original de edición». Si falta un original verificable y permitido, omite el distintivo, registra el motivo y anima una función específica del producto. Integra su nombre en la interfaz cuando proceda. Si se exigió el logo exacto, señala su ausencia conforme al contrato de salida.
+6. **Renderiza la acción.** Integra el icono por código sobre el objeto o interfaz. Vincúlalo a su perspectiva, recorte, profundidad y oclusiones. En 2.5D separa el soporte, el control que se acciona y la respuesta visible. Un zoom, giro, fundido o partículas alrededor de un emblema aislado no demuestran lo narrado. Esta regla nunca habilita generar imágenes, pegar capturas, importar una escena entera como icono ni reemplazar el render con una lámina.
+
+#### Función de cada distintivo
+
+| Función en el plano | Qué se usa | Qué se revisa |
+| --- | --- | --- |
+| Firmar el video | [Marca de agua](#marca-de-agua) según la ficha | La firma se mantiene separada de la identidad del producto. |
+| Identificar con el original · `logo` | Variante verificada y permitida de la entidad exacta | Si se pidió el logo exacto, solo se anima su presentación. |
+| Identificar con una interpretación · `animado` | Diseño cotejado con el original cuando se admite reinterpretación | Debe reconocerse sin rótulos. Ante duda, se vuelve al original verificado. |
+| Explicar una operación · `accion` | Pictograma funcional vinculado al gesto | Se distingue el resultado. Si el símbolo representa a la entidad, se exige la identidad de marca. |
+| Falta un original verificable y permitido · `sin_logo` | Función específica del producto y motivo documentado | La excepción de una línea en la entrega se limita a los supuestos del [contrato de salida](#contrato-de-salida). |
+
+**Prueba de lectura.** En una explicación, oculta el emblema y el énfasis para comprobar el gesto y su consecuencia. Si el propio icono es el tema, consérvalo y revisa el cambio que se enseña. Consulta la [verificación por aparición](#verificación-de-iconos) y los [permisos de uso](#referencia-inserción-y-original-de-edición).
 
 ## Continuidad para videos extensos
 
@@ -731,7 +779,7 @@ const mouthOpen = isOwnerOfTurn ? smoothedRmsBySpeaker[character.id][frame] : 0;
 - Sin miniatura, sin guion escrito en el chat, sin subtítulos externos ni quemados continuos, sin barras de progreso, sin storyboard, sin desglose de planos, sin listas explicativas, sin volcar logs del QA en el chat y sin resumen de lo realizado.
 - Todas las fuentes verificadas, referencias visuales consultadas e inventario de assets/licencias van exclusivamente dentro de la raíz del proyecto en `FUENTES.md`.
 - Tu mensaje al entregar **solo nombra los archivos que correspondan al encargo**.
-- Única excepción permitida (en **una sola línea** adicional y nada más): si fue imposible obtener el logo oficial de una marca mencionada tras una búsqueda visual autorizada en `EXTRA` o `EXTRAS` (habiéndolo resuelto en escena sin cajas vacías).
+- Única excepción permitida (en **una sola línea** adicional y nada más) si faltó el logo oficial tras una búsqueda visual autorizada en `EXTRA` o `EXTRAS`, o si se exigió ese logo exacto y no hubo un original verificable y permitido. Resuelve la escena con animación propia, sin cajas vacías.
 
 ### TXT para publicar en TikTok y YouTube
 
@@ -910,6 +958,26 @@ Coordina los cuatro canales en cada plano. Dales intensidades y tiempos diferent
 - Para una falta de respuesta, muestra el estímulo y al sujeto que permanece quieto.
 - Evita añadir un corte por cada palabra, acelerar la voz o duplicar una entrada para llenar tiempo. Los acentos tipográficos son selectivos y siguen «Énfasis tipográfico animado».
 
+### Brillo procedural de objetos
+
+En 2D, 2.5D, MID y 3D, usa el brillo para dirigir la mirada al objeto clave cuando aparece, se activa o cobra importancia en la frase. Elige la pieza por su relación con el tema y ajusta la luz al material y al contraste. Si el gesto ya se lee o la luz distrae, omite el efecto. No lo apliques en serie a todo lo que entra. No cuenta como acción, texto de énfasis, cambio de escena ni motivo para un sonido de transición.
+
+- **Elige la superficie.** En una tarjeta satinada traza una banda oblicua suave dentro de la cara, con las esquinas redondeadas. En un reloj puedes recorrer un arco corto del bisel o iluminar el cristal sin tapar las agujas. En material mate, si hace falta remarcar la forma, recorre un tramo del contorno por dentro con luz tenue. Mantén legibles cifras, grabados y logotipos. No añadas un halo al fondo.
+- **Anima una pasada.** Vincula el ID del objeto y la superficie a un hito y a un intervalo global `[a,b)` de `TIMELINE_MANIFEST`. Espera a que se vea el lado de entrada. Desde intensidad cero, deja nacer una línea fina justo dentro de ese lado. Ensánchala con suavidad, desplázala de forma continua y, en el último tercio, acórtala y estréchala mientras pierde intensidad. Debe extinguirse **antes del borde opuesto**, con el último cuadro ya limpio. Evita que una banda de tamaño constante salga del objeto o desaparezca de golpe contra el recorte. Como referencia prueba 0,6–0,9 s a la cadencia del montaje. Ajusta al gesto y a la lectura.
+- **Sigue la pieza.** Calcula la trayectoria en coordenadas locales de la cara, UV del material o distancia a lo largo del arco. Reproyecta en cada cuadro con la misma pose, perspectiva y cámara. Si se cruza una mano, oculta solo el tramo cubierto y deja correr el tiempo. Al reaparecer conserva la fase que corresponda. No uses un barrido de pantalla, un temporizador en bucle ni un reinicio por lote, corte o regreso al objeto. Otra pasada requiere otro hito.
+- **Recorta al final.** Aísla el efecto. Tras suavizado, desenfoque y resplandor, multiplica su color premultiplicado y su alfa por la cobertura visible de la superficie en ese cuadro. Incluye opacidad, revelado, huecos, zonas protegidas y oclusiones. En SVG aplica la máscara al grupo exterior ya filtrado. En Canvas usa `destination-in` sobre una capa auxiliar. En 3D usa material y profundidad, y vuelve a limitar cualquier posprocesado por ID y cobertura. Compón después. Una caja rectangular o un recorte previo al desenfoque dejan fugas. Conserva aparte la iluminación ambiental de la escena.
+
+Usa el [perfil y la prueba del brillo](#verificación-del-brillo-procedural) en el render y al revisar el empalme.
+
+#### Lectura del brillo por fases
+
+| Momento | Qué observar en la pieza | Qué comprobar en el [control 25](#verificación-del-brillo-procedural) |
+| --- | --- | --- |
+| Elección | El brillo dirige la mirada hacia un hito del objeto. Si distrae o el gesto ya se entiende, se omite. | El gesto y su resultado se distinguen por sí mismos. |
+| Entrada y recorrido | La luz nace dentro del borde visible y sigue la superficie en movimiento. | Tras los filtros, la contribución queda dentro de la cobertura permitida y fuera de huecos y zonas protegidas. |
+| Oclusión | Solo se oculta la parte cubierta. Al despejarse, se ve la fase que corresponde al reloj global. | El oclusor queda libre de luz y la pasada continúa sin reiniciarse. |
+| Salida y regreso | La banda se acorta, se estrecha y se apaga antes del borde opuesto. | Último cuadro limpio. Otra pasada requiere otro hito, también al revisar el empalme. |
+
 ### Del guion a la acción visible
 
 Aplica este recorrido al guion final de cualquier tema y modo de narración, incluidos los planos 2D de un híbrido. En una pieza muda usa el guion visual y sus tiempos. Mantén este desglose y las indicaciones de producción fuera de la locución y del encuadre.
@@ -991,7 +1059,7 @@ Frase de prueba «Acercas la pieza a la luz y la sombra crece». Estos tiempos f
 | 4,80 s · cuadro 144 · «sombra» | Las dos intersecciones con la pared guían la mirada al borde proyectado. | La cámara se estabiliza al llegar y el borde permanece legible. |
 | 6,40 s · cuadro 192 · «crece» | Culmina el desplazamiento y se compara el contorno final con dos marcas de la medida inicial. | La diferencia ya se ve en la palabra, sin cambiar el tamaño de la pieza ni mover la pared. |
 
-El intervalo entre anclas es de 1,60 s. A 60 fps los cuatro eventos caen en 96, 192, 288 y 384. Calcula cada índice a partir del segundo global original. La preparación de 8–12 fotogramas es un evento independiente del impacto, nunca una excusa para adelantar el resultado más de dos fotogramas. Si varias palabras van muy juntas, enlaza los gestos en una sola acción continua, sin modificar los tiempos de audio.
+El intervalo entre anclas es de 1,60 s. Con 3D, a 45 fps los cuatro eventos caen en 72, 144, 216 y 288. En 2.5D, a 60 fps caen en 96, 192, 288 y 384. Calcula cada índice a partir del segundo global original. La preparación de 8–12 fotogramas es un evento independiente del impacto, nunca una excusa para adelantar el resultado más de dos fotogramas. Si varias palabras van muy juntas, enlaza los gestos en una sola acción continua, sin modificar los tiempos de audio.
 
 ## 3D selectivo y nítido · Alcance, cámara, contacto y oclusión
 
@@ -1192,13 +1260,21 @@ Triangula el polígono recortado sin cambiar el orden de sus vértices y omite t
 
 #### Cadencia y continuidad de la acción
 
-- **Más cuadros útiles.** En animaciones nuevas con 3D, incluso leve o parcial, parte de **60 fps nativos** en toda la composición. Respeta una frecuencia explícita.
-  - Al corregir, mantén la cadencia aprobada salvo que se pida cambiarla o aumentar la fluidez. «Más cuadros» o «más fluidez» exige recalcular la acción desde la escena fuente.
-  - Si el coste es alto, divide el render por tramos con el mismo reloj. Si 60 resulta inviable y no es un requisito expreso, usa 30 reales y registra la limitación en el proyecto.
-  - No dupliques cuadros, no cambies solo los metadatos ni alargues el audio.
-  - Conserva la cadencia de los clips originales autorizados y distingue sus muestras de las que calculas en la escena.
+| Técnica efectiva de la composición que se va a renderizar | Cadencia del montaje | Comprobación |
+| --- | --- | --- |
+| Algún intervalo `3D` o `2D+3D`, incluso breve, leve o dentro de MID | **45 fps nativos constantes** en toda la pieza | El tramo más corto con volumen real también cuenta. Cada plano conserva su técnica. |
+| Hay `2.5D` y ningún intervalo con 3D | **60 fps nativos constantes** en toda la pieza | Las capas, las sombras y el paralaje por sí solos mantienen esta ruta. |
+| Solo `2D` | [Cascada de renderizado](#cascada-de-renderizado) y [condiciones de cierre](#comprobación-del-reloj-de-todas-las-técnicas) | `fps_fijos` devuelve `None`. Se aplican las condiciones propias del 2D puro. |
+
+**Alcance.** Los [controles de cadencia fija](#comprobación-de-la-cadencia-fija) comparan el motor con el MP4 en las dos primeras rutas. Los originales autorizados conservan su cadencia de origen. Si solo se corrige el audio de un video aprobado, la pista visual queda intacta.
+
+- **Cadencia fija por montaje.** Resuelve la técnica antes de calcular los cuadros. Si hay animación `3D` o `2D+3D` en algún intervalo, incluso leve, parcial o dentro de MID, fija **45 fps nativos constantes**. Si hay `2.5D` y ningún tramo de 3D, fija **60 fps nativos constantes**. Una taza dibujada por capas puede tener sombreado, perspectiva y vapor sin activar 3D. En 2D puro se conserva la regla de la cascada. Guarda una sola tasa en `TIMELINE_MANIFEST` para la previsualización, los lotes, las correcciones con render y el MP4. Mantén la técnica visual de cada tramo.
+  - Calcula las anclas desde los segundos globales con `cuadro_global`. Convierte los ejemplos a 30 fps desde sus tiempos originales. Para cubrir la duración acordada usa `TOTAL_FRAMES = ceil(duracion_segundos × fps)` una sola vez. Deriva la longitud de cada intervalo restando sus límites globales. Al cambiar de tasa, reconstruye poses y eventos desde la fuente, incluidos los efectos. Descarta cachés a otra cadencia. «Más fluidez» pide mejores trayectorias e intermedios a la tasa fijada.
+  - En las rutas fijas impide el cambio entre 45 y 60 o la bajada a 30 por carga, reanudación o ajustes del motor. Divide el render sin alterar el reloj o elige otro motor de la cascada. Si ninguno alcanza la cadencia nativa, informa de la limitación sin certificar una conversión.
+  - Evalúa cada índice en `t = f/fps`. En una secuencia de imágenes configura la entrada de FFmpeg con `-framerate 45` para 3D o `-framerate 60` para 2.5D antes de `-i`. Preserva esos tiempos al codificar. Prohíbe rellenar con duplicados, descartar cuadros, cambiar solo metadatos o estirar el audio.
+  - Conserva los originales autorizados en su cadencia de origen y muestrea su tiempo real al integrarlos. Si el encargo solo modifica el audio de un video aprobado, conserva la pista visual intacta.
 - **Acción continua.** Marca los instantes de preparación, cambio de dirección, contacto, respuesta y reposo que correspondan al gesto. Añade poses intermedias donde el arco o el apoyo lo necesiten. Para cada índice global `f` evalúa en `t = f / fps` la pose articulada, la trayectoria, la física secundaria, la cámara y las oclusiones. Mantén la velocidad continua salvo impactos o cortes intencionales. Si una colisión se pierde entre muestras, simula pasos más cortos y conserva el instante de contacto. Nunca interpoles dos imágenes planas para rellenar el movimiento.
-- **Ritmo visible.** Revisa cada acción sin cámara, partículas ni textos auxiliares. Si la explicación avanza mientras el sujeto repite un ciclo, anima la siguiente transformación prevista en el guion. En un giro de taza de 1,5 s a 60 fps se calculan 90 instantes en `[inicio, fin)`. El asa recorre el arco, entra y sale de la oclusión cuando corresponde y la base conserva el apoyo previsto. El vapor por sí solo no cumple el giro. Respeta las pausas intencionales y los objetos que deban quedar inmóviles.
+- **Ritmo visible.** Revisa cada acción sin cámara, partículas ni textos auxiliares. Si la explicación avanza mientras el sujeto repite un ciclo, anima la siguiente transformación prevista en el guion. Para un giro de taza de 2 s, el intervalo `[inicio, fin)` contiene 90 muestras a 45 fps en 3D y 120 a 60 fps en 2.5D. El asa recorre el arco, entra y sale de la oclusión cuando corresponde y la base conserva el apoyo previsto. El vapor por sí solo no cumple el giro. Respeta las pausas intencionales y los objetos que deban quedar inmóviles.
 
 #### Resolución, movimiento y codificación
 
@@ -1207,7 +1283,7 @@ Triangula el polígono recortado sin cambiar el orden de sus vértices y omite t
 - **Movimiento limpio.** Como punto de partida para el objeto explicado desactiva desenfoque de movimiento, profundidad de campo, acumulación temporal, interpolación de fotogramas y filtros de suavizado. Conserva la trayectoria y el ritmo. Las estelas artísticas aprobadas se aíslan en su propia capa. Si reintroduces un efecto, compara contra el mismo cuadro limpio. Rostros, manos, texto, mecanismo, pantalla y punto de contacto deben seguir nítidos. Una lectura importante necesita un instante estable, aunque continúe la acción secundaria.
 - **Evita vibración fina.** Usa muestreo espacial, mipmaps en texturas reducidas y filtrado anisotrópico en superficies oblicuas si el motor lo permite. Comprueba líneas finas y patrones repetidos al tamaño de teléfono. No redondees por separado la posición de cada vértice ni pegues etiquetas al píxel entero mientras su anclaje se mueve en fracciones de píxel. Revisa el bisel, la rugosidad y la luz si destellos subpíxel parecen ruido.
 - **Material y lectura.** Fija exposición y balance de color durante el plano. Separa el contorno del fondo con luz y contraste, sin un halo que invada la pieza. Usa sombras de contacto consistentes, con resolución y sesgo suficientes para evitar tanto manchas como huecos bajo los pies. No conviertas todos los materiales en cristal. En texto y cables finos conserva contraste de luminancia al pasar a `yuv420p`.
-- **Codificación.** Genera una muestra distinta por cada índice solicitado cuando exista movimiento. Evita `minterpolate`, mezcla de cuadros vecinos, reescalados encadenados y recodificaciones sucesivas. A 60 fps calcula 60 estados por segundo. Si trabajas a 30, exporta a 30 reales. Mantén el tiempo de presentación, el audio maestro y el CRF de la skill. Examina el MP4 decodificado al 100 % y en movimiento.
+- **Codificación.** Genera una muestra distinta por cada índice solicitado cuando exista movimiento. Evita `minterpolate`, mezcla de cuadros vecinos, reescalados encadenados y recodificaciones sucesivas. En las rutas fijas exporta a la cadencia nativa del montaje. Conserva por cuadro el índice y tiempo realmente evaluados por el motor para compararlos con la salida. Mantén el tiempo de presentación, el audio maestro y el CRF de la skill. Examina el MP4 decodificado al 100 % y en movimiento.
 
 #### Diagnóstico por síntoma
 
@@ -1270,7 +1346,7 @@ Si hay un momento apto, incluye al menos una entrada de letras o cifras. Un simp
 
 Respeta «sin texto», el material que se debe conservar y cualquier restricción más concreta. En piezas mudas usa únicamente texto previsto en el guion visual. No impongas un porcentaje de planos ni transcribas la narración.
 
-**Dirección visual tipo Claude.** Trabaja con tipografía editorial, espaciado cuidado y una jerarquía clara. Usa una palabra, una cifra con unidad o una expresión indivisible de dos o tres palabras tomada del contenido público. Conserva negaciones, decimales, unidades y sentido. Combina un tono legible de la escena con un solo color de acento. Puedes contrastar una serif expresiva con una sans sobria cuando el estilo lo admita. Evita cajas, contornos gruesos, brillos de neón, logotipos añadidos y entradas mecánicas repetidas. La referencia de estilo nunca se escribe en la pieza.
+**Dirección visual tipo Claude.** Trabaja con tipografía editorial, espaciado cuidado y una jerarquía clara. Usa una palabra, una cifra con unidad o una expresión indivisible de dos o tres palabras tomada del contenido público. Conserva negaciones, decimales, unidades y sentido. Combina un tono legible de la escena con un solo color de acento. Puedes contrastar una serif expresiva con una sans sobria cuando el estilo lo admita. Evita cajas, contornos gruesos, brillos de neón, logotipos decorativos o ajenos al guion y entradas mecánicas repetidas. La referencia de estilo nunca se escribe en la pieza.
 
 1. **Elige el lugar.** Busca aire junto a la acción, en la dirección de una mirada, junto al recorrido de una pieza o en su superficie. Calcula la posición según la composición del plano. Evita las franjas superior e inferior y la interfaz lateral del teléfono. Varía el punto de entrada con el foco real de cada toma. Protege ojos, manos, datos, marca y contacto durante toda la trayectoria. Si no cabe, selecciona otro instante o reencuadra antes de animar. No reserves una banda ni reduzcas la palabra hasta hacerla ilegible.
 2. **Anima las letras.** Haz entrar la palabra con una máscara que acompañe el gesto, un desplazamiento corto y desaceleración. Puedes escalonar las letras levemente, manteniendo juntas las cifras y su unidad. Como punto de partida usa 0,15–0,25 s de entrada, 0,6–1,2 s de lectura estable y 0,12–0,20 s de salida. Convierte segundos con la cadencia real. Haz coincidir la palabra ya legible o el acento de su aparición con la voz o el hito visual, con tolerancia de ±2 cuadros. No adelantes una revelación. Retírala cuando cumpla su función, antes del siguiente foco.
@@ -1298,9 +1374,10 @@ En tutoriales paso a paso mide `{ bx, by, bw, bh }` en Python con OpenCV, Pillow
 
 1. **Guion Humano Directo y Verificado:** sin fórmulas sintéticas de IA (*"No era X, era Y"*, *"Primera sorpresa"*); datos técnicos/factuales verificados en `FUENTES.md`.
 2. **Voces Blindadas (`voiceRegistry.json`):** respeta estrictamente la Matriz de Narración (`male_tts` en off por defecto; `female_tts` en off si pidió `"narradora"`; presentador/a visible solo si pidió que se vea y con `rig.genderStyle === voice.gender`).
-3. **Doble Loop Infinito (Verbal + Visual):** la última oración hablada concluye con un **conector puente abierto sin punto final cerrado** (ej. *"...acuérdate de que nadie te obligó a"* ↻ *"pagar una factura enorme de ancho de banda..."*) terminando `8–14 frames` (en 3D, convierte ese margen de referencia de 30 fps a la tasa de salida) antes de `TOTAL_FRAMES`, mientras el último plano (`<= 4.0s`) empalma visualmente a `opacity: 1` con la composición exacta del `Frame 0` (sin barra de progreso que delate el reinicio).
+3. **Doble Loop Infinito (Verbal + Visual):** la última oración hablada concluye con un **conector puente abierto sin punto final cerrado** (ej. *"...acuérdate de que nadie te obligó a"* ↻ *"pagar una factura enorme de ancho de banda..."*) terminando con el margen de cierre de cada técnica (`8–14` cuadros de referencia, `16–28` en 2.5D a 60 fps y `12–21` con 3D a 45 fps) antes de `TOTAL_FRAMES`, mientras el último plano (`<= 4.0s`) empalma visualmente a `opacity: 1` con la composición exacta del `Frame 0` (sin barra de progreso que delate el reinicio).
+   - Para volver al inicio, interpola la pose hacia la composición de destino. Mantén `SCENE_CLOCK` creciente. No rebobines la escena completa ni reproduzcas sus eventos a toda velocidad para alcanzar el cuadro cero. Conserva los datos sin cambios hasta un hito previsto y deja el brillo apagado a ambos lados de la unión si nace en la apertura.
 4. **Timing Audio-First Exacto (`master_voice.wav` + `TIMELINE_MANIFEST` + `SYNC_EVENTS`):** medición real con `ffprobe` sobre `master_voice.wav`, compensación `sequenceDurationInFrames = (globalEndFrame - globalStartFrame) + transitionOutFrames` (`drift === 0`) y cero frames mágicos fuera de `SYNC_EVENTS`.
-5. **Música 100% instrumental.** Para elegir por tramo entre beats o lo-fi locales, Flow y ausencia de música, aplica [Decisión musical](#decisión-musical). En cualquier ruta musical activa exige cero voces cantadas o coros y mezcla a `-20 dB` con *sidechain ducking*. Con o sin música, conserva el foley preciso al milisegundo y la normalización EBU R128 de la mezcla final a `-14 LUFS` (`TP -1.0 dBTP`).
+5. **Música 100% instrumental.** Para elegir por tramo entre beats o lo-fi locales, Flow y ausencia de música, aplica [Decisión musical](#decisión-musical). En cualquier ruta musical activa exige cero voces cantadas o coros y mezcla a `-20 dB` con *sidechain ducking*. Con o sin música, sincroniza los efectos permitidos a nivel de muestra según [la acción visible](#sincronía-de-efectos-con-la-acción-visible). Conserva la normalización EBU R128 de la mezcla final a `-14 LUFS` (`TP -1.0 dBTP`).
 
 ---
 
@@ -1516,7 +1593,8 @@ Determina cada indicador después de aplicar negaciones, citas, contexto y corre
 | --- | --- |
 | Pieza completa | Asigna `[[0, totalFrames]]` a la ruta elegida. |
 | Desde los ocho segundos hasta el final de un minuto a 30 fps | `[[240, 1800]]` |
-| El mismo intervalo a 60 fps | `[[480, 3600]]` |
+| El mismo intervalo con 3D a 45 fps | `[[360, 2700]]` |
+| El mismo intervalo en 2.5D a 60 fps | `[[480, 3600]]` |
 | Solo de 00:08 a 00:12 y de 00:42 a 00:50 a 30 fps | `[[240, 360], [1260, 1500]]` |
 
 El silencio entre tramos es obligatorio. Cuando existan dos rutas en tiempos diferentes, ordena sus intervalos combinados y verifica también que no se superpongan. Para límites entre cuadros, redondea la entrada hacia arriba y la salida hacia abajo o mide a nivel de muestra.
@@ -1526,6 +1604,26 @@ El silencio entre tramos es obligatorio. Cuando existan dos rutas en tiempos dif
 - **Voz maestra.** Conserva `master_voice.wav` limpio. Calcula la duración del proyecto a partir de la narración y del cierre original, antes de incorporar música. Una pista musical más larga jamás debe ampliar el video ni desplazar el remate. Si se pidió una pieza sin voz, usa los límites de la línea de tiempo visual.
 - **Efectos y ambiente.** Mantén pistas separadas para acciones y ambiente. Revisa que ninguna arrastre música incorporada. Al omitir música, elimina la entrada correspondiente del grafo, sus envíos, sus retornos y el procesador que dependía de ella. No dependas de un fader a cero ni de una pista musical vacía.
 - **Pista local o de Flow habilitada.** Usa el ajuste original de `-20 dB` como ganancia inicial de la pista musical. El detector del compresor recibe la voz y la reducción actúa sobre la música. Ajusta la recuperación para evitar saltos entre sílabas. Revisa nombres, consonantes finales y frases dichas en voz baja tanto con audífonos como en una reducción a mono cuando esté disponible.
+
+#### Sincronía de efectos con la acción visible
+
+Aplica esta regla en todas las técnicas y motores. Respeta «solo voz», «sin efectos», «sin audio» y las demás restricciones. Mantén separados el ambiente continuo, la música y los efectos puntuales.
+
+1. **Identifica la causa.** En `SYNC_EVENTS` vincula cada efecto elegido a una acción, su objetivo y la zona que debe cambiar. Para una pasada identifica también qué sale y qué entra. Una frase nueva, una pausa en la voz o el ritmo musical por sí solos nunca disparan una transición. Un corte directo puede quedar en silencio.
+2. **Mira antes de sonorizar.** Con el audio apagado localiza el primer cuadro visible, el cruce o contacto decisivo y el fin del gesto en la composición final. Comprueba la zona afectada con sus máscaras y oclusiones. Si continúa el mismo plano, solo corresponde el sonido específico de una acción que sí se ve. El parpadeo del fondo, la marca o el cambio de letras no justifican una pasada de escena. Si falta una acción exigida por el guion, corrige esa acción y vuelve a medir.
+3. **Coloca el sonido.** Recorta el silencio inicial del recurso. Haz coincidir el primer ataque audible con el inicio visible del desplazamiento, nunca antes y como máximo un cuadro después. Alinea su acento con el cruce visible (±1 cuadro). En cortes secos y contactos toma como inicio el primer cuadro de destino o de contacto. Ajusta la cola para que decaiga sin anunciar otra transición. Evita tapar consonantes o remates.
+4. **Revisa cada cambio.** Tras mover, borrar, repetir o recuperar un plano, cambiar de fps o ajustar un solape, reconstruye solo los efectos afectados con el reloj global. Si el movimiento desaparece, elimina su efecto y sus retornos. Si se desplaza, recoloca el efecto una vez. Conserva los cortes aprobados y la voz. Nunca añadas movimiento de relleno para justificar un sonido.
+5. **Escucha el resultado.** Compara la pista de efectos aislada y la mezcla con la imagen a velocidad normal y cuadro a cuadro alrededor de cada ataque. Repite en el MP4 decodificado, especialmente en los últimos 20 s y en dos vueltas del cierre. Usa los tiempos de presentación de audio y video con el mismo origen. Respeta el retardo de codificación ya corregido por el decodificador. Verifica que el último cuadro no anticipe un efecto del primero. Si solo tienes la mezcla, anota como aproximado cualquier ataque que no puedas aislar.
+
+#### Qué instante se mide
+
+| Evento | Referencia en la imagen final | Margen en cuadros del montaje |
+| --- | --- | --- |
+| Hito visual o acento tipográfico ligado a la voz | Palabra del [reloj global](#comprobación-del-reloj-de-todas-las-técnicas). En montaje mudo se usa el hito visual previsto. | ±2 cuadros, respetando los límites expresos del encargo. |
+| Primer ataque de un efecto permitido | Inicio visible del movimiento. En corte seco o contacto, primer cuadro de destino o de contacto. | Desde ese cuadro hasta un cuadro después. Nunca antes. |
+| Acento del efecto | Cruce o hito visible de esa misma acción. | ±1 cuadro, desde el ataque y antes del fin de la acción. |
+
+**Al corregir el montaje.** Si la acción se mueve, recoloca el efecto una sola vez. Si desaparece, retira el efecto y sus retornos. Conserva las [restricciones de audio](#sincronía-de-efectos-con-la-acción-visible) y compara lo visible con lo oído en la [verificación de efectos](#verificación-de-efectos).
 
 #### Montaje de audio según el motor
 
@@ -1569,7 +1667,7 @@ Marca `FAIL` inmediato si falla cualquiera de estos 38 controles automáticos:
 
 #### 1–4 · Motor, voces, encuadre, mapa y lupa
 
-1. **Motor Activo de la Cascada:** confirma motor operativo (Nivel 1, 2, 3 o 4) configurado para exportar `.mp4` real `1080×1920` (`crf 15–16`, `yuv420p`).
+1. **Motor Activo de la Cascada:** confirma motor operativo (Nivel 1, 2, 3 o 4) configurado para exportar `.mp4` real `1080×1920` (`crf 15–16`, `yuv420p`). Exige 60 fps en 2.5D y 45 fps con animación 3D desde la evaluación de la escena hasta el archivo final.
 2. **Auditoría Crítica de Modo de Narración (`Voz en Out / Off`), Género Vocal y Bloqueo de Bocas (`mouthOpen === 0` en Voz en Off — CRÍTICO MÁXIMO):**
    - Verifica el prompt del usuario:
      - Si el usuario **NO** pidió explícitamente que el narrador o la narradora *se vea / salga hablando en pantalla*, verifica que `narratorDeliveryMode === 'offscreen_voiceover'` y que **`mouthOpen === 0` en el 100% de los fotogramas para cualquier figura humana silenciosa** en temas explicativos/técnicos (marca **`FAIL` inmediato** si algún personaje mueve la boca sincronizado a la pista del narrador en off).
@@ -1613,9 +1711,9 @@ Marca `FAIL` inmediato si falla cualquiera de estos 38 controles automáticos:
 #### 24–32 · Profundidad, acción, espacio, texto y guion
 
 24. **Perspectiva, profundidad y lectura.** Comprueba escala, apoyos, siluetas y orden de oclusión. Rechaza las bolas de desenfoque en esquinas y los accesorios que escondan el gesto o compitan con él. En 2.5D y MID aplica «Verificación de la morfología» por personaje, incluidos los animales.
-25. **Actividad de los cuatro canales.** Verifica cada canal según su función. Aísla el sujeto y el receptor para confirmar la acción y su respuesta. Comprueba ambos al restaurar cámara, efectos y énfasis.
+25. **Actividad de los cuatro canales.** Verifica cada canal según su función. Aísla el sujeto y el receptor para confirmar la acción y su respuesta. Comprueba ambos al restaurar cámara, efectos y énfasis. Si hay un [brillo de objeto](#brillo-procedural-de-objetos), exige una pasada continua y comprueba su máscara final cuadro a cuadro.
 26. **Auditoría de Variedad de Ángulos/Composiciones y Continuidad Espacial.** Comprueba el encuadre efectivo en todas las técnicas. Cambiar el identificador, el color, la cifra o la fase de un ciclo no produce un plano nuevo. Comprueba también el recorrido de lugares. Rechaza un destino omitido, la misma habitación disfrazada o un regreso sin motivo, aunque el objeto y el verbo sean correctos.
-27. **Auditoría Anti-Iconos HUD en Paredes (`||`) y Documentos siempre sobre Superficie Real.**
+27. **Auditoría Anti-Iconos HUD en Paredes (`||`) y Documentos siempre sobre Superficie Real.** Aplica [Verificación de iconos](#verificación-de-iconos) a cada aparición. Si hay pérdida de identidad durante la animación, repite la prueba con el logo oficial. Rechaza marcas confundidas, emblemas improvisados y cualquier icono que sustituya la acción explicada.
 28. **Texto, tarjetas y énfasis.** Comprueba el límite final de seguridad `minX >= 60 && maxX <= 960` a 1080×1920 para el contenido añadido que debe leerse. Mide la palabra completa en su fase legible. Distingue la revelación por máscara del recorte involuntario. Rechaza colisiones, ilegibilidad, repetición de una franja y énfasis que desaparezcan antes de poder leerse.
 29. **Auditoría de Lunas/Astros en un solo `<path>` de dos arcos.**
 30. **Auditoría Anti-Clonación en Split-Screen y `shotReuse === 0`.**
@@ -1627,8 +1725,8 @@ Marca `FAIL` inmediato si falla cualquiera de estos 38 controles automáticos:
 33. **Ruta musical correcta.** Verifica beats o lo-fi locales por defecto, Google Flow Music por pedido de Flow, track o creación musical, y ausencia de acompañamiento cuando se pida. En las rutas activas exige pista estrictamente instrumental (`no vocals`, `-20 dB` con ducking), tramos autorizados y cruce limpio de loop. Aplica las comprobaciones del control 33 que figuran a continuación.
 34. **UI Limpia y Animada en Smartphones (`0.44 <= width / height <= 0.49`, cero textos superpuestos, `/\p{Extended_Pictographic}/u === 0` emojis Unicode).**
 35. **Anti-Literalidad de Directivas (`insultador`, `narradora`, `jerguero` y demás ajustes nunca pronunciados ni escritos como instrucciones) y Anti-Invención de Distritos.**
-36. **Deriva Cero contra `master_voice.wav` (`drift === 0`) y `sum(dur) - sum(trans) === TOTAL_FRAMES`.**
-37. **Sincronía `SYNC_EVENTS` ↔ `words.json` (`|delta| <= 2 frames`) e Inmutabilidad Vocal.** Mide cuándo se ven el hito y el acento tipográfico, si lo hay. Para montaje mudo usa los tiempos visuales. Una clave programada a tiempo puede quedar oculta tras otra pieza.
+36. **Deriva Cero contra `master_voice.wav` (`drift === 0`) y `sum(dur) - sum(trans) === TOTAL_FRAMES`.** Para 2.5D y 3D contrasta los índices y tiempos de cada lote con `f/fps` y ejecuta `verifica_cadencia_fija` en el archivo final.
+37. **Sincronía `SYNC_EVENTS` ↔ `words.json` (`|delta| <= 2 frames`) e Inmutabilidad Vocal.** Mide cuándo se ven el hito y el acento tipográfico, si lo hay. Para montaje mudo usa los tiempos visuales. Una clave programada a tiempo puede quedar oculta tras otra pieza. Para efectos aplica por separado [Verificación de efectos](#verificación-de-efectos) con su tolerancia propia.
 38. **Coordenadas Pixel-Perfect en Tutoriales (`{ bx, by, bw, bh }` en mismo contenedor/`viewBox`) + Referencias Verificadas (Tierra `d3-geo`, Saturno con oclusión de anillos, datos técnicos/precios verificados y `FUENTES.md`).**
 
 ### Comprobaciones del control 33
@@ -1677,9 +1775,12 @@ Conserva los 38 controles completos. Estas comprobaciones especializan los que y
 | --- | --- | --- |
 | [Morfología](#verificación-de-la-morfología) | Unión, lado y anchura previstos en la pose | Máscaras locales y bordes de la pieza · `verifica_union_25d` |
 | [Composición](#verificación-de-la-composición) | `planos`, apoyos, lectura simultánea y énfasis | `lecturas`, visibilidad e incidencias · `verifica_composicion` |
-| [Visibilidad y continuidad](#qa-visual-cuadro-a-cuadro) | Silueta esperada por ID, oclusores, mínimos y cadencia | Pases observados y cuadros decodificados · `verifica_capa_3d` y `verifica_senal_3d` |
+| [Iconos](#verificación-de-iconos) | Función, entidad y variantes autorizadas por aparición | Recurso dibujado y poses visibles, revisión sin rótulos y pase de acción · `verifica_iconos` |
+| [Visibilidad y continuidad](#qa-visual-cuadro-a-cuadro) | Silueta esperada por ID, oclusores, mínimos y cadencia | Pases observados y cuadros decodificados · `verifica_capa_3d`, `verifica_senal_3d` y [verifica_cadencia_fija](#comprobación-de-la-cadencia-fija) |
+| [Brillo procedural](#verificación-del-brillo-procedural) | Superficie visible, recorrido, extensión y ganancia por cuadro | Contribución final aislada · `verifica_brillo` |
 | [Nitidez](#prueba-de-borde-para-diagnosticar-pérdida-de-nitidez) | Borde de la referencia limpia | Mismo instante, escala, lugar y orientación · `ancho_borde_10_90` |
 | [Tiempo](#comprobación-del-reloj-de-todas-las-técnicas) | Segundo global de la palabra o del hito visual | Cuadro que muestra el cambio · `cuadro_global` y `verifica_ancla` |
+| [Efectos](#verificación-de-efectos) | ID, tipo y objetivo de cada efecto admitido | Movimiento visible y ataques audibles en pista y mezcla · `verifica_efectos` |
 | [Acción](#verificación-de-cada-acción-dentro-de-los-controles-13-25-26-32-y-37) | `guion` por `id` con su técnica y ventana | `vistos`, `prueba` y `rellenos` · contrasta la técnica por ID y usa `verifica_guion_3d` para los hitos |
 | [Escenarios](#verificación-de-escenarios) | `unidades`, `origen` y `lugar` del guion | `recorrido` y lugar de cada hito observado · `verifica_escenarios_3d` |
 
@@ -1724,10 +1825,11 @@ Integra esta prueba o una equivalente en `qa_timing_full` con los controles 3, 1
 
 - **Plan.** En `TIMELINE_MANIFEST` guarda la lista `planos` con un `id` por plano, `inicio` y `fin` globales, `escala`, `tecnica` efectiva (`2D`, `2.5D`, `2D+3D` o `3D`), `foco`, lista de identificadores de `apoyos` esenciales y `respuesta` observable.
   - Para MID usa `2D+3D` cuando las dos técnicas coincidan y la técnica efectiva cuando se alternen.
-  - Fija `lectura` como el intervalo `[a,b)` en que el foco y esos apoyos deben reconocerse juntos.
+  - Fija `lectura` como el intervalo `[a,b)` en que el foco y esos apoyos deben reconocerse juntos. Si la voz compara cantidades, conserva ambos datos y sus unidades legibles hasta que termine la comparación. Usa la última palabra pertinente para fijar `b`, aunque el gráfico haya terminado de animarse antes.
   - Si cambia la composición dentro de una toma, crea intervalos sucesivos sin añadir cortes. Justifica una reducción en `motivo` antes de construir.
 - **Observación.** Produce `lecturas` de modo independiente a partir de lo visto en pantalla.
   - Usa los mismos campos descriptivos y el intervalo real de visibilidad conjunta. Comprueba todos sus cuadros. Valida la duración a velocidad normal. Normaliza nombres tras observar el render.
+  - Contrasta por ID las cifras, unidades y estados con los cambios previstos en el guion. Registra como incidencia cualquier alternancia de un solo cuadro, cambio por el paso del brillo o salto al recuperar el plano. Conserva los conteos progresivos y las variaciones que demuestren un cambio previsto.
   - Si hay menos apoyos de los habituales, acredita la razón prevista con `justificado=True` solo tras revisarla.
   - Registra `incidencias` como una lista, vacía únicamente si la revisión pasó. Incluye encabezados o pies, elementos contados como relleno, pausas accidentales, reacciones ausentes, obstrucciones, ilegibilidad y cualquier énfasis que actúe como título o subtítulo.
 - **Énfasis.** En ambas listas guarda `enfasis` como un diccionario por aparición, vacío si no hay ninguna en ese plano.
@@ -1738,6 +1840,14 @@ Integra esta prueba o una equivalente en `qa_timing_full` con los controles 3, 1
   - Si la pieza entera debe ir sin énfasis, registra `motivo_sin_enfasis` antes de animar. No lo uses para justificar a posteriori una omisión.
 
 ```python
+def fps_fijos(planos):
+    tecnicas = {p["tecnica"] for p in planos}
+    if not tecnicas or tecnicas - {"2D", "2.5D", "2D+3D", "3D"}:
+        raise ValueError("Falta resolver la técnica de cada intervalo")
+    if tecnicas & {"3D", "2D+3D"}:
+        return 45
+    return 60 if "2.5D" in tecnicas else None
+
 def verifica_composicion(planos, lecturas, fps, total, motivo_sin_enfasis=""):
     def texto(x):
         return isinstance(x, str) and bool(x.strip())
@@ -1756,6 +1866,9 @@ def verifica_composicion(planos, lecturas, fps, total, motivo_sin_enfasis=""):
     plan, visto = indice(planos), indice(lecturas)
     if plan.keys() != visto.keys() or type(total) is not int or total < 1 or not 0 < fps < float("inf"):
         raise ValueError("Revisa planos, duración y cadencia")
+    fija = fps_fijos(planos)
+    if fija is not None and fps != fija:
+        raise ValueError(f"El montaje exige {fija} fps nativos")
     base = {"general": 3, "accion": 2, "detalle": 1}
     fin, cantidad = 0, 0
     for clave, p in sorted(plan.items(), key=lambda par: par[1]["inicio"]):
@@ -1807,6 +1920,41 @@ def verifica_composicion(planos, lecturas, fps, total, motivo_sin_enfasis=""):
 ```
 
 El cruce valida los registros y los tiempos. La inspección visual decide si los elementos cumplen su función. Si al ocultar el énfasis desaparece la acción, reconstruye el gesto. Si al restaurarlas se pierde el contacto, cambia su lugar o su momento. Repite la prueba tras la corrección.
+
+### Verificación de iconos
+
+En el control 27 identifica cada muestra por plano, aparición y cuadro. Compara `plan` con `vistos` usando `(rol, clave)` y `(rol, clave, huella)` respectivamente. Usa `logo` para el original, incluso al revelarlo por partes, `animado` para una interpretación fiel, `accion` para un pictograma funcional y `sin_logo` para la ausencia documentada de un original permitido. Los dos últimos llevan huella `None`.
+
+Antes del montaje fija `catalogo` por clave exacta con las huellas de los originales verificados y permitidos. En `animados` admite por separado solo diseños cotejados con ese original, reconocibles sin rótulos y aprobados en los extremos del movimiento. Nunca apruebes una variante por su propio nombre o por coincidir consigo misma. Si se pidió el original exacto, excluye sus reinterpretaciones. Si falla una variante, retírala de `animados`, usa el original y comprueba las demás apariciones de esa clave. Mide la huella en los trazados y rellenos que recibe el motor antes de máscaras, movimiento y proyección, o en los píxeles del original autorizado. Comprueba aparte el resultado en pantalla.
+
+```python
+def verifica_iconos(plan, vistos, catalogo, animados=None):
+    if animados is None:
+        animados = {}
+    if plan.keys() != vistos.keys():
+        raise ValueError("Falta o sobra una aparición de icono")
+    for aparicion, (rol, clave) in plan.items():
+        uso, identidad, huella = vistos[aparicion]
+        if not isinstance(clave, str) or not clave.strip() or (uso, identidad) != (rol, clave):
+            raise ValueError(f"{aparicion}: identidad o función incorrecta")
+        variantes = catalogo.get(clave, ())
+        if not isinstance(variantes, (set, frozenset, list, tuple)):
+            raise ValueError(f"{aparicion}: catálogo de variantes inválido")
+        if rol == "animado":
+            fieles = animados.get(clave, ())
+            if not variantes or not isinstance(fieles, (set, frozenset, list, tuple)) or not huella or huella not in fieles:
+                raise ValueError(f"{aparicion}: usar el logo oficial y repetir el control")
+        elif rol == "logo":
+            if not huella or huella not in variantes:
+                raise ValueError(f"{aparicion}: geometría de marca sin verificar")
+        elif rol == "sin_logo" and variantes:
+            raise ValueError(f"{aparicion}: se omitió un distintivo disponible")
+        elif rol not in ("accion", "sin_logo") or huella is not None:
+            raise ValueError(f"{aparicion}: sustitución de icono indebida")
+    return len(plan)
+```
+
+Comprueba también la previsualización y el MP4 a tamaño móvil. Oculta los rótulos auxiliares. Verifica la identidad en cada pose de lectura, los extremos y los cuadros intermedios. Una máscara parcial durante la entrada es válida si culmina en una lectura clara. Rechaza una sustitución incluso de un cuadro. Ante duda, vuelve al original y actualiza el plan y la evidencia. Después oculta el emblema y el énfasis en un pase de prueba. Deben seguir viéndose el gesto y su consecuencia en los planos explicativos. Si el propio icono es el objeto de la explicación, conserva el icono y comprueba el cambio que se enseña. Revisa entradas, cortes, retornos y cierre. Registra cualquier fallo en `incidencias` de «Verificación de la composición» y repite el tramo corregido.
 
 ### QA visual cuadro a cuadro
 
@@ -1891,6 +2039,80 @@ def verifica_capa_3d(inicio, fin, minimos, pases):
    - Una medición técnica correcta no acredita que la acción se entienda.
    - Si solo recibes un MP4, identifica los defectos visibles por tiempo y cuadro, separa las hipótesis de lo observado y declara qué no pudiste medir sin la escena fuente. Distingue siempre los cuadros analizados por código de los inspeccionados visualmente.
 
+### Verificación del brillo procedural
+
+En `qa_timing_full` aplica el control 25 a cada pasada prevista. Este ejemplo usa cuadros globales. `perfil_brillo` devuelve la posición a lo largo del trayecto y un factor que controla tamaño e intensidad. `None` deja la capa transparente. Para una cara plana puedes usar `p` como centro horizontal local, `0.05 × k` como semiancho, `0.45 × k` como semialtura y `0.22 × k` como opacidad máxima, con bordes suaves. En un bisel usa `p` sobre el arco y acorta el segmento con `k`. Ajusta al material antes de fijar la referencia.
+
+```python
+def perfil_brillo(n, a, b):
+    if not all(type(x) is int for x in (n, a, b)) or a < 0 or b - a < 4:
+        raise ValueError("Revisa los cuadros de la pasada")
+    if n <= a or n >= b - 1:
+        return None
+    def suave(x):
+        x = min(1.0, max(0.0, x))
+        return x * x * (3 - 2 * x)
+    u = (n - a) / (b - a - 1)
+    p = 0.08 + 0.84 * suave(u)
+    k = suave(u / 0.18) * suave((1 - u) / 0.34)
+    return p, k
+
+def verifica_brillo(primero, fin, pases):
+    import numpy as np
+    if not all(type(x) is int for x in (primero, fin)) or not 0 <= primero < fin:
+        raise ValueError("Intervalo de inspección inválido")
+    siguiente, visible = primero, False
+    for n, minimo, maximo, efecto in pases:
+        if type(n) is not int or n != siguiente or n >= fin:
+            raise ValueError(f"Falta o se repite el cuadro {siguiente}")
+        lo, hi, fx = (np.asarray(x, dtype=float) for x in (minimo, maximo, efecto))
+        if any(x.ndim != 2 or not x.size or x.shape != hi.shape or
+               not np.isfinite(x).all() or x.min() < 0 or x.max() > 1 for x in (lo, hi, fx)):
+            raise ValueError(f"Cobertura inválida en {n}")
+        if np.any(lo > hi) or np.any((hi == 0) & (fx > 0)):
+            raise ValueError(f"Revisa la máscara, el recorrido o un reinicio en {n}")
+        if np.any(fx < lo - 1/255) or np.any(fx > hi + 1/255):
+            raise ValueError(f"Revisa posición, tamaño e intensidad en {n}")
+        visible = visible or lo.max() > 1/255
+        siguiente += 1
+    if siguiente != fin or not visible:
+        raise ValueError("Prueba incompleta o sin núcleo visible previsto")
+    return fin - primero
+```
+
+- **Referencia independiente.** Para cada cuadro de la visita, incluidos los de reposo, prepara dos mapas de alfa en `[0,1]` a partir del plan y la geometría. En `maximo` delimita la huella permitida ya suavizada, con su intensidad y la cobertura visible. Exige cero fuera de ella, en huecos, sobre oclusores y con el efecto apagado. En `minimo` marca el núcleo que debe verse en su posición prevista y deja en cero las partes ocultas. Reduce ambos mapas con la pasada. Si nunca se vería, reubícala u omítela antes del render.
+- **Medición.** Pasa en `efecto` el alfa real aislado después de los filtros y el recorte, antes de comprimir. Nunca uses el alfa del fotograma opaco ni derives los límites del efecto medido. Compara además el color con y sin la pasada, manteniendo idéntico todo lo demás. Rechaza luz residual donde la cobertura permitida sea cero, incluso si el alfa parece correcto.
+- **Reproducción.** En el MP4 sigue el centro respecto a la pieza durante los tramos visibles. Rechaza saltos, retrocesos, reinicios y un remate que solo se desvanezca sin encogerse. Revisa los cuadros vecinos, el regreso del objeto y dos vueltas del empalme. Ensaya también una cara con esquinas redondeadas en movimiento y un aro con hueco parcialmente oculto. Una fuga de un cuadro o una segunda pasada sin hito deben fallar.
+
+### Comprobación de la cadencia fija
+
+Usa `fps_fijos` de «Verificación de la composición». En los controles 1 y 36, para toda composición con 2.5D o 3D, cruza el registro del motor con cada cuadro del MP4 en orden de presentación. Usa una escala de tiempo divisible por la tasa fijada, como `-video_track_timescale 90000` en MP4. Obtén `pista` y `cuadros` de `streams[0]` y `frames` con `ffprobe -v error -select_streams v:0 -count_frames -show_frames -show_entries stream=avg_frame_rate,time_base,nb_read_frames,duration_ts:frame=best_effort_timestamp -of json final.mp4`. En `muestras` registra por índice, antes de codificar, `(índice_global, fps_del_motor, segundo_evaluado)` de la escena. No reconstruyas esos datos a partir del MP4. Ante una conversión o un salto, recalcula el tramo desde la fuente.
+
+```python
+def verifica_cadencia_fija(planos, pista, cuadros, total, muestras):
+    from fractions import Fraction
+    fps = fps_fijos(planos)
+    if fps is None:
+        raise ValueError("En 2D puro aplica la cadencia de la cascada")
+    if type(total) is not int or total <= 0 or len(muestras) != total or len(cuadros) != total:
+        raise ValueError("Faltan o sobran cuadros del motor o del MP4")
+    base = Fraction(pista["time_base"])
+    if base <= 0 or Fraction(pista["avg_frame_rate"]) != fps or int(pista["nb_read_frames"]) != total:
+        raise ValueError("Cadencia o recuento incorrectos")
+    if int(pista["duration_ts"]) * base * fps != total:
+        raise ValueError(f"Duración de video incompatible con {fps} fps")
+    origen = int(cuadros[0]["best_effort_timestamp"])
+    for f, (i, tasa, t) in enumerate(muestras):
+        if i != f or tasa != fps or not abs(t - f / fps) <= 1e-7:
+            raise ValueError(f"Evaluación incorrecta del motor en {f}")
+        pts = int(cuadros[f]["best_effort_timestamp"])
+        if (pts - origen) * base * fps != f:
+            raise ValueError(f"Intervalo de presentación incorrecto en {f}")
+    return total
+```
+
+La coincidencia de tiempos se complementa con la prueba de continuidad del sujeto. Distingue una pausa intencionada de una pose repetida durante una acción. Comprueba además el origen audiovisual común antes de restar el primer PTS.
+
 ### Prueba de borde para diagnosticar pérdida de nitidez
 
 Usa un borde de luminancia alta y uniforme que deba estar enfocado, por ejemplo el canto mate de una pieza. Mide una línea perpendicular al borde en coordenadas de salida, con varios píxeles estables a ambos lados, sin otros objetos ni texturas. Compara la referencia limpia y la salida en el **mismo instante, lugar, escala y orientación**. No compares un detalle lejano con un primer plano ni apliques el umbral a una penumbra física, vapor o una estela artística.
@@ -1948,11 +2170,50 @@ Calcula sobre el audio maestro, sin sumar redondeos locales. Si una palabra cae 
 
 | Caso de cierre | Margen que corresponde |
 | --- | --- |
-| Con 3D | En 3D conserva el tiempo real del cierre. Convierte el margen de 8–14 cuadros a 30 fps mediante `round(n × fps / 30)` para cada extremo. A 60 fps son 16–28 cuadros y los 0,35 s del cierre ocupan 21. Esta conversión solo afecta al margen de cierre. |
-| Sin 3D, sin otra frecuencia exigida | En piezas sin 3D, para conservar el margen verbal original de 8–14 cuadros y el margen de duración original cuando ambos se apliquen, utiliza la opción de 30 fps de la cascada (0,35 s ≈ 10–11 cuadros) si el usuario no exigió otra frecuencia. |
-| Sin 3D, con 60 fps exigidos | En ese mismo caso sin 3D, si se exigen 60 fps y ambas condiciones resultan incompatibles, señala el conflicto sin recortar ni desplazar la voz aprobada. |
+| Con 3D | A 45 fps el margen de referencia de 8–14 cuadros a 30 fps equivale a 12–21 cuadros. Los 0,35 s del cierre representan 15,75 cuadros, aproximadamente 16. Redondea la duración global una sola vez. Esta conversión solo afecta al margen de cierre. |
+| 2.5D sin tramos 3D | A 60 fps convierte el margen de cierre a 16–28 cuadros. Los 0,35 s equivalen a 21 cuadros. Conserva los 60 fps en el bucle. |
+| 2D puro, sin otra frecuencia exigida | En piezas de 2D puro, para conservar el margen verbal original de 8–14 cuadros y el margen de duración original cuando ambos se apliquen, utiliza la opción de 30 fps de la cascada (0,35 s ≈ 10–11 cuadros) si el usuario no exigió otra frecuencia. |
+| 2D puro, con 60 fps exigidos | En ese mismo caso de 2D puro, si se exigen 60 fps y ambas condiciones resultan incompatibles, señala el conflicto sin recortar ni desplazar la voz aprobada. |
 
-Mantén la tolerancia de sincronía de ±2 cuadros y cualquier límite de cuadros que haya fijado el usuario expresamente. No reduzcas la frecuencia por este margen.
+Para voz e hitos visuales mantén la tolerancia de sincronía de ±2 cuadros y cualquier límite de cuadros que haya fijado el usuario expresamente. No reduzcas la frecuencia por este margen.
+
+### Verificación de efectos
+
+Integra esta prueba en `qa_timing_full` y repítela tras exportar. Usa `plan[id] = (tipo, objetivo)` para las acciones que llevarán sonido. Observa por separado `visibles[id] = (tipo, objetivo, inicio, hito, fin)` en cuadros globales `[inicio, fin)`. Omite de `visibles` cualquier acción que no se distinga. Para cada ataque percibido registra en `oidos` una fila `(id, muestra_de_ataque, muestra_de_acento)`. Incluye duplicados y efectos sin identificar. Agrupa las capas de un único golpe. Mide las muestras desde el origen de video con la tasa de audio `hz`. Nunca rellenes la observación copiando los tiempos previstos.
+
+```python
+def verifica_efectos(plan, visibles, oidos, fps, total, hz):
+    from fractions import Fraction
+    from math import ceil
+    tasa = Fraction(str(fps))
+    if tasa <= 0 or any(type(x) is not int or x <= 0 for x in (total, hz)):
+        raise ValueError("Reloj audiovisual inválido")
+    def muestra(f):
+        return ceil(f * hz / tasa)
+    usados, causas = set(), set()
+    for clave, ataque, acento in oidos:
+        if clave is None or clave in usados or clave not in plan or clave not in visibles:
+            raise ValueError(f"{clave}: efecto duplicado o sin acción visible")
+        tipo, objetivo, a, h, b = visibles[clave]
+        if (tipo, objetivo) != plan[clave] or not objetivo or tipo not in ("pasada", "corte", "contacto", "detalle"):
+            raise ValueError(f"{clave}: causa equivocada")
+        if not all(type(x) is int for x in (a, h, b, ataque, acento)) or not 0 <= a <= h < b <= total:
+            raise ValueError(f"{clave}: intervalo o muestras inválidos")
+        if (tipo == "pasada" and b - a < 2) or (tipo in ("contacto", "corte") and a != h):
+            raise ValueError(f"{clave}: revisar el movimiento y su hito")
+        causa = (tipo, objetivo, a)
+        if causa in causas or not muestra(a) <= ataque <= muestra(a + 1):
+            raise ValueError(f"{clave}: ataque repetido, adelantado o tardío")
+        if not ataque <= acento < muestra(b) or not muestra(h - 1) <= acento <= muestra(h + 1):
+            raise ValueError(f"{clave}: acento fuera de la acción")
+        usados.add(clave)
+        causas.add(causa)
+    if usados != set(plan):
+        raise ValueError("Falta un efecto previsto o su comprobación")
+    return len(usados)
+```
+
+Bloquea la entrega ante un efecto sin causa, adelantado, tardío o duplicado. Revisa también cualquier pasada audible que no figure en el plan, incluso si procede de otra pista. Retira del plan las acciones canceladas y repite la prueba en la mezcla corregida.
 
 ### Verificación de cada acción dentro de los controles 13, 25, 26, 32 y 37
 
@@ -2091,7 +2352,7 @@ Extrae un cuadro representativo por plano. Reproduce además la previsualizació
 **`.MP4` real y chequeo posterior al empaquetado con `ffprobe`.**
 
 - Solo tras obtener `0 ERRORS / 100% PASS`, ejecuta el render completo del `.mp4` (`h264`, `crf 15–16`, `yuv420p`) con el motor activo de la cascada y masteriza el audio a `-14 LUFS` (`TP -1.0 dBTP`).
-- Comprueba con `ffprobe` que el archivo `.mp4` existe, no está vacío, tiene resolución `1080×1920`, coincidencia de duración A/V (`±0.05s`), tasa de `fps` elegida y puente verbal + visual continuo hacia el `Frame 0`. Reproduce el MP4 final con su mezcla y repite las verificaciones visuales de la fase 2 sobre la salida decodificada. Contrasta los hitos, los avisos de señal, las reacciones, los cruces y el énfasis con los pases aprobados. Si difieren o cambia el encuadre, las capas o el tiempo, corrige y repite las pruebas afectadas antes de entregar.
+- Comprueba con `ffprobe` que el archivo `.mp4` existe, no está vacío, tiene resolución `1080×1920`, coincidencia de duración A/V (`±0.05s`), cadencia comprobada (60 fps constantes en 2.5D y 45 fps con 3D) y puente verbal + visual continuo hacia el `Frame 0`. Reproduce el MP4 final con su mezcla y repite las verificaciones visuales de la fase 2 sobre la salida decodificada. Contrasta los hitos, los ataques de los efectos, los avisos de señal, las reacciones, los cruces y el énfasis con los pases aprobados. Si difieren o cambia el encuadre, las capas o el tiempo, corrige y repite las pruebas afectadas antes de entregar.
 - Antes de entregar, abre también el `.txt` y comprueba que estén los títulos y descripciones de ambas plataformas y que los hashtags correspondan al video. Entrega el `.mp4` y el `.txt`. Adjunta el ZIP del proyecto solo si se solicitó.
 
 ---
