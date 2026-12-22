@@ -14,6 +14,8 @@ SKILL = MD.decode("utf-8")
 APK = ROOT / "VIDGEM-PRO-1.8.2.apk"
 with zipfile.ZipFile(ROOT / "VIDGEMSKILL-v0.0.5.zip") as previous:
     V005 = previous.read("VIDGEMSKILL.md")
+with zipfile.ZipFile(ROOT / "VIDGEMSKILL-v0.0.8.zip") as published:
+    V008 = published.read("VIDGEMSKILL.md")
 
 
 def example(heading, language, index=0):
@@ -24,6 +26,8 @@ def example(heading, language, index=0):
 # Exercise the published implementations directly, without maintaining a second copy.
 helpers = {}
 for title in ("Referencia mínima para recorte", "Prueba de borde", "Comprobación del reloj",
+              "Verificación de líneas y anclajes", "Verificación de la lectura bajo la lupa",
+              "Deriva entre voz e imagen",
               "Verificación de la composición", "QA visual cuadro a cuadro",
               "Verificación de cada acción", "Verificación de escenarios"):
     exec(compile(example(title, "python"), title, "exec"), helpers)
@@ -37,6 +41,11 @@ class SkillLayout(unittest.TestCase):
 
     def test_code_and_examples(self):
         blocks = re.findall(r"^ *```\w+\n.*?^ *```$", SKILL, re.M | re.S)
+        self.assertEqual(len(blocks), 31)
+        checks = [b for b in blocks if re.search(r"def verifica_(lineas|deriva|lupa)\(", b)]
+        self.assertEqual(len(checks), 3)
+        blocks = [b for b in blocks if b not in checks]
+        self.assertEqual(blocks, re.findall(r"^ *```\w+\n.*?^ *```$", V008.decode(), re.M | re.S))
         self.assertEqual(len(blocks), 28)
         # Keep checking the original examples against their original digest.
         additions = [b for b in blocks if b.startswith("```sculta")
@@ -91,12 +100,18 @@ class Distribution(unittest.TestCase):
             self.assertIn(line, current, f"Original line {index} changed or removed")
         self.assertGreater(len(V005.splitlines()), len(original))
 
+    def test_v008_preserved_in_order(self):
+        self.assertEqual(len(V008.splitlines()), 2554)
+        current = iter(MD.splitlines(keepends=True))
+        for index, line in enumerate(V008.splitlines(keepends=True), start=1):
+            self.assertIn(line, current, f"v0.0.8 line {index} changed or removed")
+
     def test_apk_and_plain_text(self):
         self.assertEqual((ROOT / "VIDGEMSKILL.txt").read_bytes(), MD)
         with zipfile.ZipFile(APK) as z:
             self.assertIsNone(z.testzip())
-            # The bundled fallback must match the current release byte for byte.
-            self.assertEqual(z.read("assets/VIDGEMSKILL.md"), MD)
+            # The signed APK bundles v0.0.8 and downloads the live Markdown separately.
+            self.assertEqual(z.read("assets/VIDGEMSKILL.md"), V008)
             self.assertEqual(z.read("assets/LICENCIA-TecMarcX.txt"),
                              (ROOT / "Licencia-VIDGEM-PRO.txt").read_bytes())
             self.assertFalse(any(p.lower().endswith((".p12", ".jks", ".keystore", ".pem"))
@@ -144,8 +159,9 @@ class Distribution(unittest.TestCase):
         with zipfile.ZipFile(snapshot) as archive:
             self.assertEqual(sorted(archive.namelist()),
                              ["LICENSE", "README.md", "VIDGEMSKILL.md", "index.html"])
-            for path in ("LICENSE", "VIDGEMSKILL.md"):
-                self.assertEqual(archive.read(path), (ROOT / path).read_bytes())
+            self.assertEqual(archive.read("LICENSE"), (ROOT / "LICENSE").read_bytes())
+            self.assertEqual(hashlib.sha256(archive.read("VIDGEMSKILL.md")).hexdigest(),
+                             "173ecb03579f1a251bec37ec9ff47c56dc95062a7c653884a917080d585fc4d8")
             for path in ("README.md", "index.html"):
                 self.assertIn(b"VIDGEM-PRO-1.7.5.apk", archive.read(path))
 
@@ -245,6 +261,64 @@ class Animation(unittest.TestCase):
                                     (48, 200, 41), (48, 200, 35)):
             with self.assertRaises(ValueError):
                 anchor(1.6, 30, impact, total, prep)
+
+    def test_line_anchors_in_motion(self):
+        verify = helpers["verifica_lineas"]
+        tip, dot = ("demanda", "punta"), ("demanda", "dato")
+        for f in range(90):
+            p = (260 + f / 3, 550 - f / 2)
+            plan = {tip: p, dot: p}
+            self.assertEqual(verify(f, plan, {tip: p, dot: (p[0] + 1, p[1])})[dot], 1)
+        self.assertEqual(verify(90, {tip: None}, {tip: None}), {})
+        shifted = (p[0] + 0.8, p[1] + 0.8)
+        for seen in ({tip: p}, {tip: None, dot: p}, {tip: p, dot: (math.nan, 0)},
+                     {tip: shifted, dot: shifted}, {**plan, ("extra", "eje"): p}):
+            with self.subTest(seen=seen), self.assertRaises(ValueError):
+                verify(89, plan, seen)
+        apart = {tip: (p[0] - 0.75, p[1]), dot: (p[0] + 0.75, p[1])}
+        with self.assertRaisesRegex(ValueError, "separación"):
+            verify(89, plan, apart, uniones=[(tip, dot)])
+        with self.assertRaises(ValueError):
+            verify(89, plan, apart, tolerancia=0)
+
+    def test_lens_tracks_the_entire_spoken_value(self):
+        verify = helpers["verifica_lupa"]
+        value, unit = ("total", "43"), ("total", "%")
+        parts = {value: [(22, 25), (32, 30)], unit: [(33, 25), (37, 30)]}
+        seen = {f: (30, 30, 10, parts) for f in range(30, 60)}
+        self.assertEqual(verify(30, 60, parts.keys(), seen), 30)
+        for bad in ({value: parts[value]}, {**parts, unit: [(41, 31)]},
+                    {("otra fila", "43"): parts[value], unit: parts[unit]}):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "Cuadro 45"):
+                verify(30, 60, parts.keys(), {**seen, 45: (30, 30, 10, bad)})
+        for missing in (30, 45, 59):
+            with self.assertRaises(ValueError):
+                verify(30, 60, parts.keys(), {f: v for f, v in seen.items() if f != missing})
+
+    def test_drift_across_cuts_and_inside_a_clip(self):
+        check = helpers["verifica_deriva"]
+        plan = dict(inicio=1, corte=5, dato=9, giro=12, final=15)
+        for fps in (30, 45, 60):
+            total = fps * 16
+            visual = {k: s * fps for k, s in plan.items()}
+            self.assertEqual(check(plan, plan.copy(), visual, fps, total)[1], [])
+            self.assertIsNone(check(plan, None, visual, fps, total)[0]["dato"][1])
+            for sign in (-1, 1):
+                drift = dict(visual, corte=5*fps+sign, dato=9*fps+sign, giro=12*fps+2*sign)
+                rows, warnings = check(plan, plan.copy(), drift, fps, total)
+                self.assertIn(("V-A", fps, 12*fps, 2*sign), warnings)
+                self.assertEqual(rows["final"][3]["V-A"], 0)
+                with self.assertRaisesRegex(ValueError, "dato"):
+                    check(plan, plan.copy(), dict(visual, dato=9*fps+3*sign), fps, total)
+                with self.assertRaisesRegex(ValueError, "V-A"):
+                    check(plan, dict(plan, dato=9-2*sign/fps), dict(visual, dato=9*fps+2*sign), fps, total)
+                with self.assertRaises(ValueError):
+                    check(plan, dict(plan, dato=9+4*sign/fps), dict(visual, dato=9*fps+4*sign), fps, total)
+            for audio, video in (({}, visual), (plan, {}), (dict(plan, extra=2), visual)):
+                with self.assertRaises(ValueError):
+                    check(plan, audio, video, fps, total)
+            with self.assertRaises(ValueError):
+                check(plan, plan.copy(), dict(visual, corte=5*fps+2), fps, total, margen=1)
 
     def test_mixed_technique_and_word_timing(self):
         verify = helpers["verifica_composicion"]

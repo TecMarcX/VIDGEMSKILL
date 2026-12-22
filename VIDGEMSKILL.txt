@@ -28,6 +28,7 @@ description: "Dirige, anima, renderiza y verifica videos verticales en 2D y 2.5D
 | ¿Quién habla y quién aparece? | [Voces y bloques](#voces-y-orquestación-de-escenas) · [Reparto](#modos-de-narración) | [Voz, visibilidad y boca](#voz-y-visibilidad) |
 | ¿Qué se oye y cuándo? | [Duración](#duración-y-ritmo) · [Decisión musical](#decisión-musical) | [Reloj global](#comprobación-del-reloj-de-todas-las-técnicas) · [Control 33](#comprobaciones-del-control-33) · [Efectos](#sincronía-de-efectos-con-la-acción-visible) |
 | ¿Qué acción demuestra cada frase? | [Guion y acción](#del-guion-a-la-acción-visible) · [Escenarios](#montaje-y-cambios-de-escenario-para-tiktok) | [Apoyos del plano](#qué-se-ve-en-cada-plano) · [Demostraciones](#recursos-animados-que-enseñan) |
+| ¿Cómo sigue la imagen a la voz? | [Acciones y metáforas encadenadas](#acciones-y-metáforas-encadenadas) · [Líneas y anclajes](#líneas-y-anclajes-en-movimiento) | [Alineación en cada cuadro](#verificación-de-líneas-y-anclajes) · [Deriva entre voz e imagen](#deriva-entre-voz-e-imagen) |
 | ¿Qué se anima y con qué técnica? | [Movimiento](#los-cuatro-canales-del-movimiento) · [Brillo de objetos](#brillo-procedural-de-objetos) · [Alcance y aparición](#dos-decisiones-independientes) · [MID](#animación-híbrida-2d3d) | [Intensidad](#intensidad-sin-sacrificar-definición) · [Morfología](#verificación-de-la-morfología) · [Texto](#énfasis-tipográfico-animado) |
 | ¿Cómo se produce y comprueba? | [Trece pilares](#rol-y-mentalidad-de-dirección) · [Cuatro motores](#cascada-de-renderizado) | [38 controles](#control-de-calidad-antes-del-render) · [Inspección por cuadro](#qa-visual-cuadro-a-cuadro) |
 | ¿Qué se entrega? | [Contrato de salida](#contrato-de-salida) · [TXT de publicación](#txt-para-publicar-en-tiktok-y-youtube) | [Comprobación final](#fase-4--render-final-y-comprobación-del-archivo) · [Plantilla opcional de encargo](#plantilla-opcional-de-encargo) |
@@ -326,6 +327,8 @@ El identificador de modelo para una integración que lo admita es `gemini-helium
 | Planificación | Duración real de la voz, límites de las escenas, acciones, técnica, elementos de cada plano y restricciones sonoras | Un solo manifiesto de tiempos y una decisión musical por versión |
 | Construcción | Geometría, poses, utilería en uso, reacciones, cámara, sonidos y continuidad entre tramos | Componentes reproducibles y recursos vinculados a escenas concretas |
 | Revisión | Lectura en móvil, elementos visibles a la vez, fotogramas, eventos, mezcla, subtareas del control 33 y archivo codificado | Incidencias comprobables, correcciones y resultado de la última prueba |
+
+**En cada video, comprueba lo que se ve y se oye.** Antes de animar, vincula cada cambio de sentido con una acción observable. Comprueba la primera versión animada con la voz definitiva, vuelve a medir al unir tramos y repite la prueba con el MP4 decodificado. Integra los [controles de tiempo](#deriva-entre-voz-e-imagen) y, donde haya trazos, la [prueba de alineación](#verificación-de-líneas-y-anclajes) en `qa_timing_full`. Si el proyecto carece del script, créalo con los ejemplos de esta guía o sus equivalentes y ejecútalo. Si falta evidencia, deja la revisión incompleta e identifica qué queda por medir.
 
 **Capacidades del entorno.** Helium puede interpretar texto, imágenes, audio y video y preparar código. Para obtener una locución o un archivo de video, utiliza las herramientas de síntesis, ejecución y exportación que estén realmente disponibles. Un bloque de código generado no acredita que el archivo exista. Comprueba que se puede escribir y volver a abrir el resultado. Si una herramienta falla, recorre las alternativas de la cascada original manteniendo la calidad y el estado musical.
 
@@ -666,6 +669,7 @@ Antes de separar el trabajo en escenas, guarda en el proyecto los datos necesari
 - **Solapes.** Si tres secuencias ocupan 90, 75 y 105 fotogramas y las transiciones consumen 8 y 12, la duración compuesta es `90 + 75 + 105 - 8 - 12 = 250`. Una superposición puramente gráfica que no acorta la secuencia no entra en la resta. Mantén una única voz maestra durante el cruce.
 - **Mismo resultado al reanudar.** Fija las semillas del ruido, del parpadeo y de las partículas por escena. Haz que la pose sea función del tiempo, de la semilla y del estado registrado. Prueba llegar al mismo cuadro desde el inicio y por salto directo. Compara posición, expresión, texto y utilería.
 - **Cambios sin pérdidas.** Si solo cambia el sonido, conserva el video ya aprobado cuando sea técnicamente compatible. Si se corrige una frase, vuelve a medir la voz y actualiza las entradas dependientes, incluidos los límites musicales ligados a palabras. Si cambia el motor de render, conserva las decisiones del proyecto en lugar de adoptar los sonidos de su plantilla.
+- **QA de cada empalme.** Calcula el inicio y el fin de cada intervalo a partir de sus tiempos absolutos en la voz maestra. Obtén su longitud restando esos índices. Sumar duraciones redondeadas por frase acumula error. Revisa el último hito anterior y el primero posterior a cada corte, solape, pausa larga o reanudación. Conserva el historial de desfases desde el primer hito de la pieza, incluso si cambian el lote, la técnica o el motor.
 
 ## Evidencia útil para la revisión
 
@@ -701,6 +705,7 @@ El usuario puede enviarte sus instrucciones al final de este documento o en un m
 - Decide por significado. En «explica una impresora 3D con la boquilla en 3D leve» solo el primer «3D» describe el tema. Respeta un diálogo o texto literal solicitado en su canal exacto. Pedir que se lea una frase no autoriza rotularla ni a la inversa. Nunca conviertas un nombre de ajuste en texto del producto.
 - **PROHIBIDO INVENTAR DISTRITOS, BARRIOS O TOPÓNIMOS HIPER-ESPECÍFICOS NO PEDIDOS:** si el usuario indica un contexto general o ninguno, prohibido inventar nombres de distritos específicos en voz o letreros (como *"San Borja"*, *"Miraflores"*, *"Surco"*), salvo pedido expreso del usuario.
 - **Ejecución cinematográfica de pedidos *"punto a punto / paso a paso / con enfoques"* en `EXTRAS`:** recorre cada etapa o indicio acercando la cámara (*push-in* con *speed-ramp*, *insert* macro, lupa óptica transparente real o viaje al sistema/lugar físico) y cierra el desenlace antes del puente de loop, sin carteles `PUNTO 1 / PUNTO 2`.
+  - Según lo que la voz necesite destacar, puedes usar [la lupa durante la lectura](#lupa-sincronizada-con-la-lectura), [una vista lateral](#enfoque-lateral-con-el-objeto-a-la-vista) o [un retroceso que revele el conjunto](#enfoque-pregeneracional-del-detalle-al-conjunto). Elige solo el movimiento que aclare ese momento.
 
 ### Definición, escalado completo y catálogo abierto de parámetros
 
@@ -1000,6 +1005,23 @@ Coordina los cuatro canales en cada plano. Dales intensidades y tiempos diferent
 - Para una falta de respuesta, muestra el estímulo y al sujeto que permanece quieto.
 - Evita añadir un corte por cada palabra, acelerar la voz o duplicar una entrada para llenar tiempo. Los acentos tipográficos son selectivos y siguen «Énfasis tipográfico animado».
 
+### Enfoque pregeneracional del detalle al conjunto
+
+**Efecto opcional.** Resérvalo para momentos en que una parte pequeña explique el conjunto o convenga subrayar una palabra antes de revelar su contexto. Decide qué entenderá el espectador al abrir el encuadre. Si el plano ya lo muestra, la acción necesita verse completa desde el principio, el texto está prohibido o la voz no deja tiempo de lectura, omite el efecto. No lo repitas como entrada habitual de las escenas.
+
+1. **Empieza en el detalle.** Encuadra de cerca una pieza, un objeto, un punto de la gráfica o el lugar preciso donde ocurre el cambio. Deja espacio para una sola palabra. Prepara la composición final y conserva la identidad, posición y escala relativa de ese detalle durante toda la toma.
+2. **Remarca la palabra.** Al oírla, haz que quede completa y legible junto al detalle según [Énfasis tipográfico animado](#énfasis-tipográfico-animado). Si ya está escrita, resalta el original. Mantén a la vista el contacto o dato al que se refiere.
+3. **Retrocede y construye el contexto.** Una vez leído el acento, retira la palabra con suavidad y aleja la cámara en un movimiento continuo. Mientras retrocede, dibuja o ensambla primero lo conectado al detalle, luego las piezas vecinas y por último el entorno que explica su función. Da a cada aparición un motivo y un momento de la frase. Evita mostrar de golpe todo el fondo o reducir una imagen ya terminada.
+4. **Resuelve en el conjunto.** Desacelera al llegar a la vista amplia. El detalle inicial sigue localizable y la acción revela su consecuencia al oírla. Continúa desde ese estado sin reiniciar el escenario.
+
+- **2D y 2.5D.** Abre el encuadre alrededor del punto de interés. Revela contornos con máscaras, extiende trazos desde las uniones y escalona los planos con paralaje si hay profundidad.
+- **Híbrido MID.** Usa la cámara 3D para el retroceso. Actualiza la proyección del detalle en cada cuadro y haz que las capas dibujadas nazcan de sus anclas a medida que se descubre el volumen.
+- **3D.** Desplaza la cámara hacia atrás en el espacio, mantén el detalle como referencia y da entrada a las piezas con geometría, apoyos, sombras y oclusiones coherentes. Conserva la trayectoria física de los elementos ya visibles.
+
+**Ejemplo.** «En este punto, la demanda superó la capacidad». Abre sobre el marcador con «punto» enfatizado a su lado. Al retroceder, traza la curva de demanda desde el marcador y revela los ejes y sus unidades. Al oír «superó», deja ver el cruce con la línea de capacidad. El plano abierto muestra qué magnitud quedó por encima de la otra. Si la comparación ya se entiende en el plano general, prescinde de esta entrada.
+
+**QA de la toma.** Enlaza el acento, el inicio del retroceso, las apariciones y la lectura del conjunto con `SYNC_EVENTS`. Usa intervalos sucesivos de la misma toma en `TIMELINE_MANIFEST`. Comprueba el orden, la legibilidad, el movimiento continuo y la [alineación de los trazos](#verificación-de-líneas-y-anclajes) durante todo el retroceso. Si el detalle salta, se duplica, se tapa o desaparece al abrir el plano, corrige la toma antes de aprobarla.
+
 ### Brillo procedural de objetos
 
 En 2D, 2.5D, MID y 3D, usa el brillo para dirigir la mirada al objeto clave cuando aparece, se activa o cobra importancia en la frase. Elige la pieza por su relación con el tema y ajusta la luz al material y al contraste. Si el gesto ya se lee o la luz distrae, omite el efecto. No lo apliques en serie a todo lo que entra. No cuenta como acción, texto de énfasis, cambio de escena ni motivo para un sonido de transición.
@@ -1019,6 +1041,18 @@ Usa el [perfil y la prueba del brillo](#verificación-del-brillo-procedural) en 
 | Entrada y recorrido | La luz nace dentro del borde visible y sigue la superficie en movimiento. | Tras los filtros, la contribución queda dentro de la cobertura permitida y fuera de huecos y zonas protegidas. |
 | Oclusión | Solo se oculta la parte cubierta. Al despejarse, se ve la fase que corresponde al reloj global. | El oclusor queda libre de luz y la pasada continúa sin reiniciarse. |
 | Salida y regreso | La banda se acorta, se estrecha y se apaga antes del borde opuesto. | Último cuadro limpio. Otra pasada requiere otro hito, también al revisar el empalme. |
+
+### Enfoque lateral con el objeto a la vista
+
+Varía el punto de vista cuando un ángulo de costado permita apreciar un relieve, una conexión o un movimiento. El objeto debe reconocerse desde el primer cuadro. Puedes partir de una vista frontal, desplazar suavemente la cámara a un lado y compensar la orientación para mantener el detalle centrado en el área útil. Otra opción es partir de una composición asimétrica y llevar el objeto hacia el centro mientras se despeja su contorno. Conserva aire en la dirección de la acción y evita sacar el objeto del cuadro para volver a presentarlo.
+
+- **2D y 2.5D.** Desplaza el encuadre siguiendo el ancla. Si hace falta mostrar un costado, dibuja las vistas intermedias y coordina el paralaje. Conserva las proporciones del objeto.
+- **Híbrido MID.** Sigue el pivote real del objeto y reproyecta los dibujos, guías y etiquetas durante el desplazamiento lateral.
+- **3D.** Realiza un recorrido lateral o un arco corto alrededor del punto de interés. Ajusta la orientación de la cámara para conservarlo centrado. Comprueba que las piezas cercanas no lo oculten en mitad del recorrido.
+
+**Ejemplo.** Se ve una llave frente a la cerradura. Al oír «entra», la cámara se desliza hacia una vista de tres cuartos que permite ver la profundidad de inserción. Mantén el contacto en el centro útil y frena antes de «gira» para ver el giro completo. Si el ángulo inicial explica igual de bien la acción, deja la cámara estable.
+
+**QA.** Reproduce el desplazamiento completo. Comprueba que el detalle siga nítido y reconocible en cada cuadro, que la dirección del gesto se conserve y que la mejor vista llegue a tiempo para la palabra. Si inclinar una gráfica dificulta leer su escala, mantén los datos de frente y desplaza el encuadre en paralelo.
 
 ### Del guion a la acción visible
 
@@ -1065,6 +1099,28 @@ Aplica este recorrido al guion final de cualquier tema y modo de narración, inc
 
 Si el encargo exige un único entorno, consigue variedad con acciones, posiciones, profundidad y detalles funcionales dentro de ese espacio. En una corrección limitada conserva cada tramo aprobado y su técnica.
 
+### Acciones y metáforas encadenadas
+
+**Escucha la frase completa y anima sus cambios de sentido.** Al pasar de contexto a acción, comparación, ruptura o recuerdo, da a cada cambio un resultado visible con su propio `id` y su palabra de anclaje. Diseña el enlace mientras preparas el plano. Una silueta, una dirección de movimiento o una mirada puede conducir al siguiente espacio. Mantén un foco dominante y deja leer la consecuencia antes de dirigir la atención a la siguiente.
+
+En una frase rápida de 5 a 7 segundos pueden caber varias acciones y dos transformaciones del encuadre. Mide la voz real para repartirlas. En cada revisión de ritmo, identifica qué acaba de descubrir el espectador. Si la frase avanzó y solo cambiaron el zoom, un destello o un rótulo, anima la acción pendiente. Aprovecha el mismo plano para mostrar fases de un gesto continuo. Cambia de escenario cuando cambie el lugar, la época o el plano del recuerdo. Respeta pausas expresivas, acciones largas y restricciones de continuidad.
+
+**Ejemplo de fecha, carrera y ruptura.** «En el año 1985 hubo una gran carrera que destruyó cualquier esquema».
+
+- Al oír «en el año», giran los dígitos de un contador. Haz que `1985` quede fijo, legible e iluminado al completar la fecha hablada. Ancla el resultado a la última parte pronunciada del número. Evita que los dígitos de paso parezcan otras fechas históricas.
+- Al entrar «carrera», sigue la curva del cinco hasta convertirla en la línea de un carril. Un pie empuja el suelo y los corredores arrancan. Eleva la cámara para revelar varias carreras dispuestas como las ramas de un esquema. Mantén iluminada solo la trayectoria que cuenta la voz.
+- Al oír «destruyó», esa trayectoria rompe la retícula. En «esquema», el encuadre abierto permite reconocer el patrón roto y seguir la carrera destacada. La retícula es una metáfora. Si el plano contiene datos reales, conserva su escala y sus valores.
+
+**Ejemplo de presente y recuerdo.** «Hoy estuvimos comiendo un pastel en casa, pero me acuerdo de ese momento en la iglesia».
+
+- En casa, el personaje corta el pastel con el tenedor y se lleva un bocado a la boca. En el plato se ve el hueco que dejó. Con «pero», el personaje alza la mirada, se incorpora y da unos pasos. Conserva el plato en la mesa al alejarse.
+- En «me acuerdo», una nube de recuerdo nace junto a su mirada y envuelve la cámara. Su contorno abre el arco de una iglesia. Al oír «iglesia» ya se distinguen los bancos y el pasillo. Continúa dentro del recuerdo con el gesto que indica la frase siguiente. Así se entiende el salto temporal sin sugerir que llegó caminando desde casa.
+- Si el tiempo disponible es breve, enlaza directamente la mirada con el arco y conserva el bocado, el recuerdo y el destino. Vuelve a la casa solo si la narración vuelve al presente.
+
+**Adapta la puesta en escena.** En 2D usa dibujo, máscaras y cambios de forma. En 2.5D separa los planos de profundidad y conserva los contactos durante el paralaje. En MID enlaza el trazo dibujado con su punto proyectado sobre el objeto en volumen. En 3D construye el recorrido y el cambio de vista con geometría, cámara y oclusiones reales. Estos ejemplos ilustran relaciones entre palabras e imágenes. Crea otras relaciones propias de cada relato y evita repetir una transición por rutina.
+
+**Prueba de lectura.** Reproduce el tramo con la voz y sin rótulos explicativos. Conserva los datos esenciales, como la fecha. Identifica en orden qué cambió, qué lo causó y dónde continúa la acción. Si se pierde una idea, corrige el gesto o la transición y vuelve a medir su aparición. No aceleres la voz para acomodar el montaje.
+
 ### Explicaciones y demostraciones
 
 En modo A y en los insertos explicativos de B, establece qué cambia, qué permanece fijo y qué señal lo demuestra. En ficción conserva la actuación. Para algo abstracto muestra primero una consecuencia del propio tema. Usa una analogía solo si el encargo la admite y vuelve al fenómeno real. Mantén el mismo tiempo disponible y el presupuesto de cortes.
@@ -1089,6 +1145,9 @@ Sigue una trayectoria, muestra el interior, compara con un control o revela la h
 | Enseña una aplicación | Sobre la captura real autorizada, acerca, enfoca, pulsa, espera el cambio observado y sigue el resultado. Coloca el siguiente gesto sobre la nueva interfaz. | Qué se tocó y cómo reconocer que funcionó. |
 | Desmonta un mito | Representa visualmente la predicción como hipótesis, ejecuta una prueba comparable y sustituye la predicción por la observación. | En qué punto dejó de cumplirse la predicción. |
 | Explica código o datos | Sigue un valor de entrada por las ramas realmente ejecutadas y conecta el retorno al cambio visible en la aplicación. | Cómo una instrucción concreta produce ese resultado. |
+| Narra un adelantamiento | Sigue dos recorridos desde la misma salida. Al cruzarse, transfiere el foco a quien toma la delantera y abre el plano para ver la separación. | Quién alcanzó a quién y en qué momento cambió el orden. |
+| Explica un límite | Haz avanzar el indicador por la curva hasta el umbral. En el cruce activa la respuesta del sistema y muestra su efecto en el objeto real. | Qué alcanzó el límite, cuándo ocurrió y qué consecuencia tuvo. |
+| Cuenta cómo una decisión cambia el rumbo | Sigue el movimiento hasta una bifurcación. Al elegir, acompaña la maniobra y enlaza con su efecto en el destino. | Qué opción se tomó y qué cambió a partir de ella. |
 
 ### Ejemplo de montaje ligado a palabras reales
 
@@ -1102,6 +1161,21 @@ Frase de prueba «Acercas la pieza a la luz y la sombra crece». Estos tiempos f
 | 6,40 s · cuadro 192 · «crece» | Culmina el desplazamiento y se compara el contorno final con dos marcas de la medida inicial. | La diferencia ya se ve en la palabra, sin cambiar el tamaño de la pieza ni mover la pared. |
 
 El intervalo entre anclas es de 1,60 s. Con 3D, a 45 fps los cuatro eventos caen en 72, 144, 216 y 288. En 2.5D, a 60 fps caen en 96, 192, 288 y 384. Calcula cada índice a partir del segundo global original. La preparación de 8–12 fotogramas es un evento independiente del impacto, nunca una excusa para adelantar el resultado más de dos fotogramas. Si varias palabras van muy juntas, enlaza los gestos en una sola acción continua, sin modificar los tiempos de audio.
+
+### Líneas y anclajes en movimiento
+
+Aplica esta regla a gráficas de líneas, ejes, guías, flechas, rutas, diagramas y llamadas a detalle en **2D, 2.5D, MID híbrido y 3D**. Antes de dibujar, identifica la serie u objeto, los puntos de unión, el borde o centro de contacto y el intervalo de visibilidad. Calcula la geometría con la pose y la cámara del mismo cuadro.
+
+1. **Una escala por eje.** Mide el rectángulo útil de la gráfica después de reservar títulos y márgenes. Para ejes lineales crecientes hacia la derecha y arriba, usa `u = (x - xmin)/(xmax - xmin)`, `v = (y - ymin)/(ymax - ymin)` y `P = (izquierda + u × ancho, arriba + (1 - v) × alto)`. Aplica esa misma conversión a cuadrícula, marcas, curva, puntos y guías. Invierte el eje vertical una sola vez. Usa la escala declarada en ejes logarítmicos, fechas y categorías. Respeta los intervalos desiguales de tiempo. Resuelve un dominio de amplitud cero antes de dividir y deja un corte donde falten datos.
+2. **Una posición para cada dato.** Obtén del mismo punto de la trayectoria la punta que se revela, el marcador, la guía y el valor mostrado. Si animas por longitud de arco, evalúa todos en esa distancia real. Si manda el tiempo del dato, calcula el punto correspondiente y revela la curva hasta él. No mezcles porcentaje de tiempo con porcentaje de longitud. Trata los segmentos verticales por su parámetro de recorrido. Evita suavizados que inventen picos, adelanten cruces o separen la curva de sus muestras.
+3. **Uniones que siguen al objeto.** Recalcula ambos extremos, codos y tangente de la punta de flecha al mover, rotar o redimensionar cada destino. Ancla la punta al puerto, contorno o dato previsto. Si desplazas un rótulo para despejar la vista, conserva el ancla del dato y mueve el extremo de la guía que toca el rótulo. Compensa el remate del trazo y el tamaño de la punta. Una guía nunca debe terminar en el objeto vecino.
+4. **Un solo paso a píxeles finales.** Conserva decimales durante las transformaciones. Aplica una sola vez cada cambio de escala, margen, recorte, relación de píxeles y ajuste de formato. Usa el mismo origen y convención de centro de píxel al medir todos los elementos. Recalcula también en los cuadros intermedios de una transición.
+
+- **2D y 2.5D.** Agrupa ejes, curva y marcadores que pertenezcan al mismo plano bajo la misma matriz y `viewBox`. En paralaje entre capas, transforma por separado cada ancla desde su capa al espacio común del conector. Evita desplazar la línea otra vez con el movimiento de cámara.
+- **Híbrido MID.** Actualiza la pose 3D y la cámara antes de proyectar el ancla al plano 2D. Convierte la proyección al área real del render dentro de la composición, incluidas bandas y recortes. Repite al cambiar la focal o el encuadre. El trazo superpuesto debe respetar la visibilidad del punto en la escena.
+- **3D.** Lleva los anclajes locales de la malla o articulación animada al espacio del mundo. Construye allí los segmentos físicos, recórtalos contra el plano cercano antes de dividir por perspectiva y respeta la profundidad. Evita parpadeos entre superficies coincidentes. Durante una oclusión continúa calculando la posición y oculta solo el tramo tapado. Al reaparecer debe seguir unido sin saltos.
+
+**Prueba de referencia.** Con esquina superior izquierda en `(100, 400)`, área útil de `800 × 600`, eje X de 0 a 10 y eje Y de 0 a 100, el dato `(2, 75)` cae en `(260, 550)`. La curva, el punto y la intersección de las guías deben coincidir allí. Repite la [verificación de líneas y anclajes](#verificación-de-líneas-y-anclajes) mientras se desplaza el conjunto.
 
 ## 3D selectivo y nítido · Alcance, cámara, contacto y oclusión
 
@@ -1201,6 +1275,7 @@ pieza = cyl(0.40, 0.12, segs=64)
 
 | Contacto o alternancia | Cómo enlazar las técnicas |
 | --- | --- |
+| Línea 2D sobre objeto 3D | [Proyecta el ancla animada](#líneas-y-anclajes-en-movimiento) en cada cuadro y comprueba la unión durante el giro, el cambio de cámara y la reaparición. |
 | Plano compartido | En un plano compartido sincroniza anclajes, apoyo y oclusión. Al pulsar una tecla 3D con un dedo 2D, ambos descienden juntos a partir del contacto y la tecla recupera su altura al soltarla. |
 | Alternancia | Si alternas técnicas, enlaza el movimiento de salida con el detalle que lo explica. Recupera la pose, las modificaciones del entorno y la consecuencia al regresar. |
 
@@ -1235,6 +1310,7 @@ Por ejemplo, un escritorio de vidrio necesita canto, reflejo y soportes visibles
   - Si el motor se queda corto, simplifica el fondo o acerca la pieza funcional conservando su volumen y acción. No sustituyas la escena por imágenes.
 - **Acción con efecto real.** Vincula el efecto al componente que lo causa. Al firmar, la punta toca el papel, el trazo crece solo en contacto y permanece en las coordenadas de la hoja al levantar la punta. Al apagar, cambian las luminarias y su iluminación sobre las superficies. Al borrar una entrada, muestra la selección, la desaparición de esa entrada y la actualización de la lista. Usa únicamente el mecanismo que corresponda al guion.
 - **Gráficas con alcance limitado.** Si la frase compara cantidades, una gráfica con escala y unidades claras puede mostrar la relación durante el cálculo. Una acumulación mensual es una sola demostración, aunque haya doce incrementos.
+  - En una gráfica de líneas aplica [Líneas y anclajes en movimiento](#líneas-y-anclajes-en-movimiento). Al oír la cifra, el punto, el trazo revelado y la guía deben señalar el mismo dato. Comprueba el cuadro visible de llegada y su posición por separado.
   - Vuelve al lugar, objeto o actividad cuando cambie la frase. Una columna que sigue creciendo no demuestra por sí sola qué se compró, qué se cerró o qué se perdió.
   - Para explicar un recorrido identifica el origen, el trayecto y el receptor en el mismo sistema espacial. Si usas ondas o flechas, vincula su llegada con la reacción del componente correcto.
   - Revela cada dato comparado al llegar a su frase, salvo que la comparación exija verlos juntos desde el inicio. Retira las ayudas al cambiar el foco.
@@ -1272,6 +1348,7 @@ Por ejemplo, un escritorio de vidrio necesita canto, reflejo y soportes visibles
 
 ### Movimiento, cruces y sombras en 3D
 
+- **Trazos espaciales.** Verifica [las uniones y la profundidad de cada línea](#verificación-de-líneas-y-anclajes) con la cámara en movimiento. Incluye la aproximación máxima, el paso de perfil y los cruces por delante y por detrás de la pieza.
 - **Apoyos y peso.** Define para cada pie, pata, rueda o pieza móvil cuándo carga, avanza y se suelta. Fija cada apoyo sin deslizamiento respecto a su superficie durante la carga. Coordina zancada, avance, orientación, flexión y desplazamiento de la masa.
   - En rodadura sin deslizamiento, el ángulo acumulado en radianes es la distancia recorrida con signo dividida por el radio.
   - Comprueba las articulaciones entre poses clave. Comprueba la acción con la cámara fija.
@@ -1402,6 +1479,19 @@ Triangula el polígono recortado sin cambiar el orden de sus vértices y omite t
   2. **Segundo (Contenido Ampliado Nítido):** re-renderizado exacto de la tarjeta/documento con ``transform={`translate(${lx}, ${ly}) scale(1.44) translate(${-lx}, ${-ly})`}``.
   3. **Tercero (Acabado Óptico de Cristal encima):** bisel interno de refracción `stroke="rgba(185,215,235,0.42)"`, velo especular tenue `rgba(210,240,255,0.07)` + reflejo blanco curvo, aro metálico exterior y mango con sombra proyectada.
 
+#### Lupa sincronizada con la lectura
+
+En 2D, 2.5D, híbrido MID y 3D distingue una lupa que dirige la lectura de una lupa decorativa. Si la voz lee, señala o remarca una letra, palabra, cifra, línea o detalle, la lupa debe estar sobre **esa aparición exacta** durante el tiempo en que se oye. Si solo forma parte del decorado, puede permanecer quieta o acompañar el gesto sin seguir palabras. Mantén libre la información importante en ambos casos.
+
+1. **Localiza el objetivo.** Mide los glifos, el dato o la zona del objeto original. Guarda su ID, la ubicación en el documento y el intervalo real de lectura en `TIMELINE_MANIFEST`. Vincula la entrada del foco, el acento y los cambios de objetivo a `SYNC_EVENTS`. Usa `words.json` para la voz o los tiempos previstos del gesto si la pieza es muda.
+2. **Llega a tiempo y sostén la lectura.** Prepara el acercamiento con antelación para que el primer carácter ya se lea al comenzar la palabra. Centra el fragmento dentro del área nítida de la lente y mantenlo legible hasta el último sonido. El mango, el aro y el reflejo deben quedar fuera del texto. Si la voz solo resalta un dato, estabiliza la lupa sobre ese dato al nombrarlo.
+3. **Sigue el sentido de lectura.** Avanza de un grupo legible al siguiente al ritmo de la voz. Aprovecha las pausas para cambiar de renglón y respeta el orden real del documento. Si dos palabras se encadenan sin pausa, amplía el área útil para abarcar ambas o acompaña la lectura en un movimiento continuo. Evita saltar por cada letra, salvo que se esté deletreando. Al terminar, retira la lupa o déjala en el próximo objetivo si corresponde.
+4. **Conserva la unión al original.** Si el papel, gráfico o cámara se mueve, recalcula el centro desde el objetivo original en cada cuadro. En MID y 3D proyecta primero la zona de la superficie visible. Aplica después la ampliación óptica una sola vez. Conserva el oclusor opaco, el contenido exacto y el acabado de la lupa en el orden indicado arriba.
+
+**Ejemplo.** Si la voz lee «total, cuarenta y tres por ciento», enfoca «Total» mientras se pronuncia y pasa al `43 %` de esa misma fila durante la pausa. Mantén juntos el número y el signo hasta terminar «ciento». Si otra fila también contiene `43 %`, verifica la fila además del texto.
+
+**QA de los controles 4, 28, 37 y 38.** En la previsualización y en el archivo final mide el primer cuadro legible, el acento y el último cuadro legible de cada objetivo. Comprueba en cada cuadro de la lectura que la zona ampliada correcta siga legible, incluso si el primero y el último ya pasaron la prueba. Exige que el acento cumpla [la tolerancia de voz](#qué-instante-se-mide). Revisa en cada cuadro los contornos ampliados dentro del círculo útil, descontando el bisel. Rechaza un objetivo incorrecto, una llegada tardía, una salida anticipada, una letra recortada o un reflejo que tape el dato. Si falla, ajusta la trayectoria, la apertura o el encuadre y vuelve a escuchar el pasaje. Integra la [prueba de lectura bajo la lupa](#verificación-de-la-lectura-bajo-la-lupa) en cada intervalo señalado.
+
 ### Atlas global de objetos realistas 2.5D (`35 a 85+ <path>`)
 
 - **Infraestructura Tech, Cloud, Servidores y Seguridad (para temas de código/IT/SaaS):**
@@ -1438,6 +1528,7 @@ Respeta «sin texto», el material que se debe conservar y cualquier restricció
 | Recurso conservado | Aplicación |
 | --- | --- |
 | Palabra o cifra en movimiento (*Kinetic Depth Slam*) | Usa una entrada breve y limpia junto al sujeto. Parte de 130–185 px a 1080×1920 cuando haya espacio. Puede emerger de detrás de una silueta y quedar completa al acento. Es la primera opción para un golpe verbal. |
+| [Enfoque pregeneracional](#enfoque-pregeneracional-del-detalle-al-conjunto) | Combina `palabra` o `resaltado` con un retroceso de cámara y la aparición progresiva del conjunto solo cuando esa relación ayude a entender el detalle. |
 | Resaltado o subrayado (*Live Interactive Highlighter* y *Evolve Underline*) | Si la palabra ya figura en un documento, una terminal o un mapa, revela el énfasis sobre ella con `evolvePath`. Evita duplicarla en otra capa. |
 | Sello físico (*Diegetic Stamp*) | Solo si el acto narrado admite un sello real. Anima contacto, impresión y retirada del instrumento sobre el soporte. La huella lógica permanece. Evita repetir el efecto y limita su uso a dos o tres golpes en toda la pieza. |
 
@@ -1460,6 +1551,7 @@ En tutoriales paso a paso mide `{ bx, by, bw, bh }` en Python con OpenCV, Pillow
 3. **Doble Loop Infinito (Verbal + Visual):** la última oración hablada concluye con un **conector puente abierto sin punto final cerrado** (ej. *"...acuérdate de que nadie te obligó a"* ↻ *"pagar una factura enorme de ancho de banda..."*) terminando con el margen de cierre de cada técnica (`8–14` cuadros de referencia, `16–28` en 2.5D a 60 fps y `12–21` con 3D a 45 fps) antes de `TOTAL_FRAMES`, mientras el último plano (`<= 4.0s`) empalma visualmente a `opacity: 1` con la composición exacta del `Frame 0` (sin barra de progreso que delate el reinicio).
    - Para volver al inicio, interpola la pose hacia la composición de destino. Mantén `SCENE_CLOCK` creciente. No rebobines la escena completa ni reproduzcas sus eventos a toda velocidad para alcanzar el cuadro cero. Conserva los datos sin cambios hasta un hito previsto y deja el brillo apagado a ambos lados de la unión si nace en la apertura.
 4. **Timing Audio-First Exacto (`master_voice.wav` + `TIMELINE_MANIFEST` + `SYNC_EVENTS`):** medición real con `ffprobe` sobre `master_voice.wav`, compensación `sequenceDurationInFrames = (globalEndFrame - globalStartFrame) + transitionOutFrames` (`drift === 0`) y cero frames mágicos fuera de `SYNC_EVENTS`.
+   - Fija la versión de la voz, su frecuencia de muestreo y la cadencia del montaje. `ffprobe` comprueba tiempos y metadatos del archivo. Para localizar cada palabra alinea la transcripción con la grabación, escucha el pasaje y corrige `words.json` antes de fijar las anclas. Distingue por hablante y aparición las palabras repetidas. Al regenerar una frase, vuelve a medir desde el primer cambio hasta el final.
 5. **Música 100% instrumental.** Para elegir por tramo entre beats o lo-fi locales, Flow y ausencia de música, aplica [Decisión musical](#decisión-musical). En cualquier ruta musical activa exige cero voces cantadas o coros y mezcla a `-20 dB` con *sidechain ducking*. Con o sin música, sincroniza los efectos permitidos a nivel de muestra según [la acción visible](#sincronía-de-efectos-con-la-acción-visible). Conserva la normalización EBU R128 de la mezcla final a `-14 LUFS` (`TP -1.0 dBTP`).
 
 ---
@@ -1703,6 +1795,7 @@ Aplica esta regla en todas las técnicas y motores. Respeta «solo voz», «sin 
 | Evento | Referencia en la imagen final | Margen en cuadros del montaje |
 | --- | --- | --- |
 | Hito visual o acento tipográfico ligado a la voz | Palabra del [reloj global](#comprobación-del-reloj-de-todas-las-técnicas). En montaje mudo se usa el hito visual previsto. | ±2 cuadros, respetando los límites expresos del encargo. |
+| [Lupa de lectura](#lupa-sincronizada-con-la-lectura) | Fragmento exacto ampliado y legible durante su pronunciación | Cobertura completa desde la primera hasta la última sílaba. Acento dentro de ±2 cuadros o del margen más estricto del encargo. |
 | Primer ataque de un efecto permitido | Inicio visible del movimiento. En corte seco o contacto, primer cuadro de destino o de contacto. | Desde ese cuadro hasta un cuadro después. Nunca antes. |
 | Acento del efecto | Cruce o hito visible de esa misma acción. | ±1 cuadro, desde el ataque y antes del fin de la acción. |
 
@@ -1745,6 +1838,8 @@ En la última lectura examina `input_i` e `input_tp`, que describen el archivo q
 ### Fase 1 · Auditoría programática exhaustiva al 100%
 
 Ejecuta `scripts/qa_timing_full.py` o `.mjs`.
+
+**Ejecución obligatoria dentro de los controles 13, 24–26, 32, 36, 37 y 38, según corresponda.** Revisa la primera versión animada de cada tramo, después el montaje continuo con su mezcla y, tras la exportación, el archivo que se entregará. Comprueba [la deriva](#deriva-entre-voz-e-imagen) en cada pasada y [la alineación](#verificación-de-líneas-y-anclajes) en todos los cuadros con trazos. Una duración correcta y dos extremos sincronizados pueden ocultar un error en el centro. Si un hito carece de medida, falla la cobertura. Conserva el informe de cada pasada y repite las pruebas afectadas antes de avanzar.
 
 Marca `FAIL` inmediato si falla cualquiera de estos 38 controles automáticos:
 
@@ -1858,11 +1953,14 @@ Conserva los 38 controles completos. Estas comprobaciones especializan los que y
 | --- | --- | --- |
 | [Morfología](#verificación-de-la-morfología) | Unión, lado y anchura previstos en la pose | Máscaras locales y bordes de la pieza · `verifica_union_25d` |
 | [Composición](#verificación-de-la-composición) | `planos`, apoyos, lectura simultánea y énfasis | `lecturas`, visibilidad e incidencias · `verifica_composicion` |
+| [Lupa](#verificación-de-la-lectura-bajo-la-lupa) | Fragmento, ubicación e intervalo de lectura | Contornos legibles dentro de la lente en cada cuadro · `verifica_lupa` |
+| [Líneas](#verificación-de-líneas-y-anclajes) | Dato original, punto de unión y visibilidad por cuadro | Centro del trazo y anclas observadas en pantalla · `verifica_lineas` |
 | [Iconos](#verificación-de-iconos) | Función, entidad y variantes autorizadas por aparición | Recurso dibujado y poses visibles, revisión sin rótulos y pase de acción · `verifica_iconos` |
 | [Visibilidad y continuidad](#qa-visual-cuadro-a-cuadro) | Silueta esperada por ID, oclusores, mínimos y cadencia | Pases observados y cuadros decodificados · `verifica_capa_3d`, `verifica_senal_3d` y [verifica_cadencia_fija](#comprobación-de-la-cadencia-fija) |
 | [Brillo procedural](#verificación-del-brillo-procedural) | Superficie visible, recorrido, extensión y ganancia por cuadro | Contribución final aislada · `verifica_brillo` |
 | [Nitidez](#prueba-de-borde-para-diagnosticar-pérdida-de-nitidez) | Borde de la referencia limpia | Mismo instante, escala, lugar y orientación · `ancho_borde_10_90` |
 | [Tiempo](#comprobación-del-reloj-de-todas-las-técnicas) | Segundo global de la palabra o del hito visual | Cuadro que muestra el cambio · `cuadro_global` y `verifica_ancla` |
+| [Deriva](#deriva-entre-voz-e-imagen) | Instante absoluto de cada hito, desde la primera frase hasta la última | Palabra oída en la mezcla y resultado realmente visible · `verifica_deriva` |
 | [Efectos](#verificación-de-efectos) | ID, tipo y objetivo de cada efecto admitido | Movimiento visible y ataques audibles en pista y mezcla · `verifica_efectos` |
 | [Acción](#verificación-de-cada-acción-dentro-de-los-controles-13-25-26-32-y-37) | `guion` por `id` con su técnica y ventana | `vistos`, `prueba` y `rellenos` · contrasta la técnica por ID y usa `verifica_guion_3d` para los hitos |
 | [Escenarios](#verificación-de-escenarios) | `unidades`, `origen` y `lugar` del guion | `recorrido` y lugar de cada hito observado · `verifica_escenarios_3d` |
@@ -1920,6 +2018,7 @@ Integra esta prueba o una equivalente en `qa_timing_full` con los controles 3, 1
   - En la observación usa `[recurso, texto, entrada, acento, retirada, fin]` en cuadros globales. Señala el inicio del movimiento, el acento legible, el comienzo de la retirada y el primer cuadro libre del efecto.
   - Para el sello se retira el instrumento y la huella puede quedar.
   - Comprueba las tres fases a velocidad real. Un texto fijo, una palabra cortada o una aparición que tapa la acción se registran como incidencias aunque el segundo del acento coincida.
+  - En un [enfoque pregeneracional](#enfoque-pregeneracional-del-detalle-al-conjunto), registra una sola aparición del énfasis. Contrasta por separado el detalle inicial, las incorporaciones durante el retroceso y el resultado en la vista amplia con los controles 25, 28 y 37.
   - Si la pieza entera debe ir sin énfasis, registra `motivo_sin_enfasis` antes de animar. No lo uses para justificar a posteriori una omisión.
 
 ```python
@@ -2003,6 +2102,73 @@ def verifica_composicion(planos, lecturas, fps, total, motivo_sin_enfasis=""):
 ```
 
 El cruce valida los registros y los tiempos. La inspección visual decide si los elementos cumplen su función. Si al ocultar el énfasis desaparece la acción, reconstruye el gesto. Si al restaurarlas se pierde el contacto, cambia su lugar o su momento. Repite la prueba tras la corrección.
+
+### Verificación de líneas y anclajes
+
+En `qa_timing_full` recorre cada cuadro con trazos desde la entrada hasta la salida, incluidos zoom, paralaje, paneos, giros, solapes y oclusiones. En el control 38 revisa las coordenadas. En los controles 13, 24 y 25 comprueba la unión y la lectura. Contrasta la llegada con el control 37. Una línea puede estar bien situada y llegar tarde, o llegar a tiempo al lugar equivocado.
+
+- **Previsión independiente.** A partir de los datos originales, ejes, dimensiones y pose prevista, calcula dónde debe verse cada punto en la salida. Incluye extremos, vértices, intersecciones, muestras interiores, punta en avance y anclas de guías. Conserva por separado las identidades de las líneas que se cruzan. Una curva y un punto con el mismo desplazamiento erróneo fallan aunque coincidan entre sí.
+- **Observación.** Localiza el centro del trazo y los contactos en el cuadro compuesto con ayuda de máscaras por objeto. Repite la medición sobre el MP4 decodificado. Comprueba también el recorrido entre puntos, su continuidad y los cortes previstos. Rechaza huecos, líneas sobrantes, cambios de serie, flechas invertidas, recortes y trazos que atraviesan un objeto opaco. Si el trazo queda ambiguo, amplía e inspecciona el cuadro. Copiar las coordenadas de dibujo como medición invalida la prueba.
+- **Medida.** Usa como clave `(id_de_trazo, id_de_ancla)` y como valor `(x, y)` en píxeles finales de 1080 × 1920. Normaliza la medición si la vista previa tiene otra resolución. Reserva `None` para una ausencia comprobada, como un punto oculto tras una pieza. Si no pudiste medir una clave, déjala ausente para que falle la cobertura. Verifica que los ID sean únicos antes de construir los diccionarios. En `uniones` incluye los pares de claves que deben tocarse en ese cuadro.
+
+```python
+from math import hypot, isfinite
+
+def verifica_lineas(cuadro, previstas, observadas, uniones=(), tolerancia=1):
+    if not 0 <= tolerancia <= 1:
+        raise ValueError("Margen de posición fuera de rango")
+    if not previstas or previstas.keys() != observadas.keys():
+        raise ValueError(f"Cuadro {cuadro}: cobertura de anclas incompleta o extra")
+    errores = {}
+    for clave, esperado in previstas.items():
+        visto = observadas[clave]
+        if esperado is None and visto is None:
+            continue
+        if esperado is None or visto is None:
+            raise ValueError(f"Cuadro {cuadro}, {clave}: visibilidad incorrecta")
+        x, y = esperado
+        a, b = visto
+        if not all(isfinite(v) for v in (x, y, a, b)):
+            raise ValueError(f"Cuadro {cuadro}, {clave}: posición inválida")
+        error = hypot(a - x, b - y)
+        if error > tolerancia:
+            raise ValueError(f"Cuadro {cuadro}, {clave}: desvío de {error:.3f} px")
+        errores[clave] = error
+    for origen, destino in uniones:
+        if origen not in errores or destino not in errores:
+            raise ValueError(f"Cuadro {cuadro}: falta una unión visible")
+        x, y = observadas[origen]
+        a, b = observadas[destino]
+        if hypot(a - x, b - y) > tolerancia:
+            raise ValueError(f"Cuadro {cuadro}: separación entre {origen} y {destino}")
+    return errores
+```
+
+Exige un error máximo de **1 píxel** por ancla visible en la resolución de referencia. Si se aplica una condición más estricta, como los 0,0 px de las superposiciones en tutoriales, usa `tolerancia=0` en ese caso. Comprueba además la distancia entre los elementos que deben tocarse con el mismo límite. Dos errores pequeños en direcciones opuestas pueden abrir una separación visible. Registra el primer cuadro defectuoso, el máximo y una ampliación de la unión. Repara la escala, la matriz o el vínculo con el objeto y revisa de nuevo el recorrido completo. Evita compensar una toma con un desplazamiento fijo que se rompa al mover la cámara.
+
+### Verificación de la lectura bajo la lupa
+
+Aplica esta prueba solo cuando la lupa señale contenido. Reserva un intervalo global `[inicio, fin)` para cada fragmento según la lectura real. Identifica las partes imprescindibles por documento, fila y aparición. En «43 %» incluye la cifra y la unidad. Obtén de cada cuadro observado el centro, el radio útil de la lente y los contornos ampliados de las partes que se distinguen completas. Omite del registro cualquier parte ilegible, recortada o tapada. Para una lente oblicua mide en el plano rectificado de la lente.
+
+```python
+def verifica_lupa(inicio, fin, partes, observadas):
+    from math import hypot, isfinite
+    if not partes or not 0 <= inicio < fin:
+        raise ValueError("Falta el objetivo o el intervalo de lectura")
+    for f in range(inicio, fin):
+        if f not in observadas:
+            raise ValueError(f"Cuadro {f}: lupa sin comprobar")
+        cx, cy, radio, legibles = observadas[f]
+        if not all(isfinite(v) for v in (cx, cy, radio)) or radio <= 0:
+            raise ValueError(f"Cuadro {f}: lente inválida")
+        for clave in partes:
+            contorno = legibles.get(clave)
+            if not contorno or not all(hypot(x - cx, y - cy) <= radio for x, y in contorno):
+                raise ValueError(f"Cuadro {f}: revisar la lectura de {clave}")
+    return fin - inicio
+```
+
+Repite la prueba al cambiar de palabra, fila o detalle. Comprueba el acento y la sincronía con la voz por separado mediante [Deriva entre voz e imagen](#deriva-entre-voz-e-imagen).
 
 ### Verificación de iconos
 
@@ -2115,6 +2281,7 @@ def verifica_capa_3d(inicio, fin, minimos, pases):
 
 4. **Contrasta cada hito con la mezcla.** En el MP4 ubica el primer cuadro que demuestra la acción, el último en que se entiende y el que deja ver su resultado.
    - Escucha el fragmento real. Comprueba con `verifica_ancla` la tolerancia de ±2 cuadros y con `verifica_guion_3d` y `verifica_escenarios_3d` la acción y el lugar.
+   - Conserva los desfases con signo y [compáralos entre frases](#deriva-entre-voz-e-imagen). En una gráfica identifica cuándo la punta alcanza el dato. En un contador mide cuándo la cifra correcta queda estable y, si se pide, iluminada.
    - Si al oír la frase el hito ya pasó, el sujeto salió del encuadre o un detalle anterior impide ver la acción, corrige el montaje.
    - Comprueba las alternativas por separado. Si hay bucle, reproduce dos vueltas y compara la trayectoria, iluminación, sombras y vida de las partículas al pasar del último cuadro al primero.
 5. **Corrige desde el primer fallo.** Registra internamente frase, índice global desde cero, tiempo, resultado esperado, observado y cambio aplicado.
@@ -2259,6 +2426,67 @@ Calcula sobre el audio maestro, sin sumar redondeos locales. Si una palabra cae 
 | 2D puro, con 60 fps exigidos | En ese mismo caso de 2D puro, si se exigen 60 fps y ambas condiciones resultan incompatibles, señala el conflicto sin recortar ni desplazar la voz aprobada. |
 
 Para voz e hitos visuales mantén la tolerancia de sincronía de ±2 cuadros y cualquier límite de cuadros que haya fijado el usuario expresamente. No reduzcas la frecuencia por este margen.
+
+### Deriva entre voz e imagen
+
+**Controles 36 y 37.** Empieza con la primera frase y sigue hasta el último fonema. Incluye cada acción, dato, remate, cambio de escenario y acento tipográfico previsto. En una frase con varias acciones mide cada una por separado. En una acción sostenida comprueba también sus cambios internos y la llegada. Mantén los silencios reales y revisa los hitos a ambos lados de cada unión. No restablezcas el cero al cambiar de plano.
+
+**Mide tres instantes independientes por cada `id`.**
+
+- **M · Maestro.** Localiza en `master_voice.wav` la aparición exacta de la palabra indicada en `words.json`. Define de antemano si el hito depende del inicio, la sílaba acentuada o el final de la expresión. Usa `muestra / frecuencia_de_muestreo` con precisión racional y suma la posición global de la toma una sola vez si procede.
+- **A · Audio oído.** Busca esa misma aparición en la mezcla de la previsualización y después en el audio decodificado de la entrega. Alinea el pasaje con el maestro y confirma escuchándolo. Usa el PTS de presentación del bloque de audio en segundos más la posición de la muestra dentro del bloque. Respeta silencios, recortes del contenedor y retardo del codificador ya compensado por el decodificador. No vuelvas a descontarlo.
+- **V · Visible.** Observa el primer cuadro que cumple el resultado definido. Para «alcanzó» mide el contacto, para «1985» la cifra definitiva y para «iglesia» el momento en que se reconoce el destino. El comienzo de una máscara, una preparación o una clave todavía tapada no demuestra el resultado. Valida los PTS de imagen antes de usar el índice del cuadro.
+
+Convierte cada PTS con la base de tiempo de su pista y conserva **un único origen de presentación**. Poner a cero por separado el primer PTS de audio y el de video oculta el retraso inicial. Usa `cuadro_global` para convertir cada instante absoluto una sola vez. Contrasta `A−M`, `V−M` y `V−A`. Un valor positivo de `V−A` indica imagen tardía. Guarda también los tiempos sin redondear para detectar acumulación inferior a un cuadro.
+
+**Ejemplo para `qa_timing_full`.** Usa `maestro[id]` y `oidos[id]` en segundos globales y `visibles[id]` en cuadros globales desde cero. Rechaza los ID repetidos al leer los registros. Comprueba cada aparición aun si comparte palabra o cuadro con otra. En una pieza muda usa el plan visual como maestro y pasa `oidos=None` solo para ese caso. Si hay voz y falta la pista, la prueba queda incompleta. Si el encargo exige un margen menor, pásalo en `margen`. Este ejemplo utiliza `Fraction` y `cuadro_global` del apartado anterior.
+
+```python
+def verifica_deriva(maestro, oidos, visibles, fps, total, margen=2):
+    if not 0 <= margen <= 2:
+        raise ValueError("Margen de sincronía fuera de rango")
+    if not maestro or maestro.keys() != visibles.keys():
+        raise ValueError("Faltan hitos visuales o sobran observaciones")
+    if oidos is not None and maestro.keys() != oidos.keys():
+        raise ValueError("Cobertura de voz incorrecta")
+    if type(total) is not int or total <= 0:
+        raise ValueError("Duración inválida")
+    filas, avisos, series = {}, [], {}
+    for clave, segundo in sorted(maestro.items(), key=lambda par: Fraction(str(par[1]))):
+        m = cuadro_global(segundo, fps)
+        v = visibles[clave]
+        a = None if oidos is None else cuadro_global(oidos[clave], fps)
+        if type(v) is not int or not (0 <= m < total and 0 <= v < total):
+            raise ValueError(f"{clave}: hito fuera del montaje")
+        deltas = {"V-M": v - m}
+        if a is not None:
+            if not 0 <= a < total:
+                raise ValueError(f"{clave}: voz fuera del montaje")
+            deltas.update({"A-M": a - m, "V-A": v - a})
+        filas[clave] = (m, a, v, deltas)
+        for par, delta in deltas.items():
+            if abs(delta) > margen:
+                raise ValueError(f"{clave}: {par} = {delta:+d} cuadros")
+            series.setdefault(par, {}).setdefault(m, []).append(delta)
+    for par, grupos in series.items():
+        for signo in (1, -1):
+            cambios = []
+            for m in sorted(grupos):
+                extremo = max(signo * d for d in grupos[m])
+                if cambios and extremo == cambios[-1][1]:
+                    continue
+                cambios.append((m, extremo))
+                if len(cambios) >= 3 and cambios[-3][1] < cambios[-2][1] < extremo:
+                    avisos.append((par, cambios[-3][0], m, signo * extremo))
+    return filas, avisos
+```
+
+**Decisión.** El script debe detener la aprobación ante una excepción, una medición ausente o avisos pendientes. Guarda por hito la frase, el ID, los tres instantes, los desfases con signo, el cuadro de evidencia y la versión del archivo. Revisa la serie completa en orden temporal y por tramo, incluido el máximo absoluto. Una media cercana a cero puede ocultar adelantos y retrasos que se compensan.
+
+- Bloquea cualquier exceso de ±2 cuadros, incumplimiento de un margen explícito más estricto o pérdida de cobertura. Conserva `drift === 0` en el cálculo del montaje y los [márgenes propios de los efectos](#qué-instante-se-mide). La tolerancia perceptiva de un hito nunca se suma al siguiente.
+- **Resuelve cada aviso antes de aprobar.** Una progresión como `0, +1, +1, +2` o `0, −1, −2` exige revisar la primera separación aunque todavía quepa en el margen. Contrasta los tiempos sin redondear y reproduce el intervalo a velocidad normal y cuadro a cuadro. Si hay deriva, corrígela. Si la aparente tendencia se explica por cuantización o incertidumbre de medida, conserva la evidencia. Un aviso pendiente impide comunicar `PASS`.
+- **Corrige la causa.** Si el desfase es constante, revisa el origen común y los silencios. Si aparece de golpe, inspecciona el corte, los solapes y los cuadros omitidos o duplicados. Si aumenta gradualmente, revisa la cadencia, la frecuencia de muestreo y la suma de redondeos locales. Si solo falla un gesto, comprueba su curva, su máscara y la oclusión. Si voz e imagen se desplazan juntas, compáralas con el maestro.
+- Reconstruye desde el primer error, recalcula las dependencias posteriores y repite la prueba de inicio a fin. Conserva la voz aprobada y las anclas de referencia. No estires el audio, desplaces toda la pista para tapar un fallo local ni redefinas los objetivos a partir del render defectuoso.
 
 ### Verificación de efectos
 
@@ -2416,11 +2644,13 @@ Revisa el montaje completo siguiendo «Verificación de cada acción». Un recor
 
 Extrae un cuadro representativo por plano. Reproduce además la previsualización completa, incluidos los empalmes y el cierre.
 
+- **Voz y acción.** Escucha cada frase a velocidad normal mientras sigues el objeto activo. Después avanza cuadro a cuadro por los contactos, cambios de cifra y transiciones. Contrasta cada resultado con el [informe de deriva](#deriva-entre-voz-e-imagen) y revisa los trazos durante el movimiento. Si la voz ya presenta otra idea y sigue en pantalla el recurso anterior sin función, rehaz el enlace y comprueba de nuevo ambas frases.
 - **En toda la pieza** aplica «Verificación de la composición», «Verificación de cada acción», «Verificación de escenarios» y «QA visual cuadro a cuadro». Comprueba primero la lectura de la escena sin ayudas y luego su versión completa. Revisa que se reconozcan los lugares y los gestos al tamaño de un teléfono. Si solo se entiende una acción al aislarla o al leer una palabra, corrige la puesta en escena.
 - **En el modo A** verifica el detalle propio del tema, la voz en off sin sincronización labial ajena y la ausencia de decorados reciclados. En B y C comprueba la actuación del presentador o el reparto según el guion.
 - **En MID o 3D** verifica además el volumen pedido, su intensidad, la continuidad de apoyos, las oclusiones y la interacción entre capas.
 - **Personas o narradora visible.** Comprueba la correspondencia entre voz y personaje cuando hable. Al 200 % de zoom confirma, según la vista, el tono de piel del cuello, la clavícula despejada, los rasgos femeninos propios de pestañas, cejas y labios cuando correspondan y los zapatos completos con los apoyos y oclusiones de la pose.
 - **Personas y animales en 2.5D y MID.** Revisa «Verificación de la morfología» en el plano final. Inspecciona al 200 % las uniones al girar, flexionar y tocar. Reproduce a velocidad normal la entrada, el gesto completo y la salida. Compara también la primera aparición con cada regreso.
+- **Lupa y encuadre lateral.** Sigue con el oído la lectura mientras observas por la lente. Verifica cada cambio de línea y la salida. En el recorrido lateral, confirma que el objeto ya se ve al principio y que el nuevo ángulo muestra mejor la acción en su palabra de anclaje.
 - **En lupas y cierre de loop:** confirma cero texto pequeño trasluciéndose detrás del texto ampliado dentro de la lupa y transición fluida entre `TOTAL_FRAMES - 1` y `Frame 0`.
 
 ### Fase 3 · Protocolo de parada, corrección integral y reverificación (cero render con errores)
@@ -2445,6 +2675,7 @@ Extrae un cuadro representativo por plano. Reproduce además la previsualizació
 2. **Reproduce el montaje entero con sonido.** Revisa el sentido de la explicación, la continuidad de las voces, el texto literal, el ritmo, la música o el silencio solicitados y la lectura de cada acción. Anota los tiempos donde algo se entienda tarde, se adelante o se corte. Incluye las escenas de enlace y las reacciones de quienes escuchan.
 3. **Decodifica todos los cuadros en orden de presentación.** Aplica los controles visuales y de tiempo a cada índice de `[0,N)`, incluidos los cuadros entre poses clave. Si la memoria es limitada, procesa tramos consecutivos `[a,b)` con contexto a ambos lados. Conserva el reloj global, la identidad de los objetos y el estado de voz, luz y cámara al cruzar cada frontera. Revisa cada corte con cuadros de ambos lados. Cuenta el solape una sola vez. Las miniaturas, los fotogramas clave y las estadísticas del contenedor son apoyos insuficientes por sí solos.
 4. **Cruza imagen, audio y dirección.** Para cada palabra o acción con ancla mide el desfase firmado en cuadros y comprueba anticipación, impacto, reacción y asentamiento. Revisa cada personaje visible y sus uniones, incluso en segundo plano. Contrasta silueta, proporciones, mirada, manos, apoyos, orientación y oclusiones con la pose prevista. Para cada objeto comprueba volumen, nitidez, contacto y permanencia. Verifica rótulos, marcas, bordes, parpadeos, duplicaciones y saltos de cámara. Aplica las tolerancias ya definidas en la skill y respeta los cortes, pausas y deformaciones intencionales aprobados.
+   - Ejecuta de nuevo `verifica_deriva` con la voz que se oye en este archivo y los cuadros que acabas de decodificar. Repite `verifica_lineas` y `verifica_lupa` en los cuadros correspondientes. Adjunta los resultados al registro de cobertura de esta exportación. Marca como pendientes las medidas ausentes y los avisos sin resolver. Nunca reutilices las observaciones de la vista previa para aprobar la entrega.
 5. **Conserva evidencia por tramo.** Registra intervalo, eventos contrastados, IDs, controles aplicables, resultados, anomalías y correcciones. La unión de los tramos revisados debe cubrir exactamente `[0,N)` sin huecos. Verifica por separado que el audio completo fue escuchado, que cada hito previsto tiene evidencia y que cada control aplicable se ejecutó. Una medida de cobertura por sí sola no prueba la calidad visual.
 6. **Rehaz las partes defectuosas.** Localiza la causa en el guion, voz, mapa de tiempos, dibujo, rig, malla, cámara, capas, mezcla o codificación. Aísla desde el último estado correcto hasta la siguiente pose estable e incluye entradas, salidas y dependencias. Reconstruye lo que falla conservando las decisiones aprobadas. Si la reparación cambia la duración, recalcula las anclas afectadas en el reloj maestro. Contrasta las uniones con las escenas vecinas y el bucle. Aplica la fase 3, exporta de nuevo e inicia un QA integral desde el cuadro 0 del archivo nuevo. Los resultados de un archivo anterior sirven para diagnosticar y comparar.
 7. **Decide la entrega.** Reúne la evidencia del inicio, el desarrollo y el cierre antes de aprobar el archivo completo. Un fallo confirmado en cualquier punto, incluso de un solo cuadro, impide aprobar. Repite reparación y verificación hasta que la última versión complete todos los controles aplicables sin fallos. Si el entorno impide comprobar una parte, declara la revisión incompleta, identifica el alcance pendiente y conserva el proyecto para retomarlo. Evita dar por hecha una reproducción, una corrección o una inspección que no se ejecutó.
@@ -2454,7 +2685,11 @@ Extrae un cuadro representativo por plano. Reproduce además la previsualizació
 | El inicio y el cierre se ven bien, pero la muñeca se desconecta un cuadro en mitad del video | Rehacer la unión y revisar de nuevo el archivo entero, incluida la entrada y la salida del gesto. |
 | Un hito aterriza tres cuadros tarde en el segundo 2 y la duración A/V coincide | Corregir el desfase local según el reloj de palabra y revisar los eventos que dependan del cambio. |
 | Dos tramos se solapan y queda un cuadro sin inspeccionar en otra frontera | La suma de longitudes puede coincidir con `N`. Comprobar los índices reales y completar el hueco antes de evaluar el resultado. |
+| Los desfases sucesivos son 0, +1, +2, +3 y 0 cuadros | Investigar el crecimiento desde el primer cambio. El +3 bloquea la entrega aunque el último hito vuelva a coincidir. |
+| El audio y la imagen se retrasan juntos cuatro cuadros después de una unión | Comparar ambos con el maestro, corregir la unión y comprobar todas las frases posteriores. |
+| La curva y su marcador se separan del eje dos píxeles durante un acercamiento | Corregir la transformación común y comprobar cada cuadro del movimiento, incluido el MP4. |
 | La última exportación corrige la mano y produce un clic al inicio | Reabrir el fallo, reparar la mezcla y repetir el QA integral sobre la nueva exportación. |
+| La lupa llega a «43» a tiempo, pero deja fuera «%» o se retira mientras aún se dice «por ciento» | Ajustar el área nítida y sostener el foco hasta terminar la expresión. Comprobar la fila, la unidad y todo el intervalo de lectura. |
 
 #### Inspección del cierre dentro del QA integral · Tiempo, forma y continuidad
 

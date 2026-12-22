@@ -2,7 +2,7 @@
 
 Con **VIDGEMSKILL** puedes darle a Gemini Helium un tema y las instrucciones para producir un video vertical con narración, animación y texto para publicar. También sirve para preparar un tutorial con tus capturas. Puedes usar la skill directamente en Gemini o preparar el encargo con **VIDGEM PRO** en Android.
 
-**[Descargar VIDGEMSKILL.md](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.8/VIDGEMSKILL.md)** · **[Descargar VIDGEM PRO 1.8.2](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/vidgem-pro-v1.8.2/VIDGEM-PRO-1.8.2.apk)** · [Novedades de la app](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/vidgem-pro-v1.8.2) · [Lanzamiento de la skill](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.8)
+**[Descargar VIDGEMSKILL.md](https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/heads/main/VIDGEMSKILL.md)** · **[Descargar VIDGEM PRO 1.8.2](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/vidgem-pro-v1.8.2/VIDGEM-PRO-1.8.2.apk)** · [Novedades de la app](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/vidgem-pro-v1.8.2) · [Lanzamiento de la skill](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.8)
 
 | Qué necesitas | Qué descargar |
 | --- | --- |
