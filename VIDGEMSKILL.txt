@@ -5,6 +5,8 @@ description: "Dirige, anima, renderiza y verifica videos verticales en 2D y 2.5D
 
 # VIDGEMSKILL · Dirección de video para Gemini Helium
 
+**Edición v0.0.8 · VIDGEM PRO 1.7.5.** Esta edición conserva el texto base identificado debajo y añade equivalencias de entrada, Sculta opcional y QA integral de la exportación.
+
 **v0.0.6** · Primero identifica el encargo fuera de esta skill. Sus ejemplos, su plantilla y los mensajes de prueba incluidos aquí nunca son el pedido activo. Al adjuntarla junto con una ficha válida, **ejecuta esa ficha una sola vez**.
 
 **Por defecto crea un beat o una base lo-fi instrumental con código local, sin usar Flow.** Si el usuario pide música generada por Flow, dice «haz un track» o encarga «haz música», utiliza la ruta de Google Flow Music. Si pide «sin música», excluye las dos. La decisión se aplica a las previsualizaciones, a la mezcla, a los cambios de motor y a la exportación final.
@@ -79,6 +81,46 @@ Aplica esta ampliación a los pedidos de VIDGEM PRO 1.7.2 y a las versiones que 
    - Antes de animar, resuelve cualquier petición sin destino. Antes de entregar, identifica el cuadro, intervalo o pista que acredita cada resultado.
    - Nombrar el pedido en la voz, en un cartel o en el propio manifiesto nunca demuestra que se ejecutó.
    - En todas las técnicas repite el cruce con todas las frases de la locución definitiva, incluidas las desarrolladas después de leer la ficha.
+
+### Lectura de VIDGEM PRO 1.7.5 en cuatro idiomas · v0.0.8
+
+Reconoce las siguientes variantes en la entrada de la app. Usa las equivalencias solo para interpretar los campos y las opciones. Conserva el idioma, los nombres propios y el texto literal que escribió la persona. Si el encargo fija otro idioma para el video, respétalo. La lengua de la interfaz por sí sola no obliga a traducir un diálogo. Los nombres de claves JSON de la API siguen intactos.
+
+| ESP (LAT) | ENG (USA) | Русский | Português (BR) |
+| --- | --- | --- | --- |
+| TEMA | TOPIC | ТЕМА | TEMA |
+| DURACION o DURACIÓN | DURATION | ДЛИТЕЛЬНОСТЬ | DURAÇÃO |
+| MOOD | MOOD | НАСТРОЕНИЕ | TOM |
+| ENFOQUE | FOCUS | ФОКУС | ENFOQUE |
+| EXTRA o EXTRAS | EXTRA o EXTRAS | ДОПОЛНЕНИЕ o ДОПОЛНЕНИЯ | EXTRA o EXTRAS |
+| Marca | Brand | Бренд | Marca |
+| CATEGORÍA | CATEGORY | КАТЕГОРИЯ | CATEGORIA |
+| PUNTO DE PARTIDA | STARTING POINT | ИСХОДНАЯ ИДЕЯ | PONTO DE PARTIDA |
+| TIPO DE TEMA | TOPIC TYPE | ТИП ТЕМЫ | TIPO DE TEMA |
+| RAREZA | RARITY | НЕОБЫЧНОСТЬ | RARIDADE |
+| REGIÓN | REGION | РЕГИОН | REGIÃO |
+| EXTENSIÓN DEL DESARROLLO | LEVEL OF DETAIL | УРОВЕНЬ ДЕТАЛИЗАЦИИ | NÍVEL DE DETALHE |
+| DESARROLLO DEL VIDEO | VIDEO DEVELOPMENT | ПРОРАБОТКА ВИДЕО | DESENVOLVIMENTO DO VÍDEO |
+| ORQUESTACIÓN DE ESCENAS | SCENE SEQUENCE | ПОСЛЕДОВАТЕЛЬНОСТЬ СЦЕН | SEQUÊNCIA DE CENAS |
+| Texto literal | Exact text | Дословный текст | Texto literal |
+| Sin voz | No voice | Без голоса | Sem voz |
+| sin marca de agua | no watermark | без водяного знака | sem marca-d’água |
+
+**Tema rápido.** Una ficha corta con un tema concreto ya es un encargo. `90s a más`, `90s or longer`, `90с или больше` y `90s ou mais` tienen la misma duración mínima. Acepta un espacio antes de la unidad y reconoce tanto la `s` latina como la `с` cirílica. Si se quitó la recomendación, la ausencia de `MOOD` deja el tono libre. Evita reponer «lisuriento» por tu cuenta. Un mood escrito por la persona conserva su significado aunque cambie el idioma del encabezado.
+
+| Ajuste del formulario | Cómo aplicarlo |
+| --- | --- |
+| `sin 3D`, `no 3D`, `без 3D`, `sem 3D` | Desactiva el volumen 3D. Ignora la intensidad que pudiera quedar guardada en el control oculto. |
+| `escena completa en 3D`, `entire scene in 3D`, `вся сцена в 3D`, `cena inteira em 3D` | Aplica el alcance de escena completa y lee el grado que sigue. Conserva las restricciones específicas ya aprobadas. |
+| Sutil, moderado, marcado, inmersivo | En inglés corresponden a `subtle, moderate, strong, immersive`. En ruso a `лёгкий, умеренный, выраженный, иммерсивный`. En portugués a `sutil, moderado, marcante, imersivo`. |
+| `Emergente`, `Pop-up`, `Появление с отскоком` | Es una forma de entrar o realizar la transición. Conserva la decisión independiente sobre el volumen. |
+
+**Secuencia de bloques.** Usa el orden numerado que quedó tras arrastrar, insertar o duplicar. La posición en la lista establece el orden de los eventos. Dos bloques iguales numerados por separado pueden ser una repetición intencional. En una ficha con historial, aparta también las exclusiones que siguen a «avoid repeating these titles from the history», «избегай повторов этих заголовков из истории» o «evite repetir estes títulos do histórico».
+
+1. Mantén la identidad de cada personaje por su número, aunque cambie de posición. La narración tiene su propia voz. Si un personaje está en silencio, conserva su reacción visual sin leer los campos de dirección.
+2. Una pausa previa se mide antes del bloque y su duración corresponde al propio bloque. Interpreta los decimales en segundos. Deja en automático los tiempos ausentes. Asocia «Sincronizar con», «Sync with», «Синхронизировать с» o «Sincronizar com» a la palabra, el sonido o la señal visual indicados, sin pronunciar esa etiqueta.
+3. Aplica al tramo la acción, posición, gesto, luz, encuadre, recorrido, destinatario y demás ajustes presentes. Conserva las condiciones que siguen vigentes entre bloques. Si el diálogo literal, la pausa y el ancla no caben en el tiempo elegido, redistribuye primero el margen flexible. Si chocan restricciones fijas, pide la decisión puntual antes de recortar el diálogo o acelerar la voz.
+4. En el QA final contrasta cada bloque con el video exportado, incluyendo los silencios, las repeticiones deliberadas y la continuidad al cambiar de escena.
 
 ### Tema, enfoque, duración y registro
 
@@ -1109,6 +1151,47 @@ El selector «Elemento clave» normalmente llega **sin ese nombre**. Reconoce es
 | Ficción, hipótesis y tema libre | el espacio inquietante · la escena y las pistas · el mundo fantástico · la tecnología imaginaria · la simulación hipotética · el elemento principal |
 
 Un objetivo abstracto necesita una representación legible. Para «las cantidades y su reparto», identifica qué se reparte, quién lo recibe y cómo cambia el saldo. Conserva el total. Usa recipientes solo si pertenecen al proceso explicado. Para «la escena mental», usa un espacio de decisión con consecuencias visibles. Para «el fenómeno explicado», elige la variable física que la narración modifica. La etiqueta decide dónde invertir el detalle y nunca se locuta como ajuste.
+
+### Sculta como motor opcional de modelado 3D · v0.0.8
+
+[Sculta](https://github.com/wrong-nebula/sculta) permite construir mallas por medidas, hacer cortes y revisar el volumen antes de animarlo. Úsalo para una pieza, un conjunto mecánico o una parte del escenario que necesite geometría precisa. Los cuatro motores de renderizado, la animación y el montaje conservan sus funciones. Esta sección y su ejemplo son referencias internas.
+
+| Decisión | Acción |
+| --- | --- |
+| El encargo pide «sin 3D», solo menciona el tema o conserva la técnica base | Omite la descarga. Respeta las excepciones expresas del usuario. |
+| El encargo pide MID, un elemento en 3D o una escena completa en 3D | Delimita primero el objetivo y el grado. Valora si Sculta mejora la silueta, los encajes, las perforaciones o las superficies que se verán en cámara. |
+| Existe una pieza ya aprobada o una entrada emergente | Conserva la malla válida. Si la geometría falla, sustituye solo la parte defectuosa y conserva pivote, máscaras, trayectoria, rebote y fotogramas de contacto. |
+| La sesión permite ejecutar la herramienta | Prueba `sculta --version` y una exportación local. Si ya funciona, reutilízala. Si falta, comprueba la disponibilidad de la descarga indicada debajo. |
+| La sesión carece de red, permisos, ejecutables compatibles o importador adecuado | Continúa con la ruta 3D disponible. Si el usuario pidió Sculta expresamente, informa del límite y adjunta el enlace oficial que corresponda. Distingue una propuesta de modelado de una ejecución verificada. |
+
+#### Descarga oficial y comprobación en el entorno de trabajo
+
+1. Identifica el sistema y la arquitectura **donde se ejecutará el modelado**. El teléfono que envía la ficha puede ser distinto. Comprueba si puedes descargar por HTTPS, escribir en una carpeta temporal y ejecutar allí un programa local. En Gemini o Helium verifica las herramientas reales de la sesión. Evita instalar programas en el móvil.
+2. Usa solo el paquete correspondiente de [Sculta v0.4.7 en GitHub Releases](https://github.com/wrong-nebula/sculta/releases/tag/v0.4.7). Descarga en una carpeta temporal nueva, comprueba que la respuesta final sea correcta y que el archivo sea un ZIP o TAR.GZ válido. Calcula el SHA-256 del **archivo comprimido** y compáralo con el valor de su fila antes de extraerlo. Para otra versión, vuelve a verificar el nombre, el resumen publicado y la compatibilidad en la fuente oficial.
+3. Si coinciden, extrae únicamente `sculta` o `sculta.exe` en esa carpeta, con permisos de usuario normal. Ejecuta el archivo local por su ruta y verifica la versión. Si llega una página HTML, hay un error de red, el resumen difiere o falla la ejecución, descarta el archivo y sigue con la alternativa. Mantén las credenciales, el guion y el material del usuario en el entorno local.
+
+| Plataforma del agente | Descarga directa de la CLI 0.4.7 | SHA-256 del paquete |
+| --- | --- | --- |
+| Linux x64 | [sculta-linux-x86_64-musl.tar.gz](https://github.com/wrong-nebula/sculta/releases/download/v0.4.7/sculta-linux-x86_64-musl.tar.gz) | `6372c368ff2fd2c5525d400ef1746ea8765617c0c0f701809933027d6d107f29` |
+| Linux ARM64 | [sculta-linux-aarch64-musl.tar.gz](https://github.com/wrong-nebula/sculta/releases/download/v0.4.7/sculta-linux-aarch64-musl.tar.gz) | `214a9b47ebfdcca1d7e2f16b012c8f73300663c81f85b783384d12f1ae4e532d` |
+| macOS Apple Silicon | [sculta-macos-aarch64.tar.gz](https://github.com/wrong-nebula/sculta/releases/download/v0.4.7/sculta-macos-aarch64.tar.gz) | `5dad2c36edd2341759995ee164d1462e0f54d67aeedbf73d1cc2a4467e7ae554` |
+| macOS Intel | [sculta-macos-x86_64.tar.gz](https://github.com/wrong-nebula/sculta/releases/download/v0.4.7/sculta-macos-x86_64.tar.gz) | `df10df3d161469af1540b35d14dcd3450871097845d17a4dda5904c4a93af9cc` |
+| Windows x64 | [sculta-windows-x86_64.zip](https://github.com/wrong-nebula/sculta/releases/download/v0.4.7/sculta-windows-x86_64.zip) | `e3219806d314595138a8cba5ab9cbee6c8dc3f2d212ceaa5bbff75808eb30eea` |
+
+#### Prueba mínima y paso a la animación
+
+Guarda esta prueba de una arandela en `pieza.sculta` dentro de la carpeta de trabajo. El hueco permite detectar una cara que tape la perforación o una normal invertida. Sustituye la prueba por la geometría del encargo una vez validada la ruta.
+
+```sculta
+pieza = cyl(0.40, 0.12, segs=64)
+  | cut(cyl(0.18, 0.20, segs=64))
+  | mat("cobre", color=(0.78,0.36,0.16), metallic=0.75, roughness=0.32)
+```
+
+- Ejecuta `sculta eval --strict --out pieza.glb --render pieza.png pieza.sculta` y luego `sculta inspect pieza.glb` con el ejecutable verificado. Para esta prueba espera una pieza cerrada, hueco visible, `WT=ok`, `NM=0`, `B=0`, volumen positivo y medidas aproximadas de 0,80 × 0,80 × 0,12 en las unidades del modelo.
+- Importa el GLB en el flujo 3D y comprueba ejes, escala, normales, materiales, pivote y apoyo. Si hay partes móviles, sepáralas y anima sus transformaciones respecto a las articulaciones reales. Reserva el PNG para inspección. En una rotación, la cara oculta debe aparecer por el cambio de perspectiva de la malla.
+- Revisa la silueta y las oclusiones al entrar, en el giro de mayor velocidad, en el cruce con el borde y al asentarse. Corrige primero el origen del defecto si aparecen dientes, caras que parpadean, desenfoque o doble contorno. Respeta el reloj de palabra, el grado 3D elegido y los demás controles de esta skill.
+- Conserva el archivo `.sculta`, el `.glb` utilizado y la versión del motor con el proyecto editable. Adjunta el enlace oficial de descarga cuando se use Sculta. La herramienta externa conserva su [licencia GPL-3.0 o posterior](https://github.com/wrong-nebula/sculta/blob/v0.4.7/LICENSE).
 
 ### Animación híbrida 2D/3D
 
@@ -2353,6 +2436,93 @@ Extrae un cuadro representativo por plano. Reproduce además la previsualizació
 
 - Solo tras obtener `0 ERRORS / 100% PASS`, ejecuta el render completo del `.mp4` (`h264`, `crf 15–16`, `yuv420p`) con el motor activo de la cascada y masteriza el audio a `-14 LUFS` (`TP -1.0 dBTP`).
 - Comprueba con `ffprobe` que el archivo `.mp4` existe, no está vacío, tiene resolución `1080×1920`, coincidencia de duración A/V (`±0.05s`), cadencia comprobada (60 fps constantes en 2.5D y 45 fps con 3D) y puente verbal + visual continuo hacia el `Frame 0`. Reproduce el MP4 final con su mezcla y repite las verificaciones visuales de la fase 2 sobre la salida decodificada. Contrasta los hitos, los ataques de los efectos, los avisos de señal, las reacciones, los cruces y el énfasis con los pases aprobados. Si difieren o cambia el encuadre, las capas o el tiempo, corrige y repite las pruebas afectadas antes de entregar.
+
+#### QA final integral del archivo entregable · Cobertura de principio a fin
+
+**Revisa el 100 % de la última exportación, aunque lleve más tiempo.** Esta pasada ocurre después del render y se aplica también cuando la previsualización o el proyecto fuente pasaron todas las pruebas. Empieza en el cuadro 0, avanza hasta el último y escucha la pista completa. Incluye introducción, desarrollo, transiciones, silencios, créditos si los hay y cierre. Aplica los mismos controles de tiempo y morfología a cada escena. Incluye una comprobación ampliada del cierre dentro de la revisión integral.
+
+1. **Identifica la exportación.** Registra el archivo y su SHA-256, la tasa de cuadros, el número real de cuadros decodificados `N`, los PTS de presentación y los límites de audio. Contrasta estos datos con el montaje y el manifiesto esperados. Un archivo truncado puede tener audio e imagen de igual duración. Si faltan los últimos eventos previstos, falla aunque ambas pistas terminen juntas.
+2. **Reproduce el montaje entero con sonido.** Revisa el sentido de la explicación, la continuidad de las voces, el texto literal, el ritmo, la música o el silencio solicitados y la lectura de cada acción. Anota los tiempos donde algo se entienda tarde, se adelante o se corte. Incluye las escenas de enlace y las reacciones de quienes escuchan.
+3. **Decodifica todos los cuadros en orden de presentación.** Aplica los controles visuales y de tiempo a cada índice de `[0,N)`, incluidos los cuadros entre poses clave. Si la memoria es limitada, procesa tramos consecutivos `[a,b)` con contexto a ambos lados. Conserva el reloj global, la identidad de los objetos y el estado de voz, luz y cámara al cruzar cada frontera. Revisa cada corte con cuadros de ambos lados. Cuenta el solape una sola vez. Las miniaturas, los fotogramas clave y las estadísticas del contenedor son apoyos insuficientes por sí solos.
+4. **Cruza imagen, audio y dirección.** Para cada palabra o acción con ancla mide el desfase firmado en cuadros y comprueba anticipación, impacto, reacción y asentamiento. Revisa cada personaje visible y sus uniones, incluso en segundo plano. Contrasta silueta, proporciones, mirada, manos, apoyos, orientación y oclusiones con la pose prevista. Para cada objeto comprueba volumen, nitidez, contacto y permanencia. Verifica rótulos, marcas, bordes, parpadeos, duplicaciones y saltos de cámara. Aplica las tolerancias ya definidas en la skill y respeta los cortes, pausas y deformaciones intencionales aprobados.
+5. **Conserva evidencia por tramo.** Registra intervalo, eventos contrastados, IDs, controles aplicables, resultados, anomalías y correcciones. La unión de los tramos revisados debe cubrir exactamente `[0,N)` sin huecos. Verifica por separado que el audio completo fue escuchado, que cada hito previsto tiene evidencia y que cada control aplicable se ejecutó. Una medida de cobertura por sí sola no prueba la calidad visual.
+6. **Rehaz las partes defectuosas.** Localiza la causa en el guion, voz, mapa de tiempos, dibujo, rig, malla, cámara, capas, mezcla o codificación. Aísla desde el último estado correcto hasta la siguiente pose estable e incluye entradas, salidas y dependencias. Reconstruye lo que falla conservando las decisiones aprobadas. Si la reparación cambia la duración, recalcula las anclas afectadas en el reloj maestro. Contrasta las uniones con las escenas vecinas y el bucle. Aplica la fase 3, exporta de nuevo e inicia un QA integral desde el cuadro 0 del archivo nuevo. Los resultados de un archivo anterior sirven para diagnosticar y comparar.
+7. **Decide la entrega.** Reúne la evidencia del inicio, el desarrollo y el cierre antes de aprobar el archivo completo. Un fallo confirmado en cualquier punto, incluso de un solo cuadro, impide aprobar. Repite reparación y verificación hasta que la última versión complete todos los controles aplicables sin fallos. Si el entorno impide comprobar una parte, declara la revisión incompleta, identifica el alcance pendiente y conserva el proyecto para retomarlo. Evita dar por hecha una reproducción, una corrección o una inspección que no se ejecutó.
+
+| Caso de prueba | Decisión de QA |
+| --- | --- |
+| El inicio y el cierre se ven bien, pero la muñeca se desconecta un cuadro en mitad del video | Rehacer la unión y revisar de nuevo el archivo entero, incluida la entrada y la salida del gesto. |
+| Un hito aterriza tres cuadros tarde en el segundo 2 y la duración A/V coincide | Corregir el desfase local según el reloj de palabra y revisar los eventos que dependan del cambio. |
+| Dos tramos se solapan y queda un cuadro sin inspeccionar en otra frontera | La suma de longitudes puede coincidir con `N`. Comprobar los índices reales y completar el hueco antes de evaluar el resultado. |
+| La última exportación corrige la mano y produce un clic al inicio | Reabrir el fallo, reparar la mezcla y repetir el QA integral sobre la nueva exportación. |
+
+#### Inspección del cierre dentro del QA integral · Tiempo, forma y continuidad
+
+Al llegar al cierre del **MP4 final decodificado**, amplía la inspección del empalme. La decisión final de entrega sigue abarcando el video completo. Una duración correcta en `ffprobe` solo confirma una parte de la revisión. Un dedo desconectado durante un cuadro o una boca que sigue hablando al terminar la frase pueden pasar desapercibidos a velocidad normal.
+
+1. **Delimita el tramo en el reloj global.** Sea `N` el total de cuadros decodificados en orden de presentación y `fps` la cadencia constante ya verificada. Examina `[max(0, N − 5 × fps), N)` y extiéndelo hacia atrás hasta el inicio de la última frase, la última acción y la transición final si comienzan antes. Incluye su anticipación. En clips de hasta cinco segundos repite la pieza entera. Mantén los índices originales y los tiempos de presentación (PTS) respecto al mismo origen de audio e imagen. El último cuadro es `N−1`.
+2. **Escucha y mira.** Reproduce el tramo a velocidad normal con la mezcla final. Repite la imagen al 25 % sin interpolación y luego avanza **cuadro a cuadro hasta el último inclusive**. Escucha también la voz aislada y compárala con la mezcla. Si hay bucle, enlaza el final con el inicio durante dos vueltas y sigue la primera acción después de la unión. Conserva los silencios y el tipo de cierre pedidos.
+3. **Contrasta cada hito final.** Vuelve a localizar en el audio entregado el comienzo y el cierre de cada palabra relevante, el último fonema, las pausas y los ataques de sonido. Compara cada acento con el cuadro real del gesto, contacto, cambio de foco o revelación que lo demuestra. Usa `cuadro_global` y `verifica_ancla` con el margen ya fijado de ±2 cuadros para el impacto. Comprueba también el asentamiento y el tiempo de lectura. Un ancla que se redondea a `N` queda fuera, aunque la pista de audio y la de video tengan igual duración.
+4. **Comprueba la morfología en movimiento.** Toma la última pose válida antes del tramo como referencia de identidad y proporciones. Sigue por ID cada parte visible y su unión durante el giro, la oclusión, la salida y el regreso. Contrasta el render con las capas aisladas y el movimiento previsto. Usa tres cuadros contiguos para distinguir una deformación accidental de un escorzo, una expresión o una pose estilizada aprobada. En el extremo usa los cuadros disponibles. Para un cierre sin bucle evita inventar un cuadro siguiente.
+5. **Documenta y corrige.** Registra internamente por hallazgo el intervalo, el ID, el hito esperado, el cuadro observado, el desfase y la evidencia visual o sonora. Ante un fallo aplica la fase 3 desde la causa. Si el gesto queda cortado, redistribuye el tiempo anterior de preparación o corrige la transición respetando el audio maestro, la duración solicitada y las curvas aprobadas. Evita congelar, duplicar, difuminar o estirar los últimos cuadros para simular un cierre. Vuelve a exportar, revisa el video completo y repite esta pasada en el archivo nuevo.
+
+| Punto crítico | Evidencia para aprobar el cierre |
+| --- | --- |
+| Cara, voz y mirada | Rostro, mandíbula, ojos, orejas y pelo siguen el cráneo. La boca corresponde al hablante y al último fonema. Quien escucha o permanece sin voz conserva su actuación visual. |
+| Manos, cuerpo y apoyo | Muñeca, dedos, mangas y articulaciones mantienen la anatomía de la ficha. Al agarrar, soltar o despedirse, el objeto conserva tamaño y contacto. Pies y sombras se apoyan en el mismo suelo. |
+| Giro, emergencia o cambio de cámara | La malla mantiene volumen y orientación. La oclusión explica cada desaparición. Revisa el cruce del borde y el asentamiento en busca de caras duplicadas, vibración, desenfoque, recortes y saltos de escala. |
+| Últimas sílabas y último gesto | La mezcla conserva consonantes finales, pausas, colas y silencios previstos. El último impacto coincide con su ancla, la reacción se entiende y los rótulos terminan de leerse. |
+| Último cuadro y unión | Comprueba el último cambio de pose y el cuadro `N−1` por separado. Si existe bucle, contrasta además `N−1 → 0 → 1` cuando haya suficientes cuadros. Mantén dirección, velocidad, luz, objetos, continuidad verbal y ausencia de clics o cuadros extra. |
+
+**Ejemplo de control.** En 90 s a 45 fps hay 4050 cuadros. La inspección ampliada cubre como mínimo los cuadros 3825 a 4049. Si la despedida arranca en el 3780, empieza allí o en su anticipación anterior. Si la mano se separa de la muñeca solo en el 4048, corrige la unión aunque los cuadros 4047 y 4049 se vean bien. A 60 fps para la misma duración revisa como mínimo del 5100 al 5399.
+
+**Criterio de entrega.** Si detectas un defecto al terminar, vuelve al paso 6 del QA integral. Rehaz lo necesario y repite todos los controles desde el inicio sobre la exportación corregida. Marca como pendiente cualquier prueba que no puedas ejecutar y explica qué parte falta verificar. Reserva `PASS` para las comprobaciones realizadas sobre la última exportación.
+
+#### Comprobación de la cobertura de la última exportación
+
+Ejemplo para detectar huecos, fallos pendientes y evidencia de un archivo anterior. Define el total esperado, los hitos y los controles aplicables desde el montaje **antes** de exportar. Obtén el número decodificado y el SHA-256 del MP4 que vas a entregar. Registra cada tramo con sus observaciones reales. Si hay solape, un fallo registrado por cualquiera de las revisiones sigue pendiente. En una pieza muda comprueba que toda la pieza conserve el silencio solicitado.
+
+```python
+def verifica_cobertura_final(sha256, previstos, decodificados, tramos,
+                            hitos, controles, audio, cierre):
+    import re
+    from itertools import zip_longest
+    if not isinstance(sha256, str) or not re.fullmatch("[0-9a-f]{64}", sha256):
+        raise ValueError("Falta la identidad de la exportación")
+    if (type(previstos) is not int or type(decodificados) is not int
+            or previstos <= 0 or previstos != decodificados):
+        raise ValueError("El recuento no coincide con el montaje")
+    for nombre, prueba in (("audio completo", audio), ("cierre", cierre)):
+        if prueba.get("sha256") != sha256 or prueba.get("revisado") is not True:
+            raise ValueError(f"Falta resolver {nombre} en esta exportación")
+        if prueba.get("fallos") != [] or not prueba.get("evidencia"):
+            raise ValueError(f"Faltan correcciones o evidencia de {nombre}")
+    requeridos = set(controles)
+    if not requeridos:
+        raise ValueError("Falta el plan de controles")
+    vistos, hasta = set(), 0
+    for tramo in sorted(tramos, key=lambda fila: fila["inicio"]):
+        a, b = tramo["inicio"], tramo["fin"]
+        if type(a) is not int or type(b) is not int or not 0 <= a < b <= previstos:
+            raise ValueError("Intervalo inválido")
+        if a > hasta:
+            raise ValueError(f"Falta revisar desde el cuadro {hasta}")
+        if tramo.get("sha256") != sha256 or tramo.get("fallos") != []:
+            raise ValueError(f"Revisión inválida en [{a},{b})")
+        pares = zip_longest(tramo["indices"], range(a, b))
+        if not tramo.get("evidencia") or any(type(i) is not int or i != j for i, j in pares):
+            raise ValueError(f"Evidencia incompleta en [{a},{b})")
+        if not requeridos.issubset(tramo["controles"]):
+            raise ValueError(f"Controles pendientes en [{a},{b})")
+        vistos.update(tramo["hitos"])
+        hasta = max(hasta, b)
+    if hasta != previstos or set(hitos) - vistos:
+        raise ValueError("Quedan cuadros o hitos por comprobar")
+    return hasta
+```
+
+El resultado es el número de cuadros cubiertos. En `controles` usa los controles transversales de todos los tramos. Identifica las comprobaciones particulares con hitos únicos que incluyan escena, ID y evento. En `indices` pasa la secuencia real de cuadros inspeccionados en ese tramo, registrada durante la revisión. Deriva los intervalos de esa secuencia. Si falta un cuadro, divide el registro en dos. Una cifra declarada, una bandera o una lista de IDs jamás sustituyen la reproducción, la inspección visual ni la evidencia de la sincronía.
+
 - Antes de entregar, abre también el `.txt` y comprueba que estén los títulos y descripciones de ambas plataformas y que los hashtags correspondan al video. Entrega el `.mp4` y el `.txt`. Adjunta el ZIP del proyecto solo si se solicitó.
 
 ---

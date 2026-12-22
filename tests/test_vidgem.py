@@ -11,7 +11,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 MD = (ROOT / "VIDGEMSKILL.md").read_bytes()
 SKILL = MD.decode("utf-8")
-APK = ROOT / "VIDGEM-PRO-1.7.4.apk"
+APK = ROOT / "VIDGEM-PRO-1.7.5.apk"
 with zipfile.ZipFile(ROOT / "VIDGEMSKILL-v0.0.5.zip") as previous:
     V005 = previous.read("VIDGEMSKILL.md")
 
@@ -37,6 +37,12 @@ class SkillLayout(unittest.TestCase):
 
     def test_code_and_examples(self):
         blocks = re.findall(r"^ *```\w+\n.*?^ *```$", SKILL, re.M | re.S)
+        self.assertEqual(len(blocks), 28)
+        # Keep checking the original examples against their original digest.
+        additions = [b for b in blocks if b.startswith("```sculta")
+                     or "def verifica_cobertura_final(" in b]
+        self.assertEqual(len(additions), 2)
+        blocks = [b for b in blocks if b not in additions]
         self.assertEqual(len(blocks), 26)
         self.check_section(blocks, "e17ac1c03d3d7353cf11799ab8e07dba9858113e3dbc2fca1616807c54538d96")
 
@@ -64,7 +70,7 @@ class SkillLayout(unittest.TestCase):
 
     def test_tables_are_contiguous(self):
         tables = re.findall(r"(?:^\| [^\n]+\|\n)+", SKILL, re.M)
-        self.assertEqual(len(tables), 43)
+        self.assertEqual(len(tables), 49)
         for block in tables:
             rows = block.splitlines()
             with self.subTest(header=rows[0]):
@@ -89,8 +95,8 @@ class Distribution(unittest.TestCase):
         self.assertEqual((ROOT / "VIDGEMSKILL.txt").read_bytes(), MD)
         with zipfile.ZipFile(APK) as z:
             self.assertIsNone(z.testzip())
-            # The signed 1.7.4 bundle ships v0.0.5. Its updater downloads the current MD.
-            self.assertEqual(z.read("assets/VIDGEMSKILL.md"), V005)
+            # The bundled fallback must match the current release byte for byte.
+            self.assertEqual(z.read("assets/VIDGEMSKILL.md"), MD)
             self.assertEqual(z.read("assets/LICENCIA-TecMarcX.txt"),
                              (ROOT / "Licencia-VIDGEM-PRO.txt").read_bytes())
             self.assertFalse(any(p.lower().endswith((".p12", ".jks", ".keystore", ".pem"))
@@ -101,20 +107,21 @@ class Distribution(unittest.TestCase):
                 self.assertIn(topic["target"], SKILL)
 
     def test_credits_and_distribution(self):
-        link = f"https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.7/{APK.name}"
+        link = f"https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.8/{APK.name}"
         for doc in ("README.md", "index.html"):
             self.assertIn(link, (ROOT / doc).read_text(encoding="utf-8"))
         self.assertEqual(list(ROOT.glob("VIDGEM-PRO-*.apk")), [APK])
         with zipfile.ZipFile(APK) as current:
-            # Preserve the baseline resources without distributing a second installer.
+            # Pin the translated 1.7.5 resources without distributing a second installer.
             resources = hashlib.sha256()
             for path in sorted(current.namelist()):
                 if path not in {"AndroidManifest.xml", "classes.dex"} and not path.startswith("META-INF/"):
                     resources.update(path.encode() + b"\0" + hashlib.sha256(current.read(path)).digest())
             self.assertEqual(resources.hexdigest(),
-                             "a5170f25e2ef0f00ff9d38a538b886cd6912d1b5789d724f3ed021a65bc44716")
+                             "b119d0286a77c9e532ed19534f7ca2ab663d49d53e7e867db8806e882c36636a")
             code = current.read("classes.dex")
-            for value in ("Dar un café ☕", "Copiar dirección", "USDT (ERC20) · Ethereum · Binance",
+            for value in ("Dar un café ☕", "Copiar dirección", "USDT · Ethereum (ERC20)",
+                          "Dirección de Binance · Solo red ERC20",
                           "0x8ad2e67b81d55d8eee63e6f71dd3bfd33e67e3e3",
                           "https://api.github.com/repos/TecMarcX/VIDGEMSKILL/contents/VIDGEMSKILL.md"):
                 self.assertIn(value.encode(), code, value)
@@ -129,7 +136,7 @@ class Distribution(unittest.TestCase):
         self.assertEqual(base64.b64decode(encoded), MD)
 
     def test_published_zip(self):
-        with zipfile.ZipFile(ROOT / "VIDGEMSKILL-v0.0.7.zip") as archive:
+        with zipfile.ZipFile(ROOT / "VIDGEMSKILL-v0.0.8.zip") as archive:
             self.assertEqual(sorted(archive.namelist()),
                              ["LICENSE", "README.md", "VIDGEMSKILL.md", "index.html"])
             for path in archive.namelist():
