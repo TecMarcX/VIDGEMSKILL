@@ -12,7 +12,7 @@ import unittest
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-APK = ROOT / "VIDGEM-PRO-1.8.1.apk"
+APK = ROOT / "VIDGEM-PRO-1.8.2.apk"
 CURRENT = (ROOT / "VIDGEMSKILL.md").read_bytes()
 TEXT = CURRENT.decode("utf-8")
 SCULTA = TEXT.split("### Sculta como motor opcional", 1)[1].split("\n### ", 1)[0]
@@ -178,7 +178,7 @@ class AndroidPackage(unittest.TestCase):
     @unittest.skipUnless(shutil.which("aapt"), "Requires Android SDK build-tools")
     def test_android_manifest(self):
         info = subprocess.check_output(["aapt", "dump", "badging", APK], text=True)
-        self.assertIn("name='com.techmarx.perfiles.studio' versionCode='23' versionName='1.8.1'", info)
+        self.assertIn("name='com.techmarx.perfiles.studio' versionCode='24' versionName='1.8.2'", info)
         self.assertIn("sdkVersion:'29'", info)
         self.assertIn("targetSdkVersion:'36'", info)
         self.assertEqual(re.findall(r"^uses-permission: name='([^']+)'", info, re.M),
@@ -188,7 +188,7 @@ class AndroidPackage(unittest.TestCase):
         entries = tree.split("E: activity-alias ")[1:]
         self.assertEqual(len(entries), 10)
         self.assertEqual(tree.count('"android.intent.category.LAUNCHER" (Raw:'), 10)
-        icons = set()
+        icons = []
         for i, entry in enumerate(entries):
             name = "MainActivity" if i == 0 else f"Icon{i}"
             self.assertIn(f'android:name(0x01010003)="com.techmarx.perfiles.{name}"', entry)
@@ -200,6 +200,8 @@ class AndroidPackage(unittest.TestCase):
             self.assertIn(f"android:enabled(0x0101000e)=(type 0x12){state}\n", entry)
             icon = re.search(r"android:icon\(0x01010002\)=@(0x[0-9a-f]+)", entry).group(1)
             self.assertIn(f"android:roundIcon(0x0101052c)=@{icon}", entry)
-            icons.add(icon)
-        self.assertEqual(len(icons), 10)
+            icons.append(icon)
+        # An upgraded installation may have its old launcher component enabled.
+        self.assertEqual(icons[9], icons[0])
+        self.assertEqual(len(set(icons)), 9)
 

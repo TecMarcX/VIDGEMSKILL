@@ -8,10 +8,10 @@ import unittest
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-APK = ROOT / "VIDGEM-PRO-1.8.1.apk"
+APK = ROOT / "VIDGEM-PRO-1.8.2.apk"
 
 
-class Android181(unittest.TestCase):
+class Android182(unittest.TestCase):
     def setUp(self):
         self.apk = zipfile.ZipFile(APK)
         self.addCleanup(self.apk.close)
@@ -23,10 +23,10 @@ class Android181(unittest.TestCase):
         for path in sorted(paths):
             self.assertFalse(path.lower().endswith((".zip", ".p12", ".jks", ".pem", ".keystore",
                                                     "contrasena.txt", ".smali", ".java", ".jsx")), path)
-            if path not in ("classes.dex", "AndroidManifest.xml") and not path.startswith("META-INF/"):
+            if path not in ("classes.dex", "AndroidManifest.xml", "assets/motion/intro.webp") and not path.startswith("META-INF/"):
                 manifest.update(path.encode() + b"\0" + hashlib.sha256(self.apk.read(path)).digest())
         self.assertEqual(manifest.hexdigest(),
-                         "fdadc66a57f99a3be2332bf81abcbed03e4f73998505023f602a8f6ea21aff05")
+                         "5dbd6ce66e10a890b7a2059434e5b6a4e06fc64f97da91688be5cdf180807727")
 
     def test_neutral_default_theme_colors(self):
         code = self.apk.read("classes.dex")
@@ -38,8 +38,15 @@ class Android181(unittest.TestCase):
         # The optional blue theme remains available.
         self.assertLessEqual({b"060921", b"142153", b"d7e6ff", b"7eacff", b"467aff"}, colors)
 
+    def test_static_background_and_distinct_themes(self):
+        code = self.apk.read("classes.dex")
+        for removed in ("Lcom/techmarx/perfiles/Light;", "Luz de fondo", "Background light", "10 themes unlocked"):
+            self.assertNotIn(removed.encode(), code)
+        self.assertNotIn(b"\x07Grafito\x00", code)
+        self.assertIn(b"9 themes unlocked", code)
+
     def test_motion(self):
-        for name, size, duration, loops in (("intro", (640, 800), 3400, 1), ("badge", (160, 160), 5000, 0)):
+        for name, size, duration, loops in (("intro", (1080, 1350), 3400, 1), ("badge", (160, 160), 5000, 0)):
             with self.subTest(animation=name):
                 data = self.apk.read(f"assets/motion/{name}.webp")
                 self.assertEqual(data[:4], b"RIFF")
@@ -47,6 +54,7 @@ class Android181(unittest.TestCase):
                 self.assertEqual(data[8:16], b"WEBPVP8X")
                 self.assertEqual(tuple(int.from_bytes(data[i:i + 3], "little") + 1 for i in (24, 27)), size)
                 pos, repeats, durations = 12, None, []
+                encodings = set()
                 while pos + 8 <= len(data):
                     tag = data[pos:pos + 4]
                     count = int.from_bytes(data[pos + 4:pos + 8], "little")
@@ -54,11 +62,14 @@ class Android181(unittest.TestCase):
                         repeats = int.from_bytes(data[pos + 12:pos + 14], "little")
                     if tag == b"ANMF":
                         durations.append(int.from_bytes(data[pos + 20:pos + 23], "little"))
+                        encodings.add(data[pos + 24:pos + 28])
                     pos += 8 + count + (count % 2)
                 self.assertEqual(pos, len(data))
                 self.assertEqual(repeats, loops)
                 # Identical adjacent frames can be combined by the WebP encoder.
-                self.assertGreaterEqual(len(durations), 75)
+                self.assertGreaterEqual(len(durations), 72 if name == "intro" else 75)
+                if name == "intro":
+                    self.assertEqual(encodings, {b"VP8L"})
                 self.assertGreater(min(durations), 0)
                 self.assertAlmostEqual(sum(durations), duration, delta=2)
 
@@ -66,8 +77,8 @@ class Android181(unittest.TestCase):
         code = self.apk.read("classes.dex")
         for s in ("antigravity.google.com", "remote_profiles", "seeded", "remote_read",
                   "Antigravity Remote", "2.5D en Helium Medium", "43 %", "57 %",
-                  "Café con leche", "10 temas desbloqueados", "Regresar al tema anterior",
-                  "Aunque no dones", "Luz de fondo", "Logo animado", "Animación de entrada"):
+                  "Café con leche", "9 temas desbloqueados", "Regresar al tema anterior",
+                  "Aunque no dones", "Logo animado", "Animación de entrada"):
             self.assertIn(s.encode(), code, s)
 
     @unittest.skipUnless(shutil.which("aapt"), "Requires Android SDK build-tools")
