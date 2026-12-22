@@ -12,7 +12,7 @@ import unittest
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-APK = ROOT / "VIDGEM-PRO-1.8.0.apk"
+APK = ROOT / "VIDGEM-PRO-1.8.1.apk"
 CURRENT = (ROOT / "VIDGEMSKILL.md").read_bytes()
 TEXT = CURRENT.decode("utf-8")
 SCULTA = TEXT.split("### Sculta como motor opcional", 1)[1].split("\n### ", 1)[0]
@@ -178,7 +178,7 @@ class AndroidPackage(unittest.TestCase):
     @unittest.skipUnless(shutil.which("aapt"), "Requires Android SDK build-tools")
     def test_android_manifest(self):
         info = subprocess.check_output(["aapt", "dump", "badging", APK], text=True)
-        self.assertIn("name='com.techmarx.perfiles.studio' versionCode='22' versionName='1.8.0'", info)
+        self.assertIn("name='com.techmarx.perfiles.studio' versionCode='23' versionName='1.8.1'", info)
         self.assertIn("sdkVersion:'29'", info)
         self.assertIn("targetSdkVersion:'36'", info)
         self.assertEqual(re.findall(r"^uses-permission: name='([^']+)'", info, re.M),

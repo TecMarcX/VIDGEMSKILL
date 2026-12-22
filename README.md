@@ -2,17 +2,17 @@
 
 Con **VIDGEMSKILL** puedes darle a Gemini Helium un tema y las instrucciones para producir un video vertical con narración, animación y texto para publicar. También sirve para preparar un tutorial con tus capturas. Puedes usar la skill directamente en Gemini o preparar el encargo con **VIDGEM PRO** en Android.
 
-**[Descargar VIDGEMSKILL.md](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.8/VIDGEMSKILL.md)** · **[Descargar VIDGEM PRO 1.8.0](https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/tags/vidgem-pro-v1.8.0/VIDGEM-PRO-1.8.0.apk)** · [Novedades de la app](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/vidgem-pro-v1.8.0) · [Lanzamiento de la skill](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.8)
+**[Descargar VIDGEMSKILL.md](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.8/VIDGEMSKILL.md)** · **[Descargar VIDGEM PRO 1.8.1](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/vidgem-pro-v1.8.1/VIDGEM-PRO-1.8.1.apk)** · [Novedades de la app](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/vidgem-pro-v1.8.1) · [Lanzamiento de la skill](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.8)
 
 | Qué necesitas | Qué descargar |
 | --- | --- |
 | Darle instrucciones a Gemini | [Markdown v0.0.8](VIDGEMSKILL.md) o [el mismo texto en TXT](VIDGEMSKILL.txt). Elige uno. |
 | Guardar una copia de la skill y la guía | [ZIP original de la skill v0.0.8 y su guía](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.8/VIDGEMSKILL-v0.0.8.zip). Extrae el contenido y abre `index.html`. |
-| Preparar el prompt en Android 10 o posterior | [APK firmado](https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/tags/vidgem-pro-v1.8.0/VIDGEM-PRO-1.8.0.apk). Sirve para la primera instalación y para actualizar la 1.7.5 oficial. |
+| Preparar el prompt en Android 10 o posterior | [APK firmado](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/vidgem-pro-v1.8.1/VIDGEM-PRO-1.8.1.apk). Sirve para una instalación nueva o para actualizar la versión oficial anterior. |
 
 La skill es **100 % de código abierto** y se comparte con [CC BY 4.0](LICENSE). El APK se puede descargar públicamente y conserva la [licencia privada de TecMarcX](https://github.com/TecMarcX/VIDGEMSKILL/blob/main/Licencia-VIDGEM-PRO.txt). El ZIP de la skill contiene únicamente el Markdown, la página de descarga, esta guía y la licencia de la skill.
 
-[Cómo usar la app](#cómo-usar-vidgem-pro-180) · [Qué cambió en la skill](#qué-trae-la-v008) · [Reportar un problema](https://github.com/TecMarcX/VIDGEMSKILL/issues/new) · [English](#quick-start-in-english)
+[Cómo usar la app](#cómo-usar-vidgem-pro-181) · [Qué cambió en la skill](#qué-trae-la-v008) · [Reportar un problema](https://github.com/TecMarcX/VIDGEMSKILL/issues/new) · [English](#quick-start-in-english)
 
 ## Cómo usarla en Gemini
 
@@ -75,9 +75,11 @@ Marca: sin marca de agua
 - En **Usar 3D**, elige elemento clave, escenario, personajes o toda la escena. La intensidad puede ser sutil, moderada, marcada o inmersiva. Escribe «emergente» en los extras para pedir ese tipo de entrada, también en 2D.
 - Si ya te gusta el montaje, adjunta la pieza o su proyecto y pide «Corrige solo el 3D en este tramo. Conserva las entradas emergentes, los cortes y la voz». Añade el segundo del fallo si lo conoces.
 
-## Cómo usar VIDGEM PRO 1.8.0
+<a id="cómo-usar-vidgem-pro-180"></a>
 
-**Instalación.** Descarga [el APK firmado de la versión 1.8.0](https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/tags/vidgem-pro-v1.8.0/VIDGEM-PRO-1.8.0.apk) y ábrelo desde Descargas. Para actualizar, instala encima de la copia oficial anterior y conserva tus perfiles. Si Android muestra «No se instaló la app», comprueba el espacio, el permiso de instalación de la app que abre el archivo y si ya hay una copia con otra firma. Si persiste, incluye el modelo, la versión de Android y el código de error en el reporte. Evita desinstalar antes de guardar tus datos.
+## Cómo usar VIDGEM PRO 1.8.1
+
+**Instalación.** Descarga [el APK firmado de la versión 1.8.1](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/vidgem-pro-v1.8.1/VIDGEM-PRO-1.8.1.apk) y ábrelo desde Descargas. Para actualizar, instala encima de la copia oficial anterior y conserva tus perfiles. Si Android muestra «No se instaló la app», comprueba el espacio, el permiso de instalación de la app que abre el archivo y si ya hay una copia con otra firma. Si persiste, incluye el modelo, la versión de Android y el código de error en el reporte. Evita desinstalar antes de guardar tus datos.
 
 ### Gemini y Antigravity Remote
 
@@ -89,6 +91,8 @@ Al tocar **Antigravity** por primera vez, la app copia por orden los nombres y n
 - Selecciona un perfil para abrir [Antigravity Remote](https://antigravity.google.com/remote) en Chrome. La primera cuenta ocupa la posición 1 en VIDGEM y la 0 en la dirección web. Comprueba qué cuenta está activa y que tengas acceso a Remote. En **⋮** puedes editarla, abrir **Prompt** o usar **Tema rápido**. La app no envía el mensaje por ti.
 
 ### Aspecto y movimiento
+
+**Plata polar** vuelve al gris oscuro con texto blanco tenue y luz neutra. Si usabas el tema predeterminado en la 1.8.0, el cambio se aplica al actualizar. Si elegiste otro tema, la app respeta tu elección. Para volver al gris, selecciona **Ajustes → Temas → Plata polar**.
 
 El engranaje de la pantalla principal abre **Ajustes**. Puedes apagar por separado la luz de fondo, el movimiento del logo y la entrada en 3D. Toca la introducción para saltarla o usa **Ver introducción** para repetirla. La entrada se creó con Remotion y Three.js, y el reflejo del logo con HyperFrames. La iluminación de fondo es nativa de Android, inspirada en [Light Rays de React Bits](https://github.com/DavidHDev/react-bits/tree/main/src/content/Backgrounds/LightRays).
 
@@ -185,6 +189,6 @@ VIDGEMSKILL helps you make vertical videos with **Gemini Helium**. It was develo
 2. Tell Gemini to follow it. Give it a topic and add `Marca: YourName` for a faint, centered watermark, or say «sin marca de agua» to skip it. For a flexible length, try `DURACION: 40s or longer`. Add screenshots or recordings for a walkthrough. To request English narration, add `EXTRAS: Use English narration`.
 3. Rendering requires a code-enabled session that can encode video. The skill delivers a vertical MP4 and a TXT with suggested titles, descriptions and hashtags for TikTok and YouTube. The editable project ZIP is available on request.
 
-The [Android 1.8.0 APK](https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/tags/vidgem-pro-v1.8.0/VIDGEM-PRO-1.8.0.apk) includes the Markdown. Antigravity Remote copies up to five Gemini profiles once and keeps edits separate. Open the coffee section in Credits to unlock ten themes for free. Use Settings to change the icon, light and motion. Switch languages in the top right, choose **Quick topic** or arrange blocks in the scene editor, then copy the prompt. Paste it in Gemini, attach the Markdown and review the message before sending it. The skill is licensed under CC BY 4.0. The publicly downloadable APK has a separate proprietary license.
+The [Android 1.8.1 APK](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/vidgem-pro-v1.8.1/VIDGEM-PRO-1.8.1.apk) includes the Markdown. The default **Plata polar** theme uses neutral grays and soft white. Updating keeps your selected theme. Antigravity Remote copies up to five Gemini profiles once and keeps edits separate. Open the coffee section in Credits to unlock ten themes for free. Use Settings to change the icon, light and motion. Switch languages in the top right, choose **Quick topic** or arrange blocks in the scene editor, then copy the prompt. Paste it in Gemini, attach the Markdown and review the message before sending it. The skill is licensed under CC BY 4.0. The publicly downloadable APK has a separate proprietary license.
 
 Found a problem? Open an [issue](https://github.com/TecMarcX/VIDGEMSKILL/issues/new) in your language. Include the skill version, the prompt you can share, the timestamp, and what you expected to see.

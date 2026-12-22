@@ -8,10 +8,10 @@ import unittest
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-APK = ROOT / "VIDGEM-PRO-1.8.0.apk"
+APK = ROOT / "VIDGEM-PRO-1.8.1.apk"
 
 
-class Android180(unittest.TestCase):
+class Android181(unittest.TestCase):
     def setUp(self):
         self.apk = zipfile.ZipFile(APK)
         self.addCleanup(self.apk.close)
@@ -27,6 +27,16 @@ class Android180(unittest.TestCase):
                 manifest.update(path.encode() + b"\0" + hashlib.sha256(self.apk.read(path)).digest())
         self.assertEqual(manifest.hexdigest(),
                          "fdadc66a57f99a3be2332bf81abcbed03e4f73998505023f602a8f6ea21aff05")
+
+    def test_neutral_default_theme_colors(self):
+        code = self.apk.read("classes.dex")
+        # Six-digit RGB strings in the signed APK, delimited by DEX length and NUL.
+        colors = set(re.findall(rb"\x06([0-9a-f]{6})\x00", code))
+        self.assertIn(b"Plata polar", code)
+        self.assertLessEqual({b"080808", b"191919", b"ededed", b"c8c8c8", b"bcbcbc"}, colors)
+        self.assertFalse(colors & {b"070b12", b"151e2c", b"f1f6ff", b"acccf4", b"5598ea"})
+        # The optional blue theme remains available.
+        self.assertLessEqual({b"060921", b"142153", b"d7e6ff", b"7eacff", b"467aff"}, colors)
 
     def test_motion(self):
         for name, size, duration, loops in (("intro", (640, 800), 3400, 1), ("badge", (160, 160), 5000, 0)):

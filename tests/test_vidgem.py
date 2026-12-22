@@ -11,7 +11,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 MD = (ROOT / "VIDGEMSKILL.md").read_bytes()
 SKILL = MD.decode("utf-8")
-APK = ROOT / "VIDGEM-PRO-1.8.0.apk"
+APK = ROOT / "VIDGEM-PRO-1.8.1.apk"
 with zipfile.ZipFile(ROOT / "VIDGEMSKILL-v0.0.5.zip") as previous:
     V005 = previous.read("VIDGEMSKILL.md")
 
@@ -107,7 +107,7 @@ class Distribution(unittest.TestCase):
                 self.assertIn(topic["target"], SKILL)
 
     def test_credits_and_distribution(self):
-        link = f"https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/tags/vidgem-pro-v1.8.0/{APK.name}"
+        link = f"https://github.com/TecMarcX/VIDGEMSKILL/releases/download/vidgem-pro-v1.8.1/{APK.name}"
         for doc in ("README.md", "index.html"):
             self.assertIn(link, (ROOT / doc).read_text(encoding="utf-8"))
         self.assertEqual(list(ROOT.glob("VIDGEM-PRO-*.apk")), [APK])
