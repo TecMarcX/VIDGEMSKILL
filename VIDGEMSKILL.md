@@ -1481,6 +1481,8 @@ Triangula el polígono recortado sin cambiar el orden de sus vértices y omite t
 
 #### Lupa sincronizada con la lectura
 
+**Elige el enfoque según el soporte.** Cuando se lea una [carta o documento](#lectura-completa-de-una-carta), sigue la cita entera con la lupa. Para un [mensaje narrado en el celular](#mensaje-narrado-en-el-celular), acerca el teléfono al espectador y anima el chat dentro de su pantalla. Reserva la lupa sobre el chat para un pedido expreso.
+
 En 2D, 2.5D, híbrido MID y 3D distingue una lupa que dirige la lectura de una lupa decorativa. Si la voz lee, señala o remarca una letra, palabra, cifra, línea o detalle, la lupa debe estar sobre **esa aparición exacta** durante el tiempo en que se oye. Si solo forma parte del decorado, puede permanecer quieta o acompañar el gesto sin seguir palabras. Mantén libre la información importante en ambos casos.
 
 1. **Localiza el objetivo.** Mide los glifos, el dato o la zona del objeto original. Guarda su ID, la ubicación en el documento y el intervalo real de lectura en `TIMELINE_MANIFEST`. Vincula la entrada del foco, el acento y los cambios de objetivo a `SYNC_EVENTS`. Usa `words.json` para la voz o los tiempos previstos del gesto si la pieza es muda.
@@ -1491,6 +1493,22 @@ En 2D, 2.5D, híbrido MID y 3D distingue una lupa que dirige la lectura de una l
 **Ejemplo.** Si la voz lee «total, cuarenta y tres por ciento», enfoca «Total» mientras se pronuncia y pasa al `43 %` de esa misma fila durante la pausa. Mantén juntos el número y el signo hasta terminar «ciento». Si otra fila también contiene `43 %`, verifica la fila además del texto.
 
 **QA de los controles 4, 28, 37 y 38.** En la previsualización y en el archivo final mide el primer cuadro legible, el acento y el último cuadro legible de cada objetivo. Comprueba en cada cuadro de la lectura que la zona ampliada correcta siga legible, incluso si el primero y el último ya pasaron la prueba. Exige que el acento cumpla [la tolerancia de voz](#qué-instante-se-mide). Revisa en cada cuadro los contornos ampliados dentro del círculo útil, descontando el bisel. Rechaza un objetivo incorrecto, una llegada tardía, una salida anticipada, una letra recortada o un reflejo que tape el dato. Si falla, ajusta la trayectoria, la apertura o el encuadre y vuelve a escuchar el pasaje. Integra la [prueba de lectura bajo la lupa](#verificación-de-la-lectura-bajo-la-lupa) en cada intervalo señalado.
+
+##### Lectura completa de una carta
+
+1. **Delimita la cita antes de mover la lupa.** En «Le escribes una carta a María que dice “Hola María, hoy estamos de fiesta”», presenta la carta durante la introducción. Empieza la lectura ampliada en «Hola». Distingue la aparición de «María» en el saludo de la que se oye antes de la cita. Conserva todas las palabras del original, incluidas las breves.
+2. **Traza el recorrido sobre el texto ya compuesto.** Con la fuente y los saltos de línea definitivos, vincula cada aparición de `words.json` con los límites reales de sus letras en la hoja. Usa esos centros y tiempos para guiar la lente. Por ejemplo, acompaña «Hola María», avanza por «hoy estamos» y termina en «de fiesta». Estos grupos sirven para encuadrar. Cada palabra debe quedar entera dentro de la zona nítida mientras se pronuncia.
+3. **Desliza el foco con la voz.** Acerca la lupa a la primera palabra antes de que empiece la cita, interpola el movimiento entre palabras y frena en las pausas. Al cambiar de renglón, llega al inicio del siguiente a tiempo. Si hace falta, reencuadra la hoja o ensancha el área útil para cubrir el paso entre líneas. Cuando quepan varias palabras a la vez, guía la mirada con un subrayado suave que avance sobre la tinta original. Mantén «fiesta» legible hasta el último sonido.
+
+**Falla la toma** si la lupa oscila sobre «estamos de» mientras la voz sigue, aunque el aumento sea correcto. Comprueba el [recorrido completo](#verificación-de-la-lectura-bajo-la-lupa) desde la primera hasta la última palabra citada.
+
+##### Mensaje narrado en el celular
+
+1. **Del plano general al primer plano.** Al oír «Le escribes a tu amigo», muestra el teléfono en la mano y haz que se acerque al espectador. Orienta la pantalla hacia la cámara y estabilízala antes de la primera palabra del mensaje. Mantén las proporciones del celular, el agarre y la interfaz unidos durante el movimiento.
+2. **Escribe al ritmo de la voz.** Para «Hey, hoy no voy a poder salir», haz aparecer los caracteres en el campo de escritura con el cursor al final. Enlaza cada palabra con su intervalo real y complétala al terminar de pronunciarla. Conserva lo ya escrito, las pausas y la puntuación. Si el texto ocupa otra línea, desplaza el contenido lo justo para mantener visible la escritura. La introducción del narrador queda fuera del mensaje.
+3. **Continúa la conversación.** Tras completar el texto, muestra el envío y pasa el mismo mensaje a la burbuja de salida. Si el relato indica que lo leyeron, muestra las dos marcas de visto en el estado de lectura de esa interfaz. Cuando toque la respuesta, muestra que el amigo está escribiendo y luego su mensaje en el lado de entrada. Sincroniza esos cambios con lo que sigue contando el narrador. Conserva el texto y los turnos del guion sin inventar respuestas.
+
+**QA del chat.** Revisa en la previsualización y en el MP4 el acercamiento, la escritura de cada palabra, el envío, el visto y la respuesta que correspondan. Comprueba que el teclado, la mano y los desplazamientos de la conversación dejen leer la parte narrada. Rechaza el mensaje completo antes de tiempo, las palabras omitidas, el visto antes del envío y cualquier respuesta adelantada.
 
 ### Atlas global de objetos realistas 2.5D (`35 a 85+ <path>`)
 
@@ -2148,6 +2166,8 @@ Exige un error máximo de **1 píxel** por ancla visible en la resolución de re
 
 ### Verificación de la lectura bajo la lupa
 
+**Para una cita, verifica también el recorrido.** Fija `cita` a partir del texto íntegro que se leerá, antes de observar el render. Da a cada palabra una clave única `(documento, renglón, posición, palabra)`. Alinea la grabación con ese texto y registra en `lectura` cada `(clave, inicio, fin)` en cuadros globales. Para cada cuadro observado registra en `focos` la clave a la que apunta la lente o el subrayado. Identifica el foco sobre la hoja, incluso cuando la cámara se mueva. Obtén la evidencia de la imagen visible y conserva el orden de la cita aunque una palabra falte en el render.
+
 Aplica esta prueba solo cuando la lupa señale contenido. Reserva un intervalo global `[inicio, fin)` para cada fragmento según la lectura real. Identifica las partes imprescindibles por documento, fila y aparición. En «43 %» incluye la cifra y la unidad. Obtén de cada cuadro observado el centro, el radio útil de la lente y los contornos ampliados de las partes que se distinguen completas. Omite del registro cualquier parte ilegible, recortada o tapada. Para una lente oblicua mide en el plano rectificado de la lente.
 
 ```python
@@ -2166,7 +2186,30 @@ def verifica_lupa(inicio, fin, partes, observadas):
             if not contorno or not all(hypot(x - cx, y - cy) <= radio for x, y in contorno):
                 raise ValueError(f"Cuadro {f}: revisar la lectura de {clave}")
     return fin - inicio
+
+def verifica_recorrido_lupa(cita, lectura, observadas, focos):
+    claves = list(cita)
+    tramos = list(lectura)
+    if not claves or len(set(claves)) != len(claves):
+        raise ValueError("Cita vacía o apariciones sin distinguir")
+    if [clave for clave, _, _ in tramos] != claves:
+        raise ValueError("La lectura omite, repite o desordena palabras de la cita")
+    fin_anterior = 0
+    for clave, inicio, fin in tramos:
+        if inicio < fin_anterior:
+            raise ValueError(f"Revisar el orden y los límites de lectura de {clave}")
+        verifica_lupa(inicio, fin, [clave], observadas)
+        margen = min(2, (fin - inicio - 1) // 2)
+        for f in range(inicio, fin):
+            if f not in focos:
+                raise ValueError(f"Cuadro {f}: falta observar el foco")
+            if inicio + margen <= f < fin - margen and focos[f] != clave:
+                raise ValueError(f"Cuadro {f}: el foco no sigue a {clave}")
+        fin_anterior = fin
+    return len(claves)
 ```
+
+Ejecuta `verifica_recorrido_lupa` sobre la cita completa en la previsualización y otra vez sobre el MP4 decodificado. Usa una frontera de cuadro común entre palabras consecutivas sin pausa. Conserva las pausas reales. La palabra entera debe ser legible durante toda su pronunciación. Para desplazar el foco se admiten hasta dos cuadros en cada extremo, siempre con al menos un cuadro de foco comprobado por palabra. Una prueba aislada de «estamos» solo cubre esa palabra.
 
 Repite la prueba al cambiar de palabra, fila o detalle. Comprueba el acento y la sincronía con la voz por separado mediante [Deriva entre voz e imagen](#deriva-entre-voz-e-imagen).
 
