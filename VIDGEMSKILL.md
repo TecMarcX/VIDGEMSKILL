@@ -13,6 +13,11 @@ description: "Dirige, anima, renderiza y verifica videos verticales en 2D y 2.5D
 
 **Sorprende con el sentido.** Convierte una idea abstracta en una metáfora que evolucione y muestre su consecuencia. Si la voz describe un hecho concreto, muestra primero su mecanismo real. Exige a cada objeto una función y a cada aparición una señal precisa en el [cuadro de timing por escena](#cuadro-de-timing-por-escena). Si una toma serviría igual para un tema distinto con solo cambiar el rótulo, rehazla antes de aprobarla.
 
+**Dos comprobaciones antes de dar por buena cada toma.**
+
+- **Si hay lectura con lupa**, escucha la palabra, localízala en el soporte sin lente y comprueba esa misma aparición ampliada. Haz el [QA inmediato de la lupa](#qa-inmediato-de-voz-original-y-lupa) en cada cuadro, desde que empieza el sonido. Un solo cambio de palabra, fila o sentido bloquea la toma.
+- **Empieza cada escena sin cubos visibles.** Si el encargo no exige esa forma, queda prohibida incluso como metáfora, transición o recurso de fondo. Antes de añadir movimiento, desarrolla la acción del sujeto. Aplica el [control de formas visibles](#control-de-formas-visibles-por-escena) al construir el plano y al revisarlo.
+
 ## Ruta de lectura para Gemini
 
 **Una ficha, una ejecución.** Distingue producción, corrección, edición de esta guía y simulación de la API. Extrae la petición real una sola vez. No ejecutes la plantilla, los ensayos ni los ejemplos de este documento. Al corregir, conserva los elementos aprobados fuera del cambio pedido.
@@ -64,7 +69,11 @@ Para 2D puro, material original o una corrección que conserva vídeo, aplica su
 | «El alquiler se llevó casi todo mi sueldo» | Un cubo brillante gira junto a la persona y se encoge. Cambiarlo por una esfera o rotularlo «gastos» conserva el fallo. | Al oír «alquiler», identifica el recibo en la mesa. Con «se llevó», una mano separa el pago del dinero disponible. En «casi todo», revela lo poco que queda y deja leer la reacción. Conserva el importe indeterminado si faltan cifras. |
 | «La costura empezó a ceder» | Un aro de neón flota sobre la tela, pulsa y desaparece. La costura sigue intacta. | Muestra la tensión en las fibras. En «ceder» se suelta la primera puntada, la abertura avanza y los bordes se separan. Sigue esa abertura con el encuadre. Si hace falta señalar una puntada concreta, aplica la [lupa](#señalar-con-lupa-en-lugar-de-un-círculo-aro-u-órbita) sobre ella. |
 
-**Distingue función y adorno.** En geometría, un cubo puede desplegar sus caras. En una demostración de sellado, un aro de goma puede comprimirse al cerrar la unión. Se admiten piezas constitutivas, datos representados con fidelidad y rasgos exigidos por una referencia o estilo explícitos. Oculta las guías de construcción. Una forma añadida por costumbre falla aunque tenga iluminación, textura y movimiento impecables. Estos casos sirven solo para evaluar la decisión.
+**Distingue función y adorno.** En una lección sobre el desarrollo plano del cubo pueden desplegarse sus caras. En una demostración de sellado, un aro de goma puede comprimirse al cerrar la unión. Oculta las guías de construcción. Una forma añadida por costumbre falla aunque tenga iluminación, textura y movimiento impecables. Estos casos sirven solo para evaluar la decisión.
+
+**Decide antes de modelar.** El conjunto de cubos permitidos empieza vacío en cada escena. Solo admite un cubo visible si el propio sujeto exige esa forma o si el usuario pide expresamente reproducirla en ese elemento. Registra la frase literal o el rasgo concreto de la referencia, el objeto, su función y los cuadros autorizados. «3D», «tecnología», «abstracto», «dar volumen», «bloqueo mental», «datos», «más animación» y «metáfora» no lo autorizan. Una solicitud de estilo de bloques se aplica a los sujetos pedidos. No agrega bloques sueltos.
+
+**Prueba de sustitución.** Si la voz dice «me quedé en blanco a mitad de la presentación», rechaza un cubo que flota ante la cara, se rompe o se vacía. Mantén a la persona en la presentación. La mano interrumpe el gesto, los ojos buscan el hilo en sus notas y el gesto queda suspendido en la pausa. Sin personaje visible, corta al detalle del material de la presentación y detén el avance en el punto en que se pierde el hilo. Elige esta solución solo para ese contexto.
 
 **Decisión negativa también comprobable.** Ejemplo de control, no guion. En «el filtro retiene las partículas», basta ver la mezcla, la barrera, la retención y el fluido que sale. Para «compara la cobertura por país» sí puede servir el mapa. Para «el auto gira en la avenida» caben la vía y el vehículo. Comprueba en los controles 13, 26 y 32 que cada modelo del render tenga una razón registrada. Si un ejemplo se coló en el fondo o en una transición, retíralo y reconstruye esa parte con elementos del tema.
 
@@ -117,7 +126,7 @@ Estas tablas enlazan cada decisión con su prueba. Las condiciones y excepciones
 | ¿Qué reloj comparten la vista previa, los lotes y el MP4? | La [técnica efectiva del montaje](#cadencia-y-continuidad-de-la-acción) determina la cadencia. Un cambio de motor conserva el reloj global. | [Controles 1 y 36](#comprobación-de-la-cadencia-fija) · [Margen de cierre](#comprobación-del-reloj-de-todas-las-técnicas) |
 | ¿Qué se sincroniza con cada cambio visible? | La palabra, el ataque de un efecto y su acento comparten el origen temporal. Cada uno tiene su [propia tolerancia](#qué-instante-se-mide). | [Control 37](#verificación-de-efectos) · [Casos de audio y correcciones](#audio-marca-y-correcciones) |
 | ¿Cuándo un borde 2.5D simula volumen limpio y no un apilado sucio? | Una sola luz global, canto extruido continuo, bisel interior separado del contorno y estabilidad entre cuadros en [Bordes 2.5D volumétricos](#bordes-25d-volumétricos-y-simulación-3d-limpia). | [Verificación de bordes 2.5D](#verificación-de-bordes-25d-volumétricos) · [Nitidez temporal](#nitidez-temporal--evita-cuadros-borrosos-dobles-o-que-parpadean) |
-| ¿Qué hacer si una escena no muestra lo que dice el TTS o queda vacía? | [QA total de paridad objeto-voz](#qa-extra-y-revisión-total-de-paridad-objeto-voz): regenerar esa escena concreta y rellenarla con objetos, acciones, personajes, entornos o efectos, jamás con letras extra. | [Verificación de cada acción](#verificación-de-cada-acción-dentro-de-los-controles-13-25-26-32-y-37) · [Texto en pantalla y encuadre limpio](#texto-en-pantalla-y-encuadre-limpio) |
+| ¿Qué hacer si una escena no muestra lo que dice el TTS o queda vacía? | En el [QA de paridad objeto-voz](#qa-extra-y-revisión-total-de-paridad-objeto-voz), identifica el verbo o resultado ausente. Regenera esa acción con los sujetos pertinentes. Evita letras extra y geometría de relleno. | [Verificación de cada acción](#verificación-de-cada-acción-dentro-de-los-controles-13-25-26-32-y-37) · [Formas visibles](#control-de-formas-visibles-por-escena) · [Texto en pantalla y encuadre limpio](#texto-en-pantalla-y-encuadre-limpio) |
 | ¿Qué pasa si un título o escena aparece segundos antes de que la voz lo nombre? | [Paridad estricta y adelantos prohibidos](#paridad-estricta-adelantos-prohibidos-y-constancia-visual): es `FAIL` igual que un retraso; se retarda solo ese elemento hasta su palabra y se mantiene vivo el tema que se está diciendo. | [QA de timing contra adelantos](#qa-de-timing-contra-adelantos-tramos-quietos-y-contradicciones) · [Deriva entre voz e imagen](#deriva-entre-voz-e-imagen) |
 
 ### Alcance visual de la pieza y sus correcciones
@@ -692,7 +701,7 @@ Aplica esta regla en 2D, 2.5D, MID y 3D, incluso con un pedido breve, al cambiar
 2. **Reproducción 1:1.** Reconstruye cada rasgo inventariado con la misma geometría, relieve, materiales, colores, iluminación, sombras, cámara y superposiciones. No simplifiques un volumen a una textura plana, no cambies la paleta ni sustituyas un objeto de la referencia por otro parecido.
 3. **Comparación cuadro a cuadro.** Para cada rasgo, compara un cuadro de la referencia con el cuadro equivalente del render, a la misma escala y en el mismo momento narrativo. Anota `PASS` si coinciden forma, color, luz, sombra, cámara y superposición, y `FAIL` si falta un rasgo o se ve distinto.
 4. **Qué se adapta.** El contenido, los datos, los textos y el tema son los del encargo nuevo; el modelado, el estilo y la calidad visual son los de la referencia. Si la referencia muestra marcas de terceros o texto que no corresponde al encargo, conserva el estilo sin copiar ese contenido.
-5. **Corrección.** Una escena con `FAIL` de paridad se regenera con el modelado correcto y se rellena con objetos y animaciones propios del tema, nunca con letras, según el [protocolo de regeneración selectiva](#protocolo-de-regeneración-selectiva-de-la-escena-sin-rellenar-con-letras). Después se revisa con el [cuadro de QA de timing con autoentrega](#cuadro-de-qa-de-timing-con-autoentrega-antes-de-entregar) antes de entregar.
+5. **Corrección.** Una escena con `FAIL` de paridad se regenera con el modelado correcto y la acción que faltaba, sin letras extra ni formas genéricas, según el [protocolo de regeneración selectiva](#protocolo-de-regeneración-selectiva-de-la-escena-sin-rellenar-con-letras). Después se revisa con el [cuadro de QA de timing con autoentrega](#cuadro-de-qa-de-timing-con-autoentrega-antes-de-entregar) antes de entregar.
 6. **Sin referencia.** Si la persona no entrega referencia, esta regla no obliga a copiar ningún estilo; se usan el modelo y estilo aprobados y, si corresponde, la receta del [cuadro de referencias del mapa mundi 3D](#cuadro-de-referencias--modelado-3d-de-mapa-mundi-y-globo) u otra receta de referentes.
 
 #### Contraste con referencias reales en GitHub y Hugging Face para el replicado exacto
@@ -720,7 +729,7 @@ Aplica esta regla en 2D, 2.5D, MID y 3D, incluso con un pedido breve, al cambiar
 4. **Entorno de Gemini.** Esta regla se ejecuta en Gemini Helium y en las Habilidades de Gemini. Consulta internet, GitHub y Hugging Face solo mediante las herramientas de búsqueda o navegación que habilite la interfaz, como indica [En Habilidades de Gemini](#ejecución-en-gemini-helium). Los scripts locales del paquete siguen sin necesitar llamadas de red por sí mismos. No registres una fuente como verificada si no pudiste revisar su contenido, y no inventes fuentes.
 5. **Licencias.** Las referencias encontradas se estudian y se reconstruyen con trabajo propio, según las reglas de [lectura de referencias audiovisuales](#lectura-de-referencias-audiovisuales). No insertes archivos, modelos, texturas, fotos, capturas ni código de terceros en el video salvo que la persona lo pida, y respeta la licencia de cada fuente consultada.
 6. **QA de modelado real.** En el MP4 decodificado, revisa cuadro a cuadro cada objeto que debía ser un modelado 3D. Comprueba que tiene volumen y un movimiento coherente con la escena: paralaje entre sus partes y el fondo cuando se mueve la cámara, caras que se ocultan o se descubren al girar, y sombreado, reflejos o sombras proyectadas que cambian con la cámara o con la luz. Comprueba también que no es una imagen estática pegada, una foto o una captura plana. Si el objeto se ve plano, no muestra paralaje, conserva siempre la misma iluminación o es una imagen quieta presentada como modelado, registra `FAIL`.
-7. **Corrección.** Una escena con `FAIL` de modelado real se regenera con el objeto modelado y animado de verdad y se rellena con contenido visual propio del tema, nunca con letras, según el [protocolo de regeneración selectiva](#protocolo-de-regeneración-selectiva-de-la-escena-sin-rellenar-con-letras). Después se revisa con el [cuadro de QA de timing con autoentrega](#cuadro-de-qa-de-timing-con-autoentrega-antes-de-entregar) antes de entregar.
+7. **Corrección.** Una escena con `FAIL` de modelado real se regenera con el objeto modelado y animado de verdad y se comprueba el resultado visible de su acción, sin letras extra ni formas genéricas, según el [protocolo de regeneración selectiva](#protocolo-de-regeneración-selectiva-de-la-escena-sin-rellenar-con-letras). Después se revisa con el [cuadro de QA de timing con autoentrega](#cuadro-de-qa-de-timing-con-autoentrega-antes-de-entregar) antes de entregar.
 
 #### Búsquedas habilitadas también para indagar
 
@@ -1392,13 +1401,14 @@ Complementa el reparto anterior sin reemplazarlo: el modelo y estilo previos sig
 
 Por ejemplo, un escritorio de vidrio necesita canto, reflejo y soportes visibles. En una taza de café modela el borde, la cavidad, el asa unida y la superficie del café. Si se narra la compra, muestra también la transacción. Tener ambos objetos inmóviles en el fondo no representa comprar.
 
-- **Sin sustitutos geométricos.** Usa cubos, prismas, cilindros y conos para construir piezas o cuando correspondan al objeto o estilo pedido. Nunca los uses como sustitutos de dinero, vivienda, personas, tiempo, emociones o cualquier sujeto sin resolver.
+- **Sin sustitutos geométricos.** Las primitivas de construcción son internas. Integra las piezas hasta que se reconozca el objeto terminado y aplica la [prueba de pertinencia](#geometría-con-una-función-visible) a cualquier forma que se perciba por separado. Nunca uses un cubo, prisma, cilindro o cono como sustituto de dinero, vivienda, personas, tiempo, emociones o cualquier sujeto sin resolver.
   - Evita también engranajes sin mecanismo, balanzas genéricas, pedestales y partículas como respuesta automática. Un bisel, una textura o una palabra encima no vuelven reconocible el objeto. Sustituir un cubo por otra forma arbitraria sigue fallando.
   - Aplica la prueba también a figurantes y objetos que cruzan el primer plano.
   - Una mano que sujeta necesita continuidad con la muñeca, palma, pulgar opuesto y dedos que cierren sobre el objeto según el estilo.
   - En un vehículo que pasa cerca deben leerse carrocería, cabina, apoyos y sentido de marcha. Las luces del lado oculto respetan la carrocería.
 - **Sin recurso genérico por defecto.** Vincula cada sujeto a un constructor concreto y cada verbo a una animación de ese sujeto. Si falta alguno, registra el identificador y detén solo ese tramo para implementarlo.
-  - Elimina rutas como `modelo[id] ?? cubo()`, escenas de reserva y bucles que alargan el último plano. Marca las mallas provisionales durante las pruebas y detecta si llegan a la composición, incluidas instancias y transiciones.
+  - Antes del primer render, excluye el cubo inicial de la escena de trabajo, las mallas de prueba, las cajas de colisión visibles y las guías de límites. Inspecciona también instancias, colecciones importadas, capas SVG y llamadas de dibujo. Una pieza de construcción que se reconoce como cubo suelto en un despiece o durante una transición también falla.
+  - Si falta un modelo, detén la construcción de esa toma con su `scene_id` y el objeto ausente. Nunca cargues una malla por defecto, una escena de reserva ni un bucle que alargue el último plano. Reconstruye el elemento real o muestra un detalle de la misma acción que sí puedas resolver.
   - Si el motor se queda corto, simplifica el fondo o acerca la pieza funcional conservando su volumen y acción. No sustituyas la escena por imágenes.
 - **Acción con efecto real.** Vincula el efecto al componente que lo causa. Al firmar, la punta toca el papel, el trazo crece solo en contacto y permanece en las coordenadas de la hoja al levantar la punta. Al apagar, cambian las luminarias y su iluminación sobre las superficies. Al borrar una entrada, muestra la selección, la desaparición de esa entrada y la actualización de la lista. Usa únicamente el mecanismo que corresponda al guion.
 - **Gráficas con alcance limitado.** Si la frase compara cantidades, una gráfica con escala y unidades claras puede mostrar la relación durante el cálculo. Una acumulación mensual es una sola demostración, aunque haya doce incrementos.
@@ -1570,7 +1580,7 @@ Elige por función narrativa. Ningún arquetipo es obligatorio por aparecer en l
 - **Por qué falló en `01:25`:** si el círculo de fondo en el grupo recortado por `<clipPath>` de la lupa no existe o tiene transparencia (`rgba(..., 0.8)`), las letras pequeñas `1.0×` de la tarjeta inferior se ven detrás de las letras ampliadas `1.44×` creando un manchón ilegible.
 - **Orden estricto e inalterable dentro de `<g clipPath="url(#lens-clip)">`:**
   1. **Primero (Oclusor 100% Opaco):** `<circle cx={lx} cy={ly} r={r} fill={exactCardOrPaperHexColor} fillOpacity={1} opacity={1} />` (**color hexadecimal sólido idéntico al papel/tarjeta subyacente, `opacity = 1` sin transparencia**), tapando por completo el texto `1.0×` en esa región.
-  2. **Segundo (Contenido Ampliado Nítido):** re-renderizado exacto de la tarjeta/documento con ``transform={`translate(${lx}, ${ly}) scale(1.44) translate(${-lx}, ${-ly})`}``.
+  2. **Segundo (Contenido Ampliado Nítido):** amplía la misma superficie que quedó debajo del oclusor en ese cuadro. Para `z = 1.44`, la transformación es ``transform={`translate(${lx}, ${ly}) scale(1.44) translate(${-lx}, ${-ly})`}``. Usa el aumento real si se ajustó. Reutiliza el recorte de la capa original antes de taparla o sus mismos trazados ya compuestos con idéntica fuente, posición, saltos, desplazamiento y estado. Prohíbe una segunda cadena escrita dentro de la lupa, incluso si coincide con la voz. No reutilices la textura del cuadro anterior.
   3. **Tercero (Acabado Óptico de Cristal encima):** bisel interno de refracción `stroke="rgba(185,215,235,0.42)"`, velo especular tenue `rgba(210,240,255,0.07)` + reflejo blanco curvo, aro metálico exterior y mango con sombra proyectada.
 
 #### Ajuste de la lupa a la palabra completa
@@ -1580,7 +1590,7 @@ Elige por función narrativa. Ningún arquetipo es obligatorio por aparecer en l
 1. **Antes del primer sonido**, calcula para cada cuadro el rectángulo que contiene toda la tinta. Centra la lectura en el punto medio de sus extremos. Si el objetivo mide `w × h` antes del aumento `z`, la circunferencia debe cubrir las esquinas, con radio útil mínimo `z × hypot(w, h) / 2 + margen`. Reserva aparte el bisel, el reflejo y el mango. Para varios grupos simultáneos usa su unión. Si ya mediste la tinta ampliada, usa `z = 1` en este cálculo.
 2. **Fija el mayor radio requerido para el intervalo completo**, incluida la transición entre palabras sin pausa. Presenta la lupa con ese tamaño desde el primer cuadro legible. Acompaña el objetivo sin pulsaciones de escala. Si se desplaza el centro por composición, vuelve a medir la distancia a cada esquina desde el centro real.
 3. **Si no cabe en el encuadre seguro**, desplaza primero el soporte y la cámara como conjunto o abre una vista de detalle fiel del mismo renglón. Recompón para que quepan toda la palabra, el borde y el mango. Si hiciera falta, ajusta el aumento dentro de una escala todavía ampliada y legible y repite la medición. No recortes, separes letras, recorras una palabra por sílabas ni alejes la lente del original para disimularlo.
-4. **Lectura frente a señalización.** Para una cita se exige la palabra entera desde su primer cuadro hasta el último. La tolerancia de dos cuadros para el foco no permite recortar caracteres. Para un objeto sin texto se conserva el criterio de detalle identificable. En un chat sigue vigente el acercamiento al celular.
+4. **Lectura frente a señalización.** Para una cita se exige la palabra entera y el foco correcto desde su primer cuadro hasta el último. El margen del acento jamás permite enfocar otra palabra. Para un objeto sin texto se conserva el criterio de detalle identificable. En un chat sigue vigente el acercamiento al celular.
 
 ```python
 def prepara_lupa(cajas, aumento, margen, borde, seguro):
@@ -1611,14 +1621,30 @@ Pasa una caja por cada cuadro del intervalo `[inicio, fin)` en orden. `seguro` c
 
 **Elige el enfoque según el soporte.** Cuando se lea una [carta o documento](#lectura-completa-de-una-carta), sigue la cita entera con la lupa. Para un [mensaje narrado en el celular](#mensaje-narrado-en-el-celular), acerca el teléfono al espectador y anima el chat dentro de su pantalla. Reserva la lupa sobre el chat para un pedido expreso.
 
-En 2D, 2.5D, híbrido MID y 3D distingue una lupa que dirige la lectura de una lupa decorativa. Si la voz lee, señala o remarca una letra, palabra, cifra, línea o detalle, la lupa debe estar sobre **esa aparición exacta** durante el tiempo en que se oye. Si solo forma parte del decorado, puede permanecer quieta o acompañar el gesto sin seguir palabras. Mantén libre la información importante en ambos casos.
+En 2D, 2.5D, híbrido MID y 3D, cuando la voz lee, señala o remarca una letra, palabra, cifra, línea o detalle, la lupa debe estar sobre **esa aparición exacta** durante todo el tiempo en que se oye. Una lupa física del decorado puede acompañar el gesto únicamente si no está ampliando ni señalando contenido. En cuanto amplíe texto, aplica la comprobación de lectura.
 
 1. **Localiza el objetivo.** Mide los glifos, el dato o la zona del objeto original. Guarda su ID, la ubicación en el documento y el intervalo real de lectura en `TIMELINE_MANIFEST`. Vincula la entrada del foco, el acento y los cambios de objetivo a `SYNC_EVENTS`. Usa `words.json` para la voz o los tiempos previstos del gesto si la pieza es muda.
 2. **Llega a tiempo y sostén la lectura.** Prepara el acercamiento con antelación para que el primer carácter ya se lea al comenzar la palabra. Centra el fragmento dentro del área nítida de la lente y mantenlo legible hasta el último sonido. El mango, el aro y el reflejo deben quedar fuera del texto. Si la voz solo resalta un dato, estabiliza la lupa sobre ese dato al nombrarlo.
-3. **Sigue el sentido de lectura.** Avanza de un grupo legible al siguiente al ritmo de la voz. Aprovecha las pausas para cambiar de renglón y respeta el orden real del documento. Si dos palabras se encadenan sin pausa, amplía el área útil para abarcar ambas o acompaña la lectura en un movimiento continuo. Evita saltar por cada letra, salvo que se esté deletreando. Al terminar, retira la lupa o déjala en el próximo objetivo si corresponde.
+3. **Sigue el sentido de lectura.** Avanza con cada palabra pronunciada y respeta el orden del documento. Si dos palabras se encadenan sin pausa, ensancha el área útil, conserva ambas completas durante el enlace y cambia el subrayado de la tinta activa justo en la frontera común. Durante un cambio de línea desplaza también el soporte si hace falta. Evita saltar por letra salvo que se deletree. Al terminar, retira el énfasis y la lupa. Nunca la estaciones sobre una palabra futura.
 4. **Conserva la unión al original.** Si el papel, gráfico o cámara se mueve, recalcula el centro desde el objetivo original en cada cuadro. En MID y 3D proyecta primero la zona de la superficie visible. Aplica después la ampliación óptica una sola vez. Conserva el oclusor opaco, el contenido exacto y el acabado de la lupa en el orden indicado arriba.
 
-**Ejemplo.** Si la voz lee «total, cuarenta y tres por ciento», enfoca «Total» mientras se pronuncia y pasa al `43 %` de esa misma fila durante la pausa. Mantén juntos el número y el signo hasta terminar «ciento». Si otra fila también contiene `43 %`, verifica la fila además del texto.
+**Ejemplo.** Si la voz lee «total, cuarenta y tres por ciento», enfoca «Total» mientras se pronuncia. Durante la pausa prepara el encuadre, sin destacar por adelantado la cifra. En «cuarenta» enfoca `43 %` de esa misma fila. Mantén juntos el número y el signo hasta terminar «ciento». Si otra fila también contiene `43 %`, verifica la fila además del texto.
+
+##### QA inmediato de voz, original y lupa
+
+**Ejecuta este control al construir cada cuadro, antes de aprobar la toma.** Guarda una vista de diagnóstico del soporte justo antes de dibujar la lupa. En ese mismo instante compón la imagen con el oclusor, el aumento y el cristal. Contrasta ambas vistas con la palabra que se oye. Conserva la vista de diagnóstico fuera del video entregado. Repite el cruce sobre la previsualización y el MP4 decodificado con el audio de cada archivo.
+
+| Momento | Qué consultar | Qué debe cumplirse en ese cuadro |
+| --- | --- | --- |
+| Antes de animar | Voz final, `words.json`, cita literal y texto ya compuesto | Asigna a cada mención su `id` de voz y su clave de origen `(documento, renglón, posición, texto)`. Distingue repeticiones por su ubicación y contexto. Una expresión oral como «cuarenta y tres por ciento» puede apuntar a una sola unidad impresa `43 %`. |
+| Entrada y cambio de palabra | Intervalo global `[inicio, fin)` calculado con `cuadro_global` y contrastado con el audio oído | Activa la clave en `inicio` y mantenla hasta `fin − 1` inclusive. Si no hay pausa, `fin` pertenece al objetivo siguiente. Comprueba también un objetivo de un solo cuadro. El margen de sincronía del acento nunca concede cuadros con la palabra equivocada. Si una palabra desaparece al redondear los tiempos, revisa la alineación en muestras antes de aprobar la toma. |
+| Debajo de la lente | Soporte sin oclusor en ese mismo cuadro, con avance de página, cámara, perspectiva y recorte ya aplicados | Identifica qué tinta hay bajo la región activa. Confirma la fila, los caracteres, el orden, las tildes, la unidad y la aparición. Si la palabra está ausente, oculta o en otra fila, corrige el soporte. |
+| Dentro de la lente | Imagen realmente compuesta y zona enfocada | La ampliación reproduce exactamente esa tinta en su misma disposición. Al invertir el aumento, el foco debe volver al original. Si caben varias palabras, marca únicamente la que se oye con un subrayado ligado a sus glifos. Rechaza un centro o una marca que dirija la mirada a otra palabra. |
+| Pausa, salto de línea o frase fuera de la cita | Fin real de la palabra, silencio y próxima ancla | Quita el énfasis. Si el recorrido cruzaría texto ajeno, retira la lente durante la pausa y reencuadra. Al volver a la cita, enfoca la aparición correcta desde el primer sonido. Nunca elijas una palabra por proximidad o por parecido semántico. |
+
+**Si la voz parafrasea**, vincula solo el fragmento que pueda justificarse en el documento. Si la voz hace un comentario sin correspondencia escrita, muestra el contexto del soporte sin dirigir la lupa a texto ajeno. Si la lectura literal era obligatoria y falta el texto, detén la toma y corrige la discrepancia antes de continuar. Para una pieza muda aplica las señales visuales acordadas.
+
+**Corte inmediato al primer fallo.** Ejecuta [la comprobación por cuadro](#verificación-de-la-lectura-bajo-la-lupa) antes de continuar la composición. Guarda el índice global, la palabra oída y sus tiempos, la clave esperada, las dos lecturas observadas y las dos vistas de evidencia. Si difieren, marca `FAIL`. Si falta evidencia, marca `PENDIENTE`. Ambos estados bloquean la toma. Corrige la alineación, la proyección o el recorte que falló. Revisa otra vez la palabra anterior, la afectada, la siguiente y todos los cuadros del intervalo corregido.
 
 **QA de los controles 4, 28, 37 y 38.** En la previsualización y en el archivo final mide el primer cuadro legible, el acento y el último cuadro legible de cada objetivo. Comprueba en cada cuadro de la lectura que la zona ampliada correcta siga legible, incluso si el primero y el último ya pasaron la prueba. Exige que el acento cumpla [la tolerancia de voz](#qué-instante-se-mide). Revisa en cada cuadro los contornos ampliados dentro del círculo útil, descontando el bisel. Rechaza un objetivo incorrecto, una llegada tardía, una salida anticipada, una letra recortada o un reflejo que tape el dato. Si falla, ajusta la trayectoria, la apertura o el encuadre y vuelve a escuchar el pasaje. Integra la [prueba de lectura bajo la lupa](#verificación-de-la-lectura-bajo-la-lupa) en cada intervalo señalado.
 
@@ -1628,7 +1654,7 @@ En 2D, 2.5D, híbrido MID y 3D distingue una lupa que dirige la lectura de una l
 
 1. **Qué cuenta como señalador circular.** Un círculo o anillo dibujado alrededor de un elemento para dirigir la mirada, un halo pulsante que lo rodea, una órbita que gira en torno a una tarjeta o icono para presentarlo, o un círculo de anotación tipo marcador. Todos ellos pasan a ser una lupa colocada sobre ese elemento.
 2. **Cómo se ve la lupa señaladora.** La lente cubre el elemento señalado o su detalle más identificable (logo, nombre, cifra), con ampliación visible dentro de la lente y el mango fuera del contenido importante. Si el elemento es grande, la lente enfoca su zona clave sin tapar el resto de la composición más de lo necesario.
-3. **Timing de la lupa señaladora.** Entra y se posa sobre el objetivo al pronunciarse la palabra que lo nombra o presenta, dentro de `|delta| <= 2 cuadros`, y permanece hasta que la voz pasa a otro elemento. No puede adelantarse ni quedarse después de que la voz cambió de tema. Su entrada es dinámica (acercamiento, escala con *overshoot* leve) y puede acompañarse de un micro-SFX según [Refuerzo de efectos sonoros y transiciones con difuminado](#refuerzo-de-efectos-sonoros-y-transiciones-con-difuminado).
+3. **Timing de la lupa señaladora.** Entra y se posa sobre el objetivo al pronunciarse la palabra que lo nombra o presenta, dentro de `|delta| <= 2 cuadros`, y permanece hasta que la voz pasa a otro elemento. No puede adelantarse ni quedarse después de que la voz cambió de tema. Para texto rige el [foco exacto por cuadro](#qa-inmediato-de-voz-original-y-lupa) desde el primer sonido. Su entrada es dinámica (acercamiento, escala con *overshoot* leve) y puede acompañarse de un micro-SFX según [Refuerzo de efectos sonoros y transiciones con difuminado](#refuerzo-de-efectos-sonoros-y-transiciones-con-difuminado).
 4. **Qué no cambia.** No aplica a un símbolo que no señala: un signo de distinto o de suma dentro de una insignia, un medidor o indicador circular de progreso, una órbita que forma parte del propio objeto, un círculo de fondo exigido por la referencia o un anillo que representa un dato. Tampoco sustituye a la cruz o tachado de negación cuando la voz niega algo.
 5. **Sin duplicados.** No dibujes el círculo señalador y además la lupa sobre el mismo objetivo. Si un círculo señalador ya estaba previsto, reemplázalo por la lupa conservando el objeto señalado y todas las reglas de [Lupa sincronizada con la lectura](#lupa-sincronizada-con-la-lectura).
 
@@ -1636,7 +1662,7 @@ En 2D, 2.5D, híbrido MID y 3D distingue una lupa que dirige la lectura de una l
 
 1. **Delimita la cita antes de mover la lupa.** En «Le escribes una carta a María que dice “Hola María, hoy estamos de fiesta”», presenta la carta durante la introducción. Empieza la lectura ampliada en «Hola». Distingue la aparición de «María» en el saludo de la que se oye antes de la cita. Conserva todas las palabras del original, incluidas las breves.
 2. **Traza el recorrido sobre el texto ya compuesto.** Con la fuente y los saltos de línea definitivos, vincula cada aparición de `words.json` con los límites reales de sus letras en la hoja. Usa esos centros y tiempos para guiar la lente. Por ejemplo, acompaña «Hola María», avanza por «hoy estamos» y termina en «de fiesta». Estos grupos sirven para encuadrar. Cada palabra debe quedar entera dentro de la zona nítida mientras se pronuncia.
-3. **Desliza el foco con la voz.** Acerca la lupa a la primera palabra antes de que empiece la cita, interpola el movimiento entre palabras y frena en las pausas. Al cambiar de renglón, llega al inicio del siguiente a tiempo. Si hace falta, reencuadra la hoja o ensancha el área útil para cubrir el paso entre líneas. Cuando quepan varias palabras a la vez, guía la mirada con un subrayado suave que avance sobre la tinta original. Mantén «fiesta» legible hasta el último sonido.
+3. **Desliza el foco con la voz.** Prepara la primera palabra antes de que empiece la cita y activa su foco al oírla. Interpola la cámara y el movimiento de la lente sin arrastrar el énfasis por palabras intermedias. Al cambiar de renglón, llega al inicio del siguiente a tiempo. Si hace falta, reencuadra la hoja o ensancha el área útil para cubrir el paso entre líneas. Cuando quepan varias palabras a la vez, sincroniza el subrayado con la tinta original de cada palabra. Mantén «fiesta» legible hasta el último sonido.
 
 **Falla la toma** si la lupa oscila sobre «estamos de» mientras la voz sigue, aunque el aumento sea correcto. Comprueba el [recorrido completo](#verificación-de-la-lectura-bajo-la-lupa) desde la primera hasta la última palabra citada.
 
@@ -1654,7 +1680,7 @@ En 2D, 2.5D, híbrido MID y 3D distingue una lupa que dirige la lectura de una l
 
 - **Infraestructura Tech, Cloud, Servidores y Seguridad (para temas de código/IT/SaaS):**
   - *Racks de Servidores 2.5D:* gabinete metálico en perspectiva con rieles laterales, `4–6` blades detallados con rejillas de ventilación (`slots`), puertos SFP/RJ45 con cables curvados en Bézier, matrices de LEDs de estado parpadeando, disipadores y gráfica de telemetría viva integrada en consola (no una caja plana con tres puntitos).
-  - *Bases de Datos (D1/SQL) y Object Storage (R2/S3):* cilindros/nodos isométricos 2.5D multicapa con tapas elípticas con bisel especular, anillos luminosos de lectura/escritura, flujo de bloques/archivos entrando y saliendo, e indicadores de capacidad real.
+  - *Bases de Datos (D1/SQL) y Object Storage (R2/S3):* cilindros/nodos isométricos 2.5D multicapa con tapas elípticas con bisel especular, anillos luminosos de lectura/escritura, flujo de bloques/archivos entrando y saliendo, e indicadores de capacidad real. Solo si la explicación exige ese diagrama, sigue el archivo o registro reconocible desde el origen hasta el destino. «Bloque de datos» no autoriza un cubo visible.
   - *Escudos DDoS, Candados SSL/TLS y Firewalls WAF:* escudos metálicos/cristalinos facetados en 3D con ondas de choque refractando paquetes maliciosos rojos mientras dejan pasar tráfico legítimo verde hacia el servidor; candados con arco de acero cromado que se cierra físicamente (`click` mecánico) sobre la barra `https://` de un navegador detallado.
   - *Billetes, Facturas y Medidores:* billetes con marco guilloche, denominación, sello central y pliegue curvo en perspectiva (jamás rectángulos verdes planos con `$$$`); facturas sobre escritorio real con desglose legible de conceptos.
 - **Smartphones (`9:19.5`), Laptops (`16:10`), Relojes, Vehículos, Tierra (`world-atlas` + `d3-geo` *Blue Marble*) y Saturno (anillos divididos en arco trasero ocluido y arco frontal con sombra):** todos documentados en `FUENTES.md`.
@@ -2037,7 +2063,7 @@ Aplica esta regla en todas las técnicas y motores. Respeta «solo voz», «sin 
 | Evento | Referencia en la imagen final | Margen en cuadros del montaje |
 | --- | --- | --- |
 | Hito visual o acento tipográfico ligado a la voz | Palabra del [reloj global](#comprobación-del-reloj-de-todas-las-técnicas). En montaje mudo se usa el hito visual previsto. | ±2 cuadros, respetando los límites expresos del encargo. |
-| [Lupa de lectura](#lupa-sincronizada-con-la-lectura) | Fragmento exacto ampliado y legible durante su pronunciación | Cobertura completa desde la primera hasta la última sílaba. Acento dentro de ±2 cuadros o del margen más estricto del encargo. |
+| [Lupa de lectura](#qa-inmediato-de-voz-original-y-lupa) | Voz, aparición bajo la lente y ampliación concuerdan durante toda la pronunciación | Cero cuadros con el foco equivocado. Acento dentro de ±2 cuadros o del margen más estricto del encargo. |
 | Primer ataque de un efecto permitido | Inicio visible del movimiento. En corte seco o contacto, primer cuadro de destino o de contacto. | Desde ese cuadro hasta un cuadro después. Nunca antes. |
 | Acento del efecto | Cruce o hito visible de esa misma acción. | ±1 cuadro, desde el ataque y antes del fin de la acción. |
 
@@ -2207,7 +2233,7 @@ Conserva los 38 controles completos. Estas comprobaciones especializan los que y
 | --- | --- | --- |
 | [Morfología](#verificación-de-la-morfología) | Unión, lado y anchura previstos en la pose | Máscaras locales y bordes de la pieza · `verifica_union_25d` |
 | [Composición](#verificación-de-la-composición) | `planos`, apoyos, lectura simultánea y énfasis | `lecturas`, visibilidad e incidencias · `verifica_composicion` |
-| [Lupa](#verificación-de-la-lectura-bajo-la-lupa) | Fragmento, ubicación e intervalo de lectura | Contornos legibles dentro de la lente en cada cuadro · `verifica_lupa` |
+| [Lupa](#verificación-de-la-lectura-bajo-la-lupa) | Aparición, ubicación e intervalo de lectura | Voz, vista sin lupa, foco, contornos y ampliación por cuadro · `verifica_cuadro_lupa` y `verifica_recorrido_lupa` |
 | [Líneas](#verificación-de-líneas-y-anclajes) | Dato original, punto de unión y visibilidad por cuadro | Centro del trazo y anclas observadas en pantalla · `verifica_lineas` |
 | [Iconos](#verificación-de-iconos) | Función, entidad y variantes autorizadas por aparición | Recurso dibujado y poses visibles, revisión sin rótulos y pase de acción · `verifica_iconos` |
 | [Visibilidad y continuidad](#qa-visual-cuadro-a-cuadro) | Silueta esperada por ID, oclusores, mínimos y cadencia | Pases observados y cuadros decodificados · `verifica_capa_3d`, `verifica_senal_3d` y [verifica_cadencia_fija](#comprobación-de-la-cadencia-fija) |
@@ -2431,6 +2457,12 @@ Exige un error máximo de **1 píxel** por ancla visible en la resolución de re
 
 Aplica esta prueba solo cuando la lupa señale contenido. Reserva un intervalo global `[inicio, fin)` para cada fragmento según la lectura real. Identifica las partes imprescindibles por documento, fila y aparición. En «43 %» incluye la cifra y la unidad. Obtén de cada cuadro observado el centro, el radio útil de la lente y los contornos ampliados de las partes que se distinguen completas. Omite del registro cualquier parte ilegible, recortada o tapada. Para una lente oblicua mide en el plano rectificado de la lente.
 
+**Mide la correspondencia óptica.** Para un objeto sin texto verifica que sea el mismo detalle mediante los contornos del objeto en ambas vistas. Reserva las comprobaciones de caracteres y recorrido de la cita para la lectura con lupa. En el cuadro global `f`, toma el centro óptico observado `C` y el aumento efectivo `z`. Para cada punto visible `Q` dentro de la ampliación calcula `P = C + (Q − C) / z`. Ese punto debe volver a la misma tinta del soporte sin lente, con error máximo de 1 píxel a resolución de salida o el límite más estricto del encargo. Rectifica primero la perspectiva. Compara los contornos de glifos antes de añadir el brillo y vuelve a observarlos después. No exijas igualdad de bytes entre una imagen sin comprimir y un MP4.
+
+**Datos de la prueba.** En `pares[f]` guarda `(original, ampliada, aumento)`. Cada vista contiene `(cuadro_observado, clave_leída, marcas)`. En `marcas` usa un diccionario con una entrada por grupo de tinta identificable, incluidas unidades y signos. La clave de cada grupo es `(índice, caracteres)` en orden de lectura desde cero. Por ejemplo, `(0, "43")` y `(1, "%")`. El valor contiene las cuatro esquinas del límite de tinta, en el mismo orden, medidas en la imagen correspondiente. Para ligaduras usa el grupo de glifos completo. En `observadas[f]` conserva además el contorno legible de toda la aparición. La prueba exige las dos mediciones.
+
+**Independencia.** Deriva la clave esperada de la voz alineada. En cada pase calcula los límites de `lectura` con la pista que realmente se oye en ese archivo y comprueba su deriva respecto al maestro. Nunca deduzcas estos límites del desplazamiento de la lupa. Identifica el original por su posición en la página y la ampliación por los caracteres que se leen y la procedencia del recorte. Obtén `focos[f]` del énfasis visible o, si la lente aísla una sola palabra, de esa palabra. Usa las máscaras de identificación del render y contrasta con los píxeles finales. Si hay dudas de lectura, inspecciona el cuadro ampliado. Copiar la clave esperada a ambos registros o generar las marcas observadas aplicando la fórmula a las previstas invalida la prueba.
+
 ```python
 def verifica_lupa(inicio, fin, partes, observadas):
     from math import hypot, isfinite
@@ -2448,31 +2480,72 @@ def verifica_lupa(inicio, fin, partes, observadas):
                 raise ValueError(f"Cuadro {f}: revisar la lectura de {clave}")
     return fin - inicio
 
-def verifica_recorrido_lupa(cita, lectura, observadas, focos):
+def verifica_cuadro_lupa(f, clave, observadas, focos, pares, tolerancia=1):
+    from math import hypot, isfinite
+    from unicodedata import normalize
+    if f not in focos or pares is None or f not in pares or f not in observadas:
+        raise ValueError(f"Cuadro {f}: falta evidencia de la lupa")
+    original, ampliada, aumento = pares[f]
+    fo, bajo, origen = original
+    fa, dentro, zoom = ampliada
+    if fo != f or fa != f:
+        raise ValueError(f"Cuadro {f}: la fuente o la lente usa otro cuadro")
+    if clave is None or not (clave == bajo == dentro == focos[f]):
+        raise ValueError(f"Cuadro {f}: voz {clave}, base {bajo}, lupa {dentro}, foco {focos[f]}")
+    if not isfinite(aumento) or aumento <= 1 or not 0 <= tolerancia <= 1:
+        raise ValueError(f"Cuadro {f}: aumento o tolerancia inválidos")
+    verifica_lupa(f, f + 1, [clave], observadas)
+    cx, cy, radio, _ = observadas[f]
+    if not origen or origen.keys() != zoom.keys():
+        raise ValueError(f"Cuadro {f}: cambia el contenido bajo la lupa")
+    grupos = sorted(origen)
+    if [i for i, texto in grupos] != list(range(len(grupos))):
+        raise ValueError(f"Cuadro {f}: secuencia de tinta incompleta")
+    leido = "".join(texto for i, texto in grupos)
+    tinta = normalize("NFC", "".join(leido.split()))
+    esperada = normalize("NFC", "".join(clave[-1].split()))
+    if not tinta or tinta != esperada:
+        raise ValueError(f"Cuadro {f}: la tinta visible no reproduce {clave[-1]}")
+    for marca, puntos in origen.items():
+        if len(puntos) != 4 or len(zoom[marca]) != 4:
+            raise ValueError(f"Cuadro {f}: faltan esquinas de {marca}")
+        for esquinas in (puntos, zoom[marca]):
+            xs, ys = zip(*esquinas)
+            if max(xs) <= min(xs) or max(ys) <= min(ys):
+                raise ValueError(f"Cuadro {f}: tinta sin extensión en {marca}")
+        for (x, y), (u, v) in zip(puntos, zoom[marca]):
+            if not all(map(isfinite, (x, y, u, v))) or hypot(u-cx, v-cy) > radio:
+                raise ValueError(f"Cuadro {f}: marca incompleta en {marca}")
+            px, py = cx + (u-cx) / aumento, cy + (v-cy) / aumento
+            if hypot(px-x, py-y) > tolerancia:
+                raise ValueError(f"Cuadro {f}: {marca} no coincide con el original")
+
+def verifica_recorrido_lupa(cita, lectura, observadas, focos, pares, tolerancia=1):
     claves = list(cita)
     tramos = list(lectura)
     if not claves or len(set(claves)) != len(claves):
         raise ValueError("Cita vacía o apariciones sin distinguir")
     if [clave for clave, _, _ in tramos] != claves:
         raise ValueError("La lectura omite, repite o desordena palabras de la cita")
-    fin_anterior = 0
+    fin_anterior = None
     for clave, inicio, fin in tramos:
-        if inicio < fin_anterior:
+        if not 0 <= inicio < fin or (fin_anterior is not None and inicio < fin_anterior):
             raise ValueError(f"Revisar el orden y los límites de lectura de {clave}")
-        verifica_lupa(inicio, fin, [clave], observadas)
-        margen = min(2, (fin - inicio - 1) // 2)
+        if fin_anterior is not None:
+            for f in range(fin_anterior, inicio):
+                if f not in focos or focos[f] is not None:
+                    raise ValueError(f"Cuadro {f}: pausa sin comprobar o foco fuera de la cita")
         for f in range(inicio, fin):
-            if f not in focos:
-                raise ValueError(f"Cuadro {f}: falta observar el foco")
-            if inicio + margen <= f < fin - margen and focos[f] != clave:
-                raise ValueError(f"Cuadro {f}: el foco no sigue a {clave}")
+            verifica_cuadro_lupa(f, clave, observadas, focos, pares, tolerancia)
         fin_anterior = fin
     return len(claves)
 ```
 
-Ejecuta `verifica_recorrido_lupa` sobre la cita completa en la previsualización y otra vez sobre el MP4 decodificado. Usa una frontera de cuadro común entre palabras consecutivas sin pausa. Conserva las pausas reales. La palabra entera debe ser legible durante toda su pronunciación. Para desplazar el foco se admiten hasta dos cuadros en cada extremo, siempre con al menos un cuadro de foco comprobado por palabra. Una prueba aislada de «estamos» solo cubre esa palabra.
+**Dos pasadas obligatorias.** Al generar cada cuadro de lectura con lupa llama a `verifica_cuadro_lupa(f, clave, observadas, focos, pares)`. Al cerrar la cita ejecuta `verifica_recorrido_lupa(cita, lectura, observadas, focos, pares)` con los pares completos, primero en la previsualización y después en el MP4 decodificado. Una comprobación aislada del radio o del recorrido no acredita la correspondencia óptica. Si falta un pase, bloquea la aprobación. Conserva una frontera común entre palabras sin pausa. En las pausas revisa aparte que ningún foco introduzca una palabra ajena. Si se relee la misma inscripción, distingue cada lectura por su evento de voz y verifica cada recorrido.
 
-Repite la prueba al cambiar de palabra, fila o detalle. Comprueba el acento y la sincronía con la voz por separado mediante [Deriva entre voz e imagen](#deriva-entre-voz-e-imagen).
+**Prueba de frontera.** Si «hoy» ocupa `[80, 95)` y «estamos» ocupa `[95, 117)`, el cuadro 94 todavía enfoca «hoy» y el 95 ya enfoca «estamos». Falla si en el 95 sigue resaltado «hoy», si la base apunta a otra línea aunque dentro se lea «estamos», o si el interior muestra «fiesta» aunque el centro esté bien situado. Exige coincidencia también en el cuadro 116. Una prueba aislada de «estamos» solo cubre esa palabra.
+
+Durante una pausa observada entre dos palabras guarda `focos[f] = None`. Antes y después de la cita comprueba también la ausencia de énfasis ajeno. Al comparar caracteres separa el control de tinta del de espaciado. Los espacios se verifican por las posiciones y el recorte. Mantén las tildes, signos y unidades. Repite la prueba al cambiar de palabra, fila o detalle. Comprueba el acento y la sincronía con la voz por separado mediante [Deriva entre voz e imagen](#deriva-entre-voz-e-imagen).
 
 ### Verificación de iconos
 
@@ -2861,7 +2934,7 @@ Da más fuerza al QA de timing sin cambiar `verifica_deriva`, sus márgenes ni l
 | 2 · Simular a quien recibe | Deja de revisarlo como autor y lo mira como la persona que lo va a recibir, sin conocer las intenciones del montaje: solo lo que se ve y se oye. | La revisión usa el MP4 candidato decodificado, no el plan ni una previsualización interna. | Una revisión hecha solo sobre el plan no cuenta como pase. |
 | 3 · Entregárselo a sí mismo | Se entrega el MP4 a sí mismo como si fuera la entrega real y anota, escena por escena, la primera impresión: qué se entiende, qué llega antes, qué llega tarde y qué frase queda sin objeto o con poca animación. | Cada escena y cada empalme tienen una nota de recepción. | Una escena o empalme sin revisar impide aprobar. |
 | 4 · Pasar el QA de timing como receptor | Ejecuta sobre ese MP4 [Deriva entre voz e imagen](#deriva-entre-voz-e-imagen), el [QA de timing contra adelantos, tramos quietos y contradicciones](#qa-de-timing-contra-adelantos-tramos-quietos-y-contradicciones) y el [QA extra y revisión total de paridad objeto-voz](#qa-extra-y-revisión-total-de-paridad-objeto-voz), junto con el QA de imagen, el rig de todo el cuerpo si hay personajes, la lupa y la constancia. Contrasta [cada frase](#auditoría-de-hitos-por-frase), [pasos y cortes](#auditoría-de-pasos-y-cortes) y [lupa completa](#ajuste-de-la-lupa-a-la-palabra-completa) cuando correspondan. Revisa también que cada escena esté bien representada y que los cambios entre varias escenas caigan en su palabra. | `0` filas distintas de `OK` y `0 FAIL / 100% PASS`. | Pasa al paso 5; no entrega. |
-| 5 · Orquestar la rehecha o la mejora | Aísla solo las escenas fallidas y las rehace si fallan el timing o la paridad. Mejora las escenas pobres o poco representadas añadiendo más objetos y animaciones propias del tema, sincronizados con la voz, con reentradas dinámicas si corresponde. Nunca rellena con letras. | Las escenas aprobadas, la voz y el reloj global se conservan. | Si la rehecha o la mejora rompe imagen, rig, bordes o constancia, corrige esa escena otra vez. |
+| 5 · Orquestar la rehecha o la mejora | Aísla solo las escenas fallidas. Añade la acción omitida, su reacción o un detalle funcional sincronizado con la voz. Introduce otro objeto solo si la frase lo requiere y anima su reentrada cuando corresponda. Nunca rellenes con letras o formas sueltas. | Las escenas aprobadas, la voz y el reloj global se conservan. | Si la rehecha o la mejora rompe imagen, rig, bordes o constancia, corrige esa escena otra vez. |
 | 6 · Volver a comprobar como receptor | Repite los pasos 2 a 4 sobre el nuevo MP4, incluidos los empalmes de las escenas rehechas o mejoradas. | Otra vez `0` filas distintas de `OK` y `0 FAIL / 100% PASS`. | Repite el ciclo de rehecha, mejora y comprobación. |
 | 7 · Entregar | Solo entonces entrega el trabajo a la persona. | El último pase como receptor está aprobado y tiene evidencia del MP4 decodificado final. | Si queda un fallo o el archivo cambió después del último pase, no se entrega. |
 
@@ -2905,6 +2978,14 @@ def verifica_efectos(plan, visibles, oidos, fps, total, hz):
 
 Bloquea la entrega ante un efecto sin causa, adelantado, tardío o duplicado. Revisa también cualquier pasada audible que no figure en el plan, incluso si procede de otra pista. Retira del plan las acciones canceladas y repite la prueba en la mezcla corregida.
 
+### Control de formas visibles por escena
+
+**Controles 13, 25, 26, 32 y 37.** Antes de construir la escena, registra qué formas independientes admite la [regla de pertinencia](#geometría-con-una-función-visible). En cada cuadro revisa las instancias visibles y mira el resultado sin rótulos auxiliares. Incluye entradas, salidas, fondos, transiciones, reflejos y cierre. Identifica un cubo por sus caras, silueta y contexto aunque la capa se llame «idea», «energía» o «dato». Un rectángulo delimitador por sí solo no identifica un cubo.
+
+- **Plan previo.** En `permisos` usa un diccionario vacío por defecto. Cada excepción lleva un ID de aparición con `(forma, objeto, fuente, desde, hasta)`. Cita en `fuente` el fragmento del encargo o de la referencia que exige esa forma. Una justificación inventada durante la producción nunca constituye permiso. Si el objeto reaparece, registra la nueva aparición.
+- **Inspección independiente.** En `formas[f]` anota cada forma que se percibe por separado como `(id, forma, objeto)`. Si el fotograma se revisó y no hay ninguna, guarda `[]`. Una fila ausente significa que falta la inspección. Asigna un ID nuevo a cada forma inesperada. Una primitiva interna solo queda fuera del recuento cuando el espectador reconoce la pieza terminada sin percibir un sólido genérico aparte.
+- **Decisión.** Ejecuta `verifica_formas_visibles` en la previsualización y en el archivo decodificado, en todas las técnicas. Si aparece una forma sin permiso durante un solo cuadro, detén esa toma, localiza la capa que la produce y retírala. Si falta el sujeto, construye su silueta y sus rasgos funcionales. Si sobra espacio, conserva la composición limpia. Nunca amplíes los permisos para justificar algo que ya se coló en el render.
+
 ### Verificación de cada acción dentro de los controles 13, 25, 26, 32 y 37
 
 Reproduce todo el tramo a velocidad real y a tamaño de móvil en una copia sin sonido, énfasis ni rótulos auxiliares. Deja el guion fuera de vista durante esta pasada. Conserva la interfaz necesaria para una operación. Describe libremente lo que se reconoce, qué sucede y qué resultado queda. Registra los cuadros de evidencia y cualquier forma de relleno. Restaura el énfasis y la mezcla, y compara ambas lecturas frase por frase o por hito visual. Contrasta también con la lista de instrucciones original. Una indicación de producción nunca se convierte en una escena por este proceso.
@@ -2919,9 +3000,30 @@ En `qa_timing_full` incorpora este cruce o su equivalente junto a `cuadro_global
 - Registra `hito` en el primer cuadro que acredita el evento y `prueba` como los índices del inicio, hito y resultado observados dentro de la ventana. Para una condición mantenida comprueba además todo su intervalo.
 - Si el efecto tiene su propia ancla, dale su propia fila.
 - Si la frase exige un orden estricto, indica en `despues_de` los identificadores que deben preceder al hito. Permite actos simultáneos cuando correspondan.
-- En `rellenos` reúne los sustitutos detectados en el código, la composición o la inspección. Una primitiva integrada en un objeto legítimo no es un relleno.
+- En `rellenos` reúne los sustitutos detectados en el código, la composición o la inspección. Por cada escena aplica `rellenos.extend(verifica_formas_visibles(inicio, fin, permisos, formas))`. La lista solo puede quedar vacía tras revisar todos los cuadros.
 
 ```python
+def verifica_formas_visibles(inicio, fin, permisos, formas):
+    if not 0 <= inicio < fin or not isinstance(permisos, dict):
+        raise ValueError("Falta el intervalo o el inventario previo de formas")
+    for clave, (forma, objeto, fuente, desde, hasta) in permisos.items():
+        if not all(isinstance(v, str) and v.strip() for v in (clave, forma, objeto, fuente)):
+            raise ValueError(f"Falta identificar o justificar la forma {clave}")
+        if not inicio <= desde < hasta <= fin:
+            raise ValueError(f"Permiso fuera de escena para {clave}")
+    fallos = []
+    for f in range(inicio, fin):
+        if f not in formas or not isinstance(formas[f], list):
+            raise ValueError(f"Cuadro {f}: falta inspeccionar las formas visibles")
+        vistos = set()
+        for clave, forma, objeto in formas[f]:
+            permiso = permisos.get(clave)
+            if (permiso is None or clave in vistos or (forma, objeto) != tuple(permiso[:2])
+                    or not permiso[3] <= f < permiso[4]):
+                fallos.append((f, clave, forma, objeto))
+            vistos.add(clave)
+    return fallos
+
 def verifica_guion_3d(guion, vistos, rellenos, fps, total):
     if not isinstance(guion, list) or not guion or not isinstance(rellenos, list) or rellenos:
         raise ValueError(f"Falta desglose o hay sustitutos sin resolver: {rellenos}")
@@ -3074,6 +3176,8 @@ Si la revisión total detecta `FAIL` en una o más escenas:
 | Adelanto de escena, título o tema | Cada título, rótulo, pilar y cambio de escena aparece dentro de `±2` cuadros de su palabra ancla. | Un título, pilar o escena aparece más de `2` cuadros antes de que la voz lo nombre. |
 | Lupa señaladora | Todo círculo, aro, halo u órbita que señala un elemento fue sustituido por la lupa óptica, posada sobre ese elemento en su palabra, con oclusor opaco y contenido legible. | Queda un círculo o anillo señalador, la lupa llega antes o después, amplía otro elemento o deja ver doble contenido. |
 | Palabra completa | La lente ya tiene el radio calculado al iniciar el sonido y contiene todos los glifos hasta el final. | Se corta un extremo, el reflejo tapa tinta o se amplía tarde. |
+| [Voz, soporte y ampliación](#qa-inmediato-de-voz-original-y-lupa) | La voz, la aparición bajo la lente y lo que se lee dentro coinciden en cada cuadro. La proyección inversa vuelve a la misma tinta. | Un solo cuadro de otra palabra o fila, una textura anterior, un subrayado atrasado o texto superpuesto que no existe en el soporte. |
+| [Formas visibles](#control-de-formas-visibles-por-escena) | El inventario observado concuerda con los sujetos, formas e intervalos justificados antes del render. | Un cubo sin permiso, incluso en el fondo, en un reflejo o en un fotograma de transición. |
 | Marcha o elipsis | El apoyo coincide con su huella y la llegada con la voz, o el gesto enlaza con el nuevo escenario. | Patinaje, salto de pelvis, cambio de mano o corte que oculta la acción pedida. |
 | Modelos por tema | Cada elemento tiene un motivo en la ficha de toma y un papel en la acción. | Se copió un decorado o una ruta del ejemplo sin justificación. |
 | Constancia visual | Cada elemento recurrente conserva forma, color, proporción, etiqueta y estilo en todas sus apariciones, según `CONSTANCIA_ELEMENTOS`. | Un elemento recurrente cambia de aspecto sin motivo narrativo o desaparece sin explicación. |
@@ -3099,7 +3203,7 @@ Si alguna de estas comprobaciones da `FAIL`, aplica el mismo protocolo de regene
 2. **Reproduce el montaje entero con sonido.** Revisa el sentido de la explicación, la continuidad de las voces, el texto literal, el ritmo, la música o el silencio solicitados y la lectura de cada acción. Anota los tiempos donde algo se entienda tarde, se adelante o se corte. Incluye las escenas de enlace y las reacciones de quienes escuchan.
 3. **Decodifica todos los cuadros en orden de presentación.** Aplica los controles visuales y de tiempo a cada índice de `[0,N)`, incluidos los cuadros entre poses clave. Si la memoria es limitada, procesa tramos consecutivos `[a,b)` con contexto a ambos lados. Conserva el reloj global, la identidad de los objetos y el estado de voz, luz y cámara al cruzar cada frontera. Revisa cada corte con cuadros de ambos lados. Cuenta el solape una sola vez. Las miniaturas, los fotogramas clave y las estadísticas del contenedor son apoyos insuficientes por sí solos.
 4. **Cruza imagen, audio y dirección.** Para cada palabra o acción con ancla mide el desfase firmado en cuadros y comprueba anticipación, impacto, reacción y asentamiento. Revisa cada personaje visible y sus uniones, incluso en segundo plano. Contrasta silueta, proporciones, mirada, manos, apoyos, orientación y oclusiones con la pose prevista. Para cada objeto comprueba volumen, nitidez, contacto y permanencia. Verifica rótulos, marcas, bordes, parpadeos, duplicaciones y saltos de cámara. Aplica las tolerancias ya definidas en la skill y respeta los cortes, pausas y deformaciones intencionales aprobados.
-   - Ejecuta de nuevo `verifica_deriva` con la voz que se oye en este archivo y los cuadros que acabas de decodificar. Repite `verifica_lineas` y `verifica_lupa` en los cuadros correspondientes. Adjunta los resultados al registro de cobertura de esta exportación. Marca como pendientes las medidas ausentes y los avisos sin resolver. Nunca reutilices las observaciones de la vista previa para aprobar la entrega.
+   - Ejecuta de nuevo `verifica_deriva` con la voz que se oye en este archivo y los cuadros que acabas de decodificar. Repite `verifica_lineas` y `verifica_lupa` en los cuadros correspondientes. Ejecuta `verifica_recorrido_lupa` con los pares de original y ampliación de cada lectura y `verifica_formas_visibles` en cada escena. Adjunta los resultados al registro de cobertura de esta exportación. Marca como pendientes las medidas ausentes y los avisos sin resolver. Nunca reutilices las observaciones de la vista previa para aprobar la entrega.
 5. **Conserva evidencia por tramo.** Registra intervalo, eventos contrastados, IDs, controles aplicables, resultados, anomalías y correcciones. La unión de los tramos revisados debe cubrir exactamente `[0,N)` sin huecos. Verifica por separado que el audio completo fue escuchado, que cada hito previsto tiene evidencia y que cada control aplicable se ejecutó. Una medida de cobertura por sí sola no prueba la calidad visual.
 6. **Rehaz las partes defectuosas.** Localiza la causa en el guion, voz, mapa de tiempos, dibujo, rig, malla, cámara, capas, mezcla o codificación. Aísla desde el último estado correcto hasta la siguiente pose estable e incluye entradas, salidas y dependencias. Reconstruye lo que falla conservando las decisiones aprobadas. Si la reparación cambia la duración, recalcula las anclas afectadas en el reloj maestro. Contrasta las uniones con las escenas vecinas y el bucle. Aplica la fase 3, exporta de nuevo e inicia un QA integral desde el cuadro 0 del archivo nuevo. Los resultados de un archivo anterior sirven para diagnosticar y comparar.
 7. **Decide la entrega.** Reúne la evidencia del inicio, el desarrollo y el cierre antes de aprobar el archivo completo. Un fallo confirmado en cualquier punto, incluso de un solo cuadro, impide aprobar. Repite reparación y verificación hasta que la última versión complete todos los controles aplicables sin fallos. Si el entorno impide comprobar una parte, declara la revisión incompleta, identifica el alcance pendiente y conserva el proyecto para retomarlo. Evita dar por hecha una reproducción, una corrección o una inspección que no se ejecutó.
