@@ -1461,7 +1461,7 @@ Complementa el reparto anterior sin reemplazarlo: el modelo y estilo previos sig
 
 ### Construcción reproducible dentro de la cascada existente
 
-**Modelo reconocible antes de animar.** Define qué rasgo identifica al sujeto a tamaño de teléfono, qué pieza actúa y dónde se observa el resultado. Construye primero la silueta y proporciones, luego los elementos funcionales, uniones, material y apoyo. Comprueba el encuadre de uso con el texto auxiliar oculto.
+**Modelo reconocible antes de animar.** Define rasgo distintivo, pieza activa y resultado. Construye silueta y proporciones, después funciones, uniones, material y apoyo. Prueba el encuadre a tamaño de teléfono sin texto auxiliar.
 
 Por ejemplo, un escritorio de vidrio necesita canto, reflejo y soportes visibles. En una taza de café modela el borde, la cavidad, el asa unida y la superficie del café. Si se narra la compra, muestra también la transacción. Tener ambos objetos inmóviles en el fondo no representa comprar.
 
@@ -1470,19 +1470,28 @@ Por ejemplo, un escritorio de vidrio necesita canto, reflejo y soportes visibles
   - Aplica la prueba también a figurantes y objetos que cruzan el primer plano.
   - Cierra pulgar y dedos alrededor del objeto con la palma unida a la muñeca. Alterna las partes que pasan delante y detrás según el agarre.
   - En un vehículo que pasa cerca deben leerse carrocería, cabina, apoyos y sentido de marcha. Las luces del lado oculto respetan la carrocería.
-- **Sin recurso genérico por defecto.** Vincula cada sujeto a un constructor concreto y cada verbo a una animación de ese sujeto. Si falta alguno, registra el identificador y detén solo ese tramo para implementarlo.
-  - Antes del primer render, excluye el cubo inicial de la escena de trabajo, las mallas de prueba, las cajas de colisión visibles y las guías de límites. Inspecciona también instancias, colecciones importadas, capas SVG y llamadas de dibujo. Una pieza de construcción que se reconoce como cubo suelto en un despiece o durante una transición también falla.
-  - Si falta un modelo, detén la construcción de esa toma con su `scene_id` y el objeto ausente. Nunca cargues una malla por defecto, una escena de reserva ni un bucle que alargue el último plano. Reconstruye el elemento real o muestra un detalle de la misma acción que sí puedas resolver.
+- **Sin recurso genérico por defecto.** Asigna constructor a cada sujeto y animación propia a cada verbo.
+  - Antes de renderizar retira cubo inicial, mallas de prueba, cajas de colisión y guías visibles. Inspecciona instancias, colecciones importadas, SVG y llamadas de dibujo. Falla cualquier cubo de construcción suelto incluso en despiece o transición.
+  - Si falta un modelo o acción registra `scene_id` y elemento. Detén solo esa toma. Constrúyelo o resuelve un detalle real del gesto. Prohibidas mallas por defecto, escenas de reserva y bucles de relleno.
   - Si el motor se queda corto, simplifica el fondo o acerca la pieza funcional conservando su volumen y acción. No sustituyas la escena por imágenes.
 - **Acción con efecto real.** Al firmar, el trazo crece solo bajo la punta en contacto y queda fijo al papel. Al apagar, cambian luminarias y luz recibida. Al borrar, muestra selección, desaparición de esa entrada y lista actualizada.
-- **Rig del objeto en 2D, 2.5D, MID y 3D.** Separa piezas rígidas, ejes, topes, agarres y superficie activa. Prueba el mecanismo aislado y luego en uso. Al sujetar, vincula cada apoyo de la mano a su pieza sin duplicar transformaciones. Conserva carga y orientación relativa hasta soltar. En MID comparte cámara, profundidad y reloj.
-  - Solo si se corta pelo con tijeras, une cada hoja a su mango opuesto. Ambos conjuntos giran en el mismo tornillo. Los aros se acercan al cerrar sin cruzarse. Pulgar y anular siguen sus aros. Solo se desprende el mechón entre filos al cerrarse, con sonido simultáneo si procede. Para acortar el resto, muestra más cortes o un montaje explícito.
 - **Gráficas con alcance limitado.** Si la frase compara cantidades, una gráfica con escala y unidades claras puede mostrar la relación durante el cálculo. Una acumulación mensual es una sola demostración, aunque haya doce incrementos.
   - En una gráfica de líneas aplica [Líneas y anclajes en movimiento](#líneas-y-anclajes-en-movimiento). Al oír la cifra, el punto, el trazo revelado y la guía deben señalar el mismo dato. Comprueba el cuadro visible de llegada y su posición por separado.
   - Vuelve al lugar, objeto o actividad cuando cambie la frase. Una columna que sigue creciendo no demuestra por sí sola qué se compró, qué se cerró o qué se perdió.
   - Para explicar un recorrido identifica el origen, el trayecto y el receptor en el mismo sistema espacial. Si usas ondas o flechas, vincula su llegada con la reacción del componente correcto.
   - Revela cada dato comparado al llegar a su frase, salvo que la comparación exija verlos juntos desde el inicio. Retira las ayudas al cambiar el foco.
   - Cuando la voz pasa de una parte del cuerpo o mecanismo a otra, revela la nueva pieza en acción. Vuelve a un plano más abierto si el cambio afecta al conjunto. Mantener el detalle anterior durante la reacción siguiente deja esa frase sin representar.
+
+**Rig de personajes y objetos en 2D, 2.5D, MID y 3D.** Aplica las filas pertinentes en ambos pases. Los ejemplos no añaden elementos al guion. En 2.5D revisa máscaras por capa. En 3D verifica profundidad real. En MID unifica cámara, profundidad y reloj.
+
+| Situación | Qué construir y verificar en cada cuadro | Ejemplo solo si corresponde |
+| --- | --- | --- |
+| Reposo u oclusión | Sigue ambos lados según la ficha, incluida la extremidad inactiva. Prueba qué tapa cada parte y dónde reaparece. | La mesa puede ocultar una mano. Si falta la mano, prueba oclusión o recorte. |
+| Agarre | Vincula cada apoyo a su pieza sin duplicar transformaciones. Mantén orientación relativa y carga hasta soltar. | Al alzar una taza, los dedos rodean el asa sin atravesarla ni deslizarse. |
+| Mecanismo | Verifica piezas rígidas, ejes, topes y superficies activas por separado y en uso. | En tijeras de peluquería cada hoja gira con el mango opuesto sobre el mismo tornillo. Pulgar y anular siguen los aros sin que estos se crucen. |
+| Material flexible | Respeta anclajes e inercia. Exige contacto para cortar, rasgar o marcar. Sincroniza el sonido permitido. | Al cerrar las hojas cae solo el mechón entre los filos. Para acortar el resto muestra más cortes o un montaje explícito. |
+| Transferencia | En un pase directo, suelta al transferir el peso. Conserva posición y giro al cambiar de mano. | Al pasar un libro evita saltos, duplicación o un instante sin apoyo. |
+| Movimiento autónomo | Identifica la fuerza o el soporte. No inventes manos en una vista de detalle. | Un ventilador gira por su motor y sigue por inercia al apagarlo. |
 
 #### Construcción, proyección e integración
 
@@ -2360,9 +2369,9 @@ Esta prueba detecta desplazamiento respecto a la huella, incluso si la cámara s
 
 Integra la prueba en `qa_timing_full` y controles 24 y 25. En humanos aplica 5–9, 17 y 19–23 según pose y vista. Mide en el modelo y compara la proyección final. En animales respeta especie y diseño.
 
-1. **Unión y forma.** Comprueba cada unión por separado en todos los cuadros del personaje, antes de la oclusión externa. Por ejemplo, revisa cada oreja contra su propio lado del cráneo y cada manga contra su hombro. La raíz mantiene el contacto. En cada sección de una oreja comprueba que los bordes conserven su orden y un ancho positivo en el espacio local hasta el remate. Revisa también las poses intermedias entre las claves. Rechaza cruces del contorno, estrechamientos accidentales y piezas interiores que sobresalgan, incluso durante un solo cuadro.
-2. **Proyección y contacto.** Usa `verifica_capa_3d` por ID, también del lado lejano. Exige la pieza unida en el pase aislado y prueba por profundidad o borde cada pérdida visible. Una mesa puede tapar la mano. Un antebrazo que termina al aire falla. Sigue mano, zona y reacción desde antes de tocar hasta separación o corte. Evita sombras de suelo sobre cuerpos.
-3. **Lectura del volumen.** En una copia de prueba, fija la cámara y retira texto, efectos y fondo. Examina la silueta y luego las masas con su iluminación. En un giro o alcance deben cambiar el contorno, el escorzo y los solapes que corresponden al gesto. Falla una figura plana que solo se traslada, gira entera o cambia de brillo. Para una pausa intencional verifica la pose y su profundidad sin exigir movimiento extra. Restituye el entorno y confirma a tamaño de teléfono que se entiende quién sostiene el peso y qué parte se mueve.
+1. **Unión y forma.** Antes de la oclusión externa revisa por separado cada raíz en todo cuadro, incluidas poses intermedias. Une cada manga a su hombro y cada oreja a su lado del cráneo. En cada sección local de la oreja hasta el remate conserva orden y ancho positivo. Rechaza cruces, estrechamientos accidentales o interiores salientes.
+2. **Proyección y contacto.** Usa `verifica_capa_3d` por ID, también del lado lejano. Exige la pieza unida en el pase aislado y prueba por profundidad o borde cada pérdida visible. Sigue mano, zona y reacción desde antes de tocar hasta separación o corte. Evita sombras de suelo sobre cuerpos.
+3. **Volumen.** Fija cámara en copia sin texto, efectos ni fondo. Examina silueta y masas iluminadas. En giro o alcance cambian contorno, escorzo y solapes. Falla la figura plana que solo se desplaza, gira entera o cambia de brillo. En pausa revisa pose y profundidad sin forzar movimiento. Restituye el entorno y comprueba peso y gesto a tamaño de teléfono.
 
 Usa esta prueba o una equivalente por unión continua en las capas dibujadas.
 - En una vista local común, `padre` y `pieza` son sus máscaras binarias aisladas. `base` es una pequeña región de unión exigida por la pose, definida sobre el padre de forma independiente del dibujo evaluado. Usa el núcleo sólido, lejos de los bordes suavizados. Conserva espacio alrededor para detectar fugas.
@@ -3343,7 +3352,7 @@ Recorre **el 100% de las escenas del montaje**, frase por frase contra `master_v
 | Rig y acción en ambos pases | Cuerpo, mano y objeto conservan identidad, proporción, uniones y apoyos. Cada reacción sigue su causa a tiempo. | Basta un cuadro con pieza ausente, pose rota, contacto imposible, patinaje, adelanto o reinicio injustificado. |
 | Reentrada dinámica y SFX | Cuando un elemento reaparece en otro escenario, entra dinámicamente (con difuminado de transición limpio y/o SFX sincronizado si el audio de efectos está activo). | Aparición en seco sin transición, reciclaje de toma idéntica o ausencia de respuesta audiovisual en el cambio de escenario. |
 | Limpieza de texto | La paridad se cumple con objetos, acciones, personajes, entornos o efectos; el texto en pantalla respeta estrictamente [Texto en pantalla y encuadre limpio](#texto-en-pantalla-y-encuadre-limpio) y [Énfasis tipográfico animado](#énfasis-tipográfico-animado). | Se intentó cubrir una falta de objetos o animaciones metiendo letras, frases, listas o rótulos extra en pantalla. |
-| Integridad de rig e imagen | En escenas con personajes animados, el rig completo del cuerpo mantiene uniones, pies, manos, cuello y proporciones intactas durante las animaciones extra. | Al aumentar animaciones se desconecta una extremidad, patina un pie, se pierde nitidez o se rompe un borde 2.5D. |
+| Integridad de rig e imagen | Conserva cuello, proporciones, manos, pies y uniones al añadir animaciones. | Miembro desconectado, pie que patina, pérdida de nitidez o borde 2.5D roto. |
 
 #### Protocolo de regeneración selectiva de la escena sin rellenar con letras
 
