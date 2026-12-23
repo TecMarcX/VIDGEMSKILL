@@ -2,7 +2,7 @@
 
 Con **VIDGEMSKILL** puedes darle a Gemini Helium un tema y las instrucciones para producir un video vertical con narración, animación y texto para publicar. También sirve para preparar un tutorial con tus capturas. Puedes usar la skill directamente en Gemini o preparar el encargo con **VIDGEM PRO** en Android.
 
-**[Descargar VIDGEMSKILL.md](https://github.com/TecMarcX/VIDGEMSKILL/releases/latest/download/VIDGEMSKILL.md)** · [Publicación v0.0.9](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.9)
+**[Descargar VIDGEMSKILL.md](https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/heads/main/VIDGEMSKILL.md)** · [Publicación v0.0.9](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.9)
 
 La skill es **100 % de código abierto** y se comparte con [CC BY 4.0](LICENSE). VIDGEM PRO tiene la [licencia privada de TecMarcX](https://github.com/TecMarcX/VIDGEMSKILL/blob/main/Licencia-VIDGEM-PRO.txt).
 
@@ -10,7 +10,7 @@ La skill es **100 % de código abierto** y se comparte con [CC BY 4.0](LICENSE).
 
 ## Cómo usarla en Gemini
 
-1. Descarga [VIDGEMSKILL.md](https://github.com/TecMarcX/VIDGEMSKILL/releases/latest/download/VIDGEMSKILL.md).
+1. Descarga [VIDGEMSKILL.md](https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/heads/main/VIDGEMSKILL.md).
 2. Adjunta el archivo a una conversación en Gemini. Si tu sesión no admite archivos Markdown, pega el contenido al comienzo del chat. Si usas un [Gem personalizado](https://support.google.com/gemini/answer/15235603?hl=es), también puedes pegarlo en sus instrucciones.
 3. Escribe «Usa VIDGEMSKILL.md como instrucciones para este video» y añade tu idea. Al final de la skill tienes una plantilla. Aquí va un ejemplo.
 
@@ -185,7 +185,7 @@ Para hacer esta skill usé **Gemini Carbon en alto**, **Claude** y un poco de **
 
 VIDGEMSKILL helps you make vertical videos with **Gemini Helium**. It was developed with Gemini Carbon on High, Claude, and a bit of ChatGPT Astra.
 
-1. [Download VIDGEMSKILL.md](https://github.com/TecMarcX/VIDGEMSKILL/releases/latest/download/VIDGEMSKILL.md). Attach it in Gemini or paste the Markdown into the conversation.
+1. [Download VIDGEMSKILL.md](https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/heads/main/VIDGEMSKILL.md). Attach it in Gemini or paste the Markdown into the conversation.
 2. Tell Gemini to follow it. Give it a topic and add `Marca: YourName` for a faint, centered watermark, or say «sin marca de agua» to skip it. For a flexible length, try `DURACION: 40s or longer`. Add screenshots or recordings for a walkthrough. To request English narration, add `EXTRAS: Use English narration`.
 3. Rendering requires a code-enabled session that can encode video. The skill delivers a vertical MP4 and a TXT with suggested titles, descriptions and hashtags for TikTok and YouTube. The editable project ZIP is available on request.
 
