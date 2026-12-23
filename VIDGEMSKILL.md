@@ -1486,6 +1486,7 @@ Por ejemplo, un escritorio de vidrio necesita canto, reflejo y soportes visibles
 
 | Situación | Qué construir y verificar en cada cuadro | Ejemplo solo si corresponde |
 | --- | --- | --- |
+| Cuello y torso | Une la base cervical al tórax por clavículas y trapecios. Recorta la piel con la máscara del escote en 2.5D y usa profundidad real en 3D. | Al girar o respirar, falla un solo cuadro con huecos o polígonos del cuello sobre la prenda. |
 | Reposo u oclusión | Sigue ambos lados según la ficha, incluida la extremidad inactiva. Prueba qué tapa cada parte y dónde reaparece. | La mesa puede ocultar una mano. Si falta la mano, prueba oclusión o recorte. |
 | Agarre | Vincula cada apoyo a su pieza sin duplicar transformaciones. Mantén orientación relativa y carga hasta soltar. | Al alzar una taza, los dedos rodean el asa sin atravesarla ni deslizarse. |
 | Mecanismo | Verifica piezas rígidas, ejes, topes y superficies activas por separado y en uso. | En tijeras de peluquería cada hoja gira con el mango opuesto sobre el mismo tornillo. Pulgar y anular siguen los aros sin que estos se crucen. |
@@ -2360,10 +2361,10 @@ Esta prueba detecta desplazamiento respecto a la huella, incluso si la cámara s
 
 | Momento | Qué seguir en la misma cadena de movimiento | Un solo cuadro que bloquea la toma |
 | --- | --- | --- |
-| Postura y preparación | Contrasta cráneo, cara, mandíbula, cuello, hombros, columna, pelvis y [estatura](#estatura-y-edad) en local. Luego revisa proyección, giro, mirada, boca al hablar y [melena](#rig-del-cabello-posterior). | Cuello estirado, cara deslizante, articulación separada, compresión al sentarse o salto de silueta sin causa física. Distingue escorzo de deformación. |
-| Impulso y apoyo | Sigue el traslado del peso por pelvis, cadera, rodilla, tobillo y pie. Revisa apoyo, despegue, oscilación, llegada y frenado en el suelo de la escena. Incluye ruedas, bastón u otros apoyos si corresponden. | Pie plantado que patina, rodilla que se invierte, cuerpo que salta de posición, apoyo que atraviesa el suelo o cambio de peso sin causa. |
+| Postura y preparación | Coteja cráneo, cara, mandíbula, cuello, hombros, columna, pelvis y [estatura](#estatura-y-edad) locales. Revisa proyección, giro, mirada, habla y [melena](#rig-del-cabello-posterior). | Cuello estirado, cara deslizante, separación, compresión al sentarse o salto de silueta sin causa. Distingue escorzo de deformación. |
+| Impulso y apoyo | Sigue el peso por pelvis, cadera, rodilla, tobillo y pie. Revisa apoyo, despegue, oscilación, llegada y frenado en el suelo, incluidas ruedas o bastón si procede. | Pie plantado que patina, rodilla invertida, salto de posición, apoyo bajo tierra o cambio de peso sin causa. |
 | Acción, contacto y respuesta | Ancla el gesto al verbo, el agarre al encuentro, el efecto a la pieza activa y la descarga a la liberación. | Mano ausente o atravesada, dedos de lado equivocado, pivote suelto, objeto que se adelanta sin otra fuerza o reacción que anticipa la frase. |
-| Asentamiento, oclusión y corte | Revisa aceleración, trayectoria y frenado a velocidad normal y cuadro a cuadro. Contrasta el último estado visible, la pose oculta en el rig y la reaparición. Mantén mano, apoyo, dirección, escala y fase en un corte continuo. | Tirón accidental, extremidad duplicada, reinicio de un gesto, cambio de mano sin transferencia o corte que esconde el paso solicitado. |
+| Asentamiento, oclusión y corte | A velocidad normal y cuadro a cuadro revisa aceleración, trayectoria, frenado y pose antes, durante y tras ocultarse. En continuidad mantén mano, apoyo, dirección, escala y fase. | Tirón, duplicación, reinicio, cambio de mano sin transferencia o corte que esconde el paso pedido. |
 
 **Ambos pases.** Registra ID, lado, articulación, fase, señal hablada o muda, cuadro y prueba de apoyo o contacto. Aplica [pasos y cortes](#auditoría-de-pasos-y-cortes), unión, apoyo y visibilidad. Un fallo confirmado es `FAIL`. Sin evidencia queda `PENDIENTE`. Reconstruye desde la última pose válida hasta el próximo apoyo y revisa ambos empalmes. Si caminar es opcional y distrae, enlaza por acción sin desplazar al personaje.
 
@@ -3342,7 +3343,7 @@ Extrae un cuadro representativo por plano. Reproduce además la previsualizació
 
 #### Qué verifica esta revisión total
 
-Recorre **el 100% de las escenas del montaje**, frase por frase contra `master_voice.wav` y `words.json`, y construye la tabla `PARIDAD_OBJETO_VOZ` con una fila por cada cláusula o mención concreta:
+Para el 100% de las escenas coteja `master_voice.wav` y `words.json`. Crea una fila de `PARIDAD_OBJETO_VOZ` por cláusula o mención concreta.
 
 | Campo | Criterio de aprobación (`PASS`) | Causa de fallo (`FAIL`) |
 | --- | --- | --- |
