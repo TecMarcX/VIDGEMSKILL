@@ -2,21 +2,15 @@
 
 Con **VIDGEMSKILL** puedes darle a Gemini Helium un tema y las instrucciones para producir un video vertical con narración, animación y texto para publicar. También sirve para preparar un tutorial con tus capturas. Puedes usar la skill directamente en Gemini o preparar el encargo con **VIDGEM PRO** en Android.
 
-**[Descargar VIDGEMSKILL.md](https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/heads/main/VIDGEMSKILL.md)** · **[Descargar VIDGEM PRO 1.8.2](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/vidgem-pro-v1.8.2/VIDGEM-PRO-1.8.2.apk)** · [Novedades de la app](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/vidgem-pro-v1.8.2) · [Lanzamiento de la skill](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.8)
+**[Descargar VIDGEMSKILL.md](https://github.com/TecMarcX/VIDGEMSKILL/releases/latest/download/VIDGEMSKILL.md)** · [Publicación v0.0.9](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.9)
 
-| Qué necesitas | Qué descargar |
-| --- | --- |
-| Darle instrucciones a Gemini | [Markdown v0.0.8](VIDGEMSKILL.md) o [el mismo texto en TXT](VIDGEMSKILL.txt). Elige uno. |
-| Guardar una copia de la skill y la guía | [ZIP original de la skill v0.0.8 y su guía](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.8/VIDGEMSKILL-v0.0.8.zip). Extrae el contenido y abre `index.html`. |
-| Preparar el prompt en Android 10 o posterior | [APK firmado](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/vidgem-pro-v1.8.2/VIDGEM-PRO-1.8.2.apk). Sirve para una instalación nueva o para actualizar la versión oficial anterior. |
+La skill es **100 % de código abierto** y se comparte con [CC BY 4.0](LICENSE). VIDGEM PRO tiene la [licencia privada de TecMarcX](https://github.com/TecMarcX/VIDGEMSKILL/blob/main/Licencia-VIDGEM-PRO.txt).
 
-La skill es **100 % de código abierto** y se comparte con [CC BY 4.0](LICENSE). El APK se puede descargar públicamente y conserva la [licencia privada de TecMarcX](https://github.com/TecMarcX/VIDGEMSKILL/blob/main/Licencia-VIDGEM-PRO.txt). El ZIP de la skill contiene únicamente el Markdown, la página de descarga, esta guía y la licencia de la skill.
-
-[Cómo usar la app](#cómo-usar-vidgem-pro-182) · [Qué cambió en la skill](#qué-trae-la-v008) · [Reportar un problema](https://github.com/TecMarcX/VIDGEMSKILL/issues/new) · [English](#quick-start-in-english)
+[Cómo usar la app](#cómo-usar-vidgem-pro-182) · [Qué cambió en la skill](#qué-trae-la-v009) · [Reportar un problema](https://github.com/TecMarcX/VIDGEMSKILL/issues/new) · [English](#quick-start-in-english)
 
 ## Cómo usarla en Gemini
 
-1. Abre [VIDGEMSKILL.md](VIDGEMSKILL.md) en GitHub y usa el botón de descarga junto a **Raw**.
+1. Descarga [VIDGEMSKILL.md](https://github.com/TecMarcX/VIDGEMSKILL/releases/latest/download/VIDGEMSKILL.md).
 2. Adjunta el archivo a una conversación en Gemini. Si tu sesión no admite archivos Markdown, pega el contenido al comienzo del chat. Si usas un [Gem personalizado](https://support.google.com/gemini/answer/15235603?hl=es), también puedes pegarlo en sus instrucciones.
 3. Escribe «Usa VIDGEMSKILL.md como instrucciones para este video» y añade tu idea. Al final de la skill tienes una plantilla. Aquí va un ejemplo.
 
@@ -36,6 +30,10 @@ Indica el tema y tu marca. `Marca:`, `Cuenta:` o `Usuario:` añaden un texto gri
 Si no pones duración, la skill apunta a 60 segundos. También puedes contarle a Gemini lo que quieres en líneas separadas, sin etiquetas. Para un tutorial, adjunta las capturas o los clips e indica qué pasos quieres mostrar.
 
 En [Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/commands.md#L523-L538), guarda el archivo en tu carpeta de trabajo y empieza el mensaje con `@VIDGEMSKILL.md` seguido de tu pedido.
+
+## Qué trae la v0.0.9
+
+Amplía las pautas de modelado y animación 2.5D y 3D, el seguimiento de la voz y la verificación del video final. Las instrucciones para modelar y animar en 3D detallan cómo usar Sculta, los métodos de la skill y las habilidades adjuntas al encargo.
 
 ## Qué trae la v0.0.8
 
@@ -165,15 +163,15 @@ Si se adelantó un texto, se marcó el botón equivocado o se cortó la voz al f
 
 ## Versiones y licencia
 
-La versión actual es [v0.0.8](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.8). Puedes [comparar los cambios con la v0.0.7](https://github.com/TecMarcX/VIDGEMSKILL/compare/v0.0.7...v0.0.8). Las versiones anteriores están en [Releases](https://github.com/TecMarcX/VIDGEMSKILL/releases).
+La versión actual es [v0.0.9](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.9). Puedes [comparar los cambios con la v0.0.8](https://github.com/TecMarcX/VIDGEMSKILL/compare/v0.0.8...v0.0.9). Las versiones anteriores están en [Releases](https://github.com/TecMarcX/VIDGEMSKILL/releases).
 
-La skill y el README se publican bajo [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](LICENSE). Puedes compartirlos y adaptarlos, también para uso comercial, si das crédito a **TecMarcX** (antes MarcoAF02X), enlazas la licencia e indicas qué cambiaste. Para citar esta versión puedes usar «VIDGEMSKILL v0.0.8, de TecMarcX, CC BY 4.0» con los enlaces al archivo y a la licencia.
+La skill y el README se publican bajo [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](LICENSE). Puedes compartirlos y adaptarlos, también para uso comercial, si das crédito a **TecMarcX** (antes MarcoAF02X), enlazas la licencia e indicas qué cambiaste. Para citar esta versión puedes usar «VIDGEMSKILL v0.0.9, de TecMarcX, CC BY 4.0» con los enlaces al archivo y a la licencia.
 
 Gemini, Remotion, HyperFrames, [Sculta](https://github.com/wrong-nebula/sculta/blob/v0.4.7/LICENSE) y los recursos que uses en tu proyecto se rigen por sus propios términos y licencias. Revisa esos permisos antes de publicar un video y guarda las atribuciones en `FUENTES.md`.
 
 ## Pruebas locales
 
-Desde la raíz del repositorio, ejecuta `python3 -B -m unittest discover -s tests -v`. Las pruebas comprueban las líneas de la versión anterior, los 13 pilares, los 38 controles, los 52 casos de entrada, las tablas y los ejemplos. También verifican las fichas de API, los catálogos de idiomas y voces, la licencia y los archivos distribuidos. Funcionan sin claves y sin llamar a Gemini.
+En un clon que incluya las etiquetas de las versiones anteriores, ejecuta `python3 -B -m unittest discover -s tests -v` desde la raíz. Las pruebas comprueban las líneas de la versión anterior, los 13 pilares, los 38 controles, los 52 casos de entrada, las tablas y los ejemplos. También verifican las fichas de API, los catálogos de idiomas y voces, la licencia y los archivos distribuidos. Funcionan sin claves y sin llamar a Gemini.
 
 - Con `ffmpeg` y `ffprobe` en el PATH se generan MP4 sintéticos a 45 y 60 fps. La prueba introduce una separación entre piezas, un desfase de tres cuadros y un clic de audio. Luego vuelve a generar la secuencia corregida y revisa todos los cuadros. Es una comprobación de esas señales concretas. Cada producción necesita su propia inspección visual y sonora.
 - Si tienes `aapt` y `apksigner` de Android SDK, también se revisan la versión, los permisos y el certificado de firma.
@@ -187,7 +185,7 @@ Para hacer esta skill usé **Gemini Carbon en alto**, **Claude** y un poco de **
 
 VIDGEMSKILL helps you make vertical videos with **Gemini Helium**. It was developed with Gemini Carbon on High, Claude, and a bit of ChatGPT Astra.
 
-1. [Download VIDGEMSKILL.md](https://github.com/TecMarcX/VIDGEMSKILL/blob/main/VIDGEMSKILL.md) using the download button next to **Raw**. Attach it in Gemini or paste the Markdown into the conversation.
+1. [Download VIDGEMSKILL.md](https://github.com/TecMarcX/VIDGEMSKILL/releases/latest/download/VIDGEMSKILL.md). Attach it in Gemini or paste the Markdown into the conversation.
 2. Tell Gemini to follow it. Give it a topic and add `Marca: YourName` for a faint, centered watermark, or say «sin marca de agua» to skip it. For a flexible length, try `DURACION: 40s or longer`. Add screenshots or recordings for a walkthrough. To request English narration, add `EXTRAS: Use English narration`.
 3. Rendering requires a code-enabled session that can encode video. The skill delivers a vertical MP4 and a TXT with suggested titles, descriptions and hashtags for TikTok and YouTube. The editable project ZIP is available on request.
 

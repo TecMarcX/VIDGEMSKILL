@@ -25,8 +25,7 @@ def digest(path):
 
 class Release(unittest.TestCase):
     def test_v007_preserved_in_order(self):
-        with zipfile.ZipFile(ROOT / "VIDGEMSKILL-v0.0.7.zip") as z:
-            old = z.read("VIDGEMSKILL.md")
+        old = subprocess.check_output(["git", "show", "v0.0.7:VIDGEMSKILL.md"], cwd=ROOT)
         self.assertEqual(hashlib.sha256(old).hexdigest(),
                          "19fe3726cc025d497a60392bba60e0ac4381dea6ce54af0afdce94c6a6caa38d")
         self.assertEqual(len(old.splitlines()), 2384)

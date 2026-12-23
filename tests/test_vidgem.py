@@ -1,10 +1,12 @@
 """Run from the checkout with python3 -m unittest discover -s tests -v."""
 import base64
 import hashlib
+from io import BytesIO
 import json
 import math
 from pathlib import Path
 import re
+import subprocess
 import unittest
 import zipfile
 
@@ -12,10 +14,14 @@ ROOT = Path(__file__).resolve().parents[1]
 MD = (ROOT / "VIDGEMSKILL.md").read_bytes()
 SKILL = MD.decode("utf-8")
 APK = ROOT / "VIDGEM-PRO-1.8.2.apk"
-with zipfile.ZipFile(ROOT / "VIDGEMSKILL-v0.0.5.zip") as previous:
-    V005 = previous.read("VIDGEMSKILL.md")
-with zipfile.ZipFile(ROOT / "VIDGEMSKILL-v0.0.8.zip") as published:
-    V008 = published.read("VIDGEMSKILL.md")
+
+
+def historical_file(tag, path="VIDGEMSKILL.md"):
+    return subprocess.check_output(["git", "show", f"{tag}:{path}"], cwd=ROOT)
+
+
+V005 = historical_file("v0.0.5")
+V008 = historical_file("v0.0.8")
 
 
 def example(heading, language, index=0):
@@ -41,9 +47,10 @@ class SkillLayout(unittest.TestCase):
 
     def test_code_and_examples(self):
         blocks = re.findall(r"^ *```\w+\n.*?^ *```$", SKILL, re.M | re.S)
-        self.assertEqual(len(blocks), 31)
-        checks = [b for b in blocks if re.search(r"def verifica_(lineas|deriva|lupa)\(", b)]
-        self.assertEqual(len(checks), 3)
+        self.assertEqual(len(blocks), 32)
+        checks = [b for b in blocks if re.search(r"def verifica_(lineas|deriva|lupa)\(", b)
+                  or b.startswith("```tsx\n// Tarjeta 2.5D con canto extruido continuo")]
+        self.assertEqual(len(checks), 4)
         blocks = [b for b in blocks if b not in checks]
         self.assertEqual(blocks, re.findall(r"^ *```\w+\n.*?^ *```$", V008.decode(), re.M | re.S))
         self.assertEqual(len(blocks), 28)
@@ -79,21 +86,21 @@ class SkillLayout(unittest.TestCase):
 
     def test_tables_are_contiguous(self):
         tables = re.findall(r"(?:^\| [^\n]+\|\n)+", SKILL, re.M)
-        self.assertEqual(len(tables), 49)
+        self.assertEqual(len(tables), 57)
         for block in tables:
             rows = block.splitlines()
             with self.subTest(header=rows[0]):
                 self.assertGreaterEqual(len(rows), 3)
                 self.assertRegex(rows[1], r"^\|(?: :?-{3,}:? \|)+$")
                 for row in rows:
-                    self.assertEqual(row.count("|"), rows[0].count("|"))
-                    self.assertTrue(all(c.strip() for c in row[1:-1].split("|")))
+                    cells = re.split(r"(?<!\\)\|", row[1:-1])
+                    self.assertEqual(len(cells), rows[0].count("|") - 1)
+                    self.assertTrue(all(c.strip() for c in cells))
 
 
 class Distribution(unittest.TestCase):
     def test_v005_preserves_v004_lines_in_order(self):
-        with zipfile.ZipFile(ROOT / "VIDGEMSKILL-v0.0.4.zip") as archive:
-            original = archive.read("VIDGEMSKILL.md").splitlines(keepends=True)
+        original = historical_file("v0.0.4").splitlines(keepends=True)
         self.assertEqual(len(original), 760)
         current = iter(V005.splitlines(keepends=True))
         for index, line in enumerate(original, start=1):
@@ -106,8 +113,10 @@ class Distribution(unittest.TestCase):
         for index, line in enumerate(V008.splitlines(keepends=True), start=1):
             self.assertIn(line, current, f"v0.0.8 line {index} changed or removed")
 
-    def test_apk_and_plain_text(self):
-        self.assertEqual((ROOT / "VIDGEMSKILL.txt").read_bytes(), MD)
+    def test_apk_and_skill_downloads(self):
+        self.assertFalse((ROOT / "VIDGEMSKILL.txt").exists())
+        self.assertFalse(list(ROOT.glob("VIDGEMSKILL-*.zip")))
+        self.assertFalse(list(ROOT.glob("*.html")))
         with zipfile.ZipFile(APK) as z:
             self.assertIsNone(z.testzip())
             # The signed APK bundles v0.0.8 and downloads the live Markdown separately.
@@ -123,8 +132,7 @@ class Distribution(unittest.TestCase):
 
     def test_credits_and_distribution(self):
         link = f"https://github.com/TecMarcX/VIDGEMSKILL/releases/download/vidgem-pro-v1.8.2/{APK.name}"
-        for doc in ("README.md", "index.html"):
-            self.assertIn(link, (ROOT / doc).read_text(encoding="utf-8"))
+        self.assertIn(link, (ROOT / "README.md").read_text(encoding="utf-8"))
         self.assertEqual(list(ROOT.glob("VIDGEM-PRO-*.apk")), [APK])
         with zipfile.ZipFile(APK) as current:
             # All original assets and the logo must remain byte-identical to 1.7.5.
@@ -153,10 +161,10 @@ class Distribution(unittest.TestCase):
 
     def test_published_zip(self):
         # The already published skill includes the documentation from the 1.7.5 release.
-        snapshot = ROOT / "VIDGEMSKILL-v0.0.8.zip"
-        self.assertEqual(hashlib.sha256(snapshot.read_bytes()).hexdigest(),
+        snapshot = historical_file("v0.0.8", "VIDGEMSKILL-v0.0.8.zip")
+        self.assertEqual(hashlib.sha256(snapshot).hexdigest(),
                          "496be967364c59cf1696928c56b92e5ee3300d276e8cebc250f0cadd7d842cbf")
-        with zipfile.ZipFile(snapshot) as archive:
+        with zipfile.ZipFile(BytesIO(snapshot)) as archive:
             self.assertEqual(sorted(archive.namelist()),
                              ["LICENSE", "README.md", "VIDGEMSKILL.md", "index.html"])
             self.assertEqual(archive.read("LICENSE"), (ROOT / "LICENSE").read_bytes())
