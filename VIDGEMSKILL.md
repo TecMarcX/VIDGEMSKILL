@@ -55,7 +55,7 @@ description: "Dirige, anima, renderiza y verifica videos verticales en 2D y 2.5D
 | Deducir un mapamundi de «global», o calles, avenidas y autos 3D de «tráfico web». | Sigue el dato en el sistema. Reserva los mapas para la geografía pertinente y los vehículos para recorridos que los requieren. | Valida [cada modelo](#selección-de-modelos-por-necesidad) por separado. Una calle autorizada no autoriza un auto. |
 | Ampliar «sofren», otra fila o una aparición distinta de «esquizofrenia». | Mide la palabra completa antes de entrar. Ajusta radio y encuadre desde el primer sonido. Sigue la misma tinta del soporte. | Coteja [voz, original y lupa](#qa-inmediato-de-voz-original-y-lupa) en todos los cuadros de lectura. |
 | Mover a alguien a tirones para cambiar de lugar o cortar justo el paso que se pidió ver. | Si basta el cambio de escena, enlaza por mirada o acción. Si el paso importa, anima carga, despegue, contacto y frenado. | Sigue [huella, pelvis y pie](#auditoría-de-pasos-y-cortes) a ambos lados del corte. |
-| Perder o duplicar pelo al girar, comprimir el cuerpo al sentarse o desconectar mano o cuello. | Conserva el [cabello posterior](#rig-del-cabello-posterior) y la [estatura](#estatura-y-edad). Reconstruye desde el último apoyo válido. | Revisa el [rig](#verificación-de-la-morfología) entre claves y tras cada oclusión. El objeto responde al contacto salvo otra causa. |
+| Perder o duplicar pelo al girar, encoger al sentarse, cortar un brazo, separar cuello o mano, dejar una herramienta flotando en uso. | Conserva [cabello posterior](#rig-del-cabello-posterior) y [estatura](#estatura-y-edad). Reconstruye desde el último apoyo válido. | Revisa el [rig](#verificación-de-la-morfología) de ambos lados y del objeto entre claves y tras cada oclusión. |
 | Hacer hablar a una figura silenciosa con la voz en off o inventar un presentador. | Conserva el reparto. Dirige la atención al proceso o a una reacción permitida. | Coteja [voz y visibilidad](#voz-y-visibilidad) por hablante y tramo. |
 | Tapar la acción con títulos, subtítulos continuos, barras, instrucciones o preguntas anticipadas. | Anima la escena desde el inicio. Sincroniza el [énfasis](#énfasis-tipográfico-animado) permitido con cada palabra. | Respeta «sin texto» y los originales autorizados. Revisa el [encuadre](#texto-en-pantalla-y-encuadre-limpio) sin casillas vacías. |
 | Tachar una afirmación antes de oír la negación o inventar una cifra para ilustrarla. | Sincroniza la negación con su palabra. Si falta una cantidad, representa únicamente la relación que sí se conoce. | Contrasta sentido, signo, unidad y orden con la frase exacta. |
@@ -1006,8 +1006,8 @@ Si una pose intermedia colapsa, dibuja una pose de paso y ajusta las curvas. Un 
 - **Cabeza y expresión.** Da forma al cráneo, sien, mejilla y mandíbula según el ángulo. Sitúa ojos, nariz, boca y orejas sobre los ejes de la cara. En tres cuartos se estrecha el lado lejano. Separa cabello posterior, coronilla y flequillo. Conserva la expresión al inclinarse, incluso con ojos cerrados. Evita el corte recto que tapa la mirada y el cuello rectangular pegado a la camiseta.
 - **Tronco y brazos.** Orienta pelvis y caja torácica por separado, enlázalas por la cintura y deja que la ropa envuelva hombros, costado y cadera. Une la base del cuello a los hombros con la pendiente del trapecio.
   - Separa el frente de la prenda del costado con la línea de la sisa y pliegues donde se comprime la tela.
-  - Sigue cada brazo desde el hombro por codo, antebrazo y muñeca hasta palma, pulgar y dedos agrupados según el gesto.
-  - Al alcanzar algo, la mirada guía, el hombro avanza, el codo se abre y la mano se orienta al contacto. El brazo lejano conserva una pose aunque se oculte.
+  - Construye ambos lados según la ficha, aun en reposo. Une hombro → brazo → codo → antebrazo → muñeca → palma → pulgar y dedos. Articula la manga sobre esa cadena. No sustituyas la mano por una cápsula. Si la oculta la ropa, comprueba la oclusión.
+  - Al alcanzar, guía con la mirada, adelanta el hombro y orienta la mano. Resuelve el codo hacia su flexión natural con largos fijos. Si no llega, acerca el cuerpo. Conserva la pose del brazo lejano.
 - **Peso al sentarse.** Al sentarse en el suelo, coloca la pelvis sobre el plano de apoyo y marca dónde descansa el peso. Traza por separado cadera, muslo, rodilla, pantorrilla, tobillo y pie de cada lado. Al cruzar las piernas, muestra cuál pasa delante con contorno, escorzo y una sombra localizada. Al inclinar el torso, compensa con la pelvis o la mano de apoyo. Rehaz cualquier pose que se lea como un trapecio sobre dos puntas.
 
 #### Animales
@@ -1468,13 +1468,15 @@ Por ejemplo, un escritorio de vidrio necesita canto, reflejo y soportes visibles
 - **Sin sustitutos geométricos.** Las primitivas de construcción son internas. Integra las piezas hasta que se reconozca el objeto terminado y aplica la [prueba de pertinencia](#geometría-con-una-función-visible) a cualquier forma que se perciba por separado. Nunca uses un cubo, prisma, cilindro o cono como sustituto de dinero, vivienda, personas, tiempo, emociones o cualquier sujeto sin resolver.
   - Evita también engranajes sin mecanismo, balanzas genéricas, pedestales y partículas como respuesta automática. Un bisel, una textura o una palabra encima no vuelven reconocible el objeto. Sustituir un cubo por otra forma arbitraria sigue fallando.
   - Aplica la prueba también a figurantes y objetos que cruzan el primer plano.
-  - Una mano que sujeta necesita continuidad con la muñeca, palma, pulgar opuesto y dedos que cierren sobre el objeto según el estilo.
+  - Cierra pulgar y dedos alrededor del objeto con la palma unida a la muñeca. Alterna las partes que pasan delante y detrás según el agarre.
   - En un vehículo que pasa cerca deben leerse carrocería, cabina, apoyos y sentido de marcha. Las luces del lado oculto respetan la carrocería.
 - **Sin recurso genérico por defecto.** Vincula cada sujeto a un constructor concreto y cada verbo a una animación de ese sujeto. Si falta alguno, registra el identificador y detén solo ese tramo para implementarlo.
   - Antes del primer render, excluye el cubo inicial de la escena de trabajo, las mallas de prueba, las cajas de colisión visibles y las guías de límites. Inspecciona también instancias, colecciones importadas, capas SVG y llamadas de dibujo. Una pieza de construcción que se reconoce como cubo suelto en un despiece o durante una transición también falla.
   - Si falta un modelo, detén la construcción de esa toma con su `scene_id` y el objeto ausente. Nunca cargues una malla por defecto, una escena de reserva ni un bucle que alargue el último plano. Reconstruye el elemento real o muestra un detalle de la misma acción que sí puedas resolver.
   - Si el motor se queda corto, simplifica el fondo o acerca la pieza funcional conservando su volumen y acción. No sustituyas la escena por imágenes.
-- **Acción con efecto real.** Vincula el efecto al componente que lo causa. Al firmar, la punta toca el papel, el trazo crece solo en contacto y permanece en las coordenadas de la hoja al levantar la punta. Al apagar, cambian las luminarias y su iluminación sobre las superficies. Al borrar una entrada, muestra la selección, la desaparición de esa entrada y la actualización de la lista. Usa únicamente el mecanismo que corresponda al guion.
+- **Acción con efecto real.** Al firmar, el trazo crece solo bajo la punta en contacto y queda fijo al papel. Al apagar, cambian luminarias y luz recibida. Al borrar, muestra selección, desaparición de esa entrada y lista actualizada.
+- **Rig del objeto en 2D, 2.5D, MID y 3D.** Separa piezas rígidas, ejes, topes, agarres y superficie activa. Prueba el mecanismo aislado y luego en uso. Al sujetar, vincula cada apoyo de la mano a su pieza sin duplicar transformaciones. Conserva carga y orientación relativa hasta soltar. En MID comparte cámara, profundidad y reloj.
+  - Solo si se corta pelo con tijeras, une cada hoja a su mango opuesto. Ambos conjuntos giran en el mismo tornillo. Los aros se acercan al cerrar sin cruzarse. Pulgar y anular siguen sus aros. Solo se desprende el mechón entre filos al cerrarse, con sonido simultáneo si procede. Para acortar el resto, muestra más cortes o un montaje explícito.
 - **Gráficas con alcance limitado.** Si la frase compara cantidades, una gráfica con escala y unidades claras puede mostrar la relación durante el cálculo. Una acumulación mensual es una sola demostración, aunque haya doce incrementos.
   - En una gráfica de líneas aplica [Líneas y anclajes en movimiento](#líneas-y-anclajes-en-movimiento). Al oír la cifra, el punto, el trazo revelado y la guía deben señalar el mismo dato. Comprueba el cuadro visible de llegada y su posición por separado.
   - Vuelve al lugar, objeto o actividad cuando cambie la frase. Una columna que sigue creciendo no demuestra por sí sola qué se compró, qué se cerró o qué se perdió.
@@ -2345,21 +2347,21 @@ Esta prueba detecta desplazamiento respecto a la huella, incluso si la cámara s
 
 ### Verificación de la morfología
 
-**Control estricto del rig y del movimiento en todas las técnicas.** Revisa por personaje y por lado el cuerpo completo desde su primer cuadro hasta su salida, incluso en segundo plano, entre poses clave y a ambos lados del corte. Parte de su diseño aprobado, su anatomía, su movilidad y la acción que le corresponde. No añadas personajes, pasos o gestos para cumplir la tabla.
+**Control estricto del rig y del movimiento en todas las técnicas.** Antes de dibujar, fija por personaje y lado los ID exigidos por su anatomía, movilidad y acción aprobadas. Incluye piezas del objeto y contactos por fase. Nunca deduzcas la lista de lo renderizado. Revisa cada cuadro de presencia, incluso fondo, intermedios y cortes. No inventes reparto, pasos ni gestos.
 
 | Momento | Qué seguir en la misma cadena de movimiento | Un solo cuadro que bloquea la toma |
 | --- | --- | --- |
 | Postura y preparación | Contrasta cráneo, cara, mandíbula, cuello, hombros, columna, pelvis y [estatura](#estatura-y-edad) en local. Luego revisa proyección, giro, mirada, boca al hablar y [melena](#rig-del-cabello-posterior). | Cuello estirado, cara deslizante, articulación separada, compresión al sentarse o salto de silueta sin causa física. Distingue escorzo de deformación. |
 | Impulso y apoyo | Sigue el traslado del peso por pelvis, cadera, rodilla, tobillo y pie. Revisa apoyo, despegue, oscilación, llegada y frenado en el suelo de la escena. Incluye ruedas, bastón u otros apoyos si corresponden. | Pie plantado que patina, rodilla que se invierte, cuerpo que salta de posición, apoyo que atraviesa el suelo o cambio de peso sin causa. |
-| Acción, contacto y respuesta | Sigue hombro, codo, muñeca, dedos y objeto. Ancla por separado el gesto al verbo, el contacto al encuentro real y la reacción a su causa. Comprueba el agarre, la transferencia de carga y la liberación. | Mano que atraviesa, objeto que se mueve antes del contacto sin otra fuerza, dedos que cambian de lado o respuesta que delata la siguiente frase. |
+| Acción, contacto y respuesta | Ancla el gesto al verbo, el agarre al encuentro, el efecto a la pieza activa y la descarga a la liberación. | Mano ausente o atravesada, dedos de lado equivocado, pivote suelto, objeto que se adelanta sin otra fuerza o reacción que anticipa la frase. |
 | Asentamiento, oclusión y corte | Revisa aceleración, trayectoria y frenado a velocidad normal y cuadro a cuadro. Contrasta el último estado visible, la pose oculta en el rig y la reaparición. Mantén mano, apoyo, dirección, escala y fase en un corte continuo. | Tirón accidental, extremidad duplicada, reinicio de un gesto, cambio de mano sin transferencia o corte que esconde el paso solicitado. |
 
-**Evidencia en ambos pases.** Registra personaje, lado, articulación, fase, hito de voz o señal muda, índice y evidencia del apoyo o contacto. Aplica [pasos y cortes](#auditoría-de-pasos-y-cortes) y las pruebas de unión, apoyo y visibilidad que correspondan. Un defecto confirmado es `FAIL`. Una parte exigida que no se pudo verificar queda `PENDIENTE`. Para corregir, vuelve a la última pose válida, reconstruye la trayectoria hasta el siguiente apoyo estable y revisa sus dos empalmes. Si caminar es opcional y distrae, conserva la postura y enlaza las escenas por la acción en curso.
+**Ambos pases.** Registra ID, lado, articulación, fase, señal hablada o muda, cuadro y prueba de apoyo o contacto. Aplica [pasos y cortes](#auditoría-de-pasos-y-cortes), unión, apoyo y visibilidad. Un fallo confirmado es `FAIL`. Sin evidencia queda `PENDIENTE`. Reconstruye desde la última pose válida hasta el próximo apoyo y revisa ambos empalmes. Si caminar es opcional y distrae, enlaza por acción sin desplazar al personaje.
 
-En los planos con personajes en 2.5D y MID integra esta revisión en `qa_timing_full` y en los controles 24 y 25. Para humanos incluye también los controles anatómicos 5–9, 17 y 19–23 según la vista y la pose. Aplica sus medidas al modelo de referencia. Compara la proyección de sus puntos con la pose final. En animales usa las proporciones y articulaciones de su especie y diseño.
+Integra la prueba en `qa_timing_full` y controles 24 y 25. En humanos aplica 5–9, 17 y 19–23 según pose y vista. Mide en el modelo y compara la proyección final. En animales respeta especie y diseño.
 
 1. **Unión y forma.** Comprueba cada unión por separado en todos los cuadros del personaje, antes de la oclusión externa. Por ejemplo, revisa cada oreja contra su propio lado del cráneo y cada manga contra su hombro. La raíz mantiene el contacto. En cada sección de una oreja comprueba que los bordes conserven su orden y un ancho positivo en el espacio local hasta el remate. Revisa también las poses intermedias entre las claves. Rechaza cruces del contorno, estrechamientos accidentales y piezas interiores que sobresalgan, incluso durante un solo cuadro.
-2. **Proyección y contacto.** Aplica `verifica_capa_3d` de «QA visual cuadro a cuadro» a cada parte decisiva según su ID, también al lado lejano. Si desaparece, verifica en el pase aislado que sigue unida y que una superficie más cercana o el encuadre explican la pérdida. Sigue la mano, la zona que toca y la reacción desde antes del contacto hasta la separación o el corte. Revisa que la sombra del piso no se pinte sobre los cuerpos.
+2. **Proyección y contacto.** Usa `verifica_capa_3d` por ID, también del lado lejano. Exige la pieza unida en el pase aislado y prueba por profundidad o borde cada pérdida visible. Una mesa puede tapar la mano. Un antebrazo que termina al aire falla. Sigue mano, zona y reacción desde antes de tocar hasta separación o corte. Evita sombras de suelo sobre cuerpos.
 3. **Lectura del volumen.** En una copia de prueba, fija la cámara y retira texto, efectos y fondo. Examina la silueta y luego las masas con su iluminación. En un giro o alcance deben cambiar el contorno, el escorzo y los solapes que corresponden al gesto. Falla una figura plana que solo se traslada, gira entera o cambia de brillo. Para una pausa intencional verifica la pose y su profundidad sin exigir movimiento extra. Restituye el entorno y confirma a tamaño de teléfono que se entiende quién sostiene el peso y qué parte se mueve.
 
 Usa esta prueba o una equivalente por unión continua en las capas dibujadas.
@@ -2387,9 +2389,9 @@ def verifica_union_25d(n, parte, padre, pieza, base, interior=None, anchos=None)
             raise ValueError(f"Revisar bordes de {parte} en el cuadro {n}")
 ```
 
-Una unión válida puede tener una silueta incorrecta. Comprueba siempre las tres etapas. Registra cada fallo en `incidencias` de la lectura del plano con ID, lado, cuadro y causa observada para que `verifica_composicion` bloquee la entrega. Corrige la geometría o la pose de paso y revisa de nuevo todo el gesto y los empalmes. Si solo dispones del MP4, informa de lo visible sin dar por medidos los anclajes internos.
+Exige las tres etapas. Registra en `incidencias` de la lectura del plano cada ID, lado, cuadro y causa para bloquear `verifica_composicion`. Corrige geometría o pose y repasa gesto y empalmes. Con solo el MP4 informa de lo visible sin dar por medidos anclajes internos.
 
-**Escala y cabello en ambos pases.** Por personaje, guarda en `base` los largos por ID de hueso y de arco de cada mechón guía. Mídelos en `vistos[cuadro]` tras aplicar escala y pose, antes de proyectar, incluso bajo oclusión. Suma tramos entre nodos, evitando medir la recta entre extremos. Fija `tol` absoluta según la precisión del rig, menor que la variación que quieres detectar. Contrasta también las máscaras con `verifica_capa_3d`.
+**Escala, cabello y contacto en ambos pases.** En `base` fija largos por ID de hueso y arco de mechón guía. En `vistos[cuadro]` suma tramos entre nodos tras posar y escalar, antes de proyectar, aun bajo oclusión. Revisa máscaras con `verifica_capa_3d`. Por cuadro de unión o agarre pasa a `verifica_enlaces_rig` los ID exigidos por la ficha y dos puntos medidos por enlace, uno en cada pieza. Prueba en espacio común y repite en pantalla. Fija `tol` absoluta por espacio menor que el error buscado.
 
 ```python
 def verifica_escala_rig(inicio, fin, base, vistos, tol):
@@ -2406,6 +2408,16 @@ def verifica_escala_rig(inicio, fin, base, vistos, tol):
             if not (0 < ref and 0 < x and abs(x - ref) <= tol):
                 raise ValueError(f"Cuadro {f}: largo incorrecto en {k}")
     return fin - inicio
+
+def verifica_enlaces_rig(f, exigidos, pares, tol):
+    import numpy as np
+    if (not pares or len(exigidos) != len(pares)
+            or set(exigidos) != pares.keys() or not 0 <= tol < np.inf):
+        raise ValueError(f"Revisar enlaces en {f}")
+    for k, puntos in pares.items():
+        p = np.asarray(puntos, float)
+        if p.shape not in ((2, 2), (2, 3)) or not np.linalg.norm(p[0]-p[1]) <= tol:
+            raise ValueError(f"Separación en {k}, cuadro {f}")
 ```
 
 ### Verificación de la composición
@@ -3317,7 +3329,7 @@ Extrae un cuadro representativo por plano. Reproduce además la previsualizació
 
 ### QA extra y revisión total de paridad objeto-voz
 
-**Compuerta obligatoria previa al render final y parte de la revisión total.** Esta auditoría **se añade** sin debilitar ni sustituir ninguno de los controles existentes: permanecen plenamente activos y bloqueantes el QA de timing ([Deriva entre voz e imagen](#deriva-entre-voz-e-imagen) y [Comprobación del reloj de todas las técnicas](#comprobación-del-reloj-de-todas-las-técnicas)), el QA de imagen ([QA visual cuadro a cuadro](#qa-visual-cuadro-a-cuadro), [Prueba de borde](#prueba-de-borde-para-diagnosticar-pérdida-de-nitidez) y [Verificación de bordes 2.5D volumétricos](#verificación-de-bordes-25d-volumétricos)) y el **QA de morfología y rig completo de todo el cuerpo** ([Verificación de la morfología](#verificación-de-la-morfología), cuello, articulaciones, manos, rodillas, pies y apoyos cuando existan cuerpos animados).
+**Antes del render y en la revisión total**, esta auditoría se suma a los controles bloqueantes de [deriva](#deriva-entre-voz-e-imagen), [reloj](#comprobación-del-reloj-de-todas-las-técnicas), [imagen](#qa-visual-cuadro-a-cuadro), [nitidez](#prueba-de-borde-para-diagnosticar-pérdida-de-nitidez), [bordes 2.5D](#verificación-de-bordes-25d-volumétricos) y [morfología y rig completo](#verificación-de-la-morfología), desde el cuello hasta manos, rodillas, pies y apoyos.
 
 #### Qué verifica esta revisión total
 
@@ -3328,7 +3340,7 @@ Recorre **el 100% de las escenas del montaje**, frase por frase contra `master_v
 | `scene_id` e intervalo TTS | Cubre todo `[0, TOTAL_FRAMES)` sin huecos ni tramos omitidos. | Tramo hablado sin auditar o con escena congelada > `2,0 s` mientras el TTS introduce ideas nuevas. |
 | Paridad objeto-voz | Todo objeto, acción, lugar, cifra o personaje mencionado por el TTS aparece realmente en pantalla con animación legible al ser pronunciado, con cero adelanto para cada novedad y hasta dos cuadros de margen técnico dentro de su intervención. | El TTS nombra un elemento o acción que no aparece, llega tarde, ya estaba estático sin revelación o se sustituyó por un recurso genérico. |
 | [Continuidad por escena](#cuadro-de-timing-por-escena) y [geometría pertinente](#geometría-con-una-función-visible) | Se reconoce cada objeto al entrar, actúa con su ancla, conserva el estado entre planos y sale o permanece por una razón concreta. | Un cubo, aro o forma flotante rellena la toma, un objeto queda sin acción al retomarse la voz o el siguiente escenario revela el desenlace antes de tiempo. |
-| Rig y acción en ambos pases | El cuerpo conserva identidad, proporciones, uniones y apoyos. La acción sigue su causa y cada reacción llega a su tiempo. | Una pose intermedia rota, contacto imposible, patinaje, gesto anticipado o reinicio sin motivo, aunque dure un solo cuadro. |
+| Rig y acción en ambos pases | Cuerpo, mano y objeto conservan identidad, proporción, uniones y apoyos. Cada reacción sigue su causa a tiempo. | Basta un cuadro con pieza ausente, pose rota, contacto imposible, patinaje, adelanto o reinicio injustificado. |
 | Reentrada dinámica y SFX | Cuando un elemento reaparece en otro escenario, entra dinámicamente (con difuminado de transición limpio y/o SFX sincronizado si el audio de efectos está activo). | Aparición en seco sin transición, reciclaje de toma idéntica o ausencia de respuesta audiovisual en el cambio de escenario. |
 | Limpieza de texto | La paridad se cumple con objetos, acciones, personajes, entornos o efectos; el texto en pantalla respeta estrictamente [Texto en pantalla y encuadre limpio](#texto-en-pantalla-y-encuadre-limpio) y [Énfasis tipográfico animado](#énfasis-tipográfico-animado). | Se intentó cubrir una falta de objetos o animaciones metiendo letras, frases, listas o rótulos extra en pantalla. |
 | Integridad de rig e imagen | En escenas con personajes animados, el rig completo del cuerpo mantiene uniones, pies, manos, cuello y proporciones intactas durante las animaciones extra. | Al aumentar animaciones se desconecta una extremidad, patina un pie, se pierde nitidez o se rompe un borde 2.5D. |
@@ -3408,7 +3420,7 @@ Al llegar al cierre del **MP4 final decodificado**, amplía la inspección del e
 | Punto crítico | Evidencia para aprobar el cierre |
 | --- | --- |
 | Cara, voz y mirada | Rostro, mandíbula, ojos, orejas y raíces siguen el cráneo. Las puntas conservan su inercia. La boca sigue al hablante hasta el último fonema. Quien escucha conserva su actuación. |
-| Manos, cuerpo y apoyo | Muñeca, dedos, mangas y articulaciones mantienen la anatomía de la ficha. Al agarrar, soltar o despedirse, el objeto conserva tamaño y contacto. Pies y sombras se apoyan en el mismo suelo. |
+| Manos, cuerpo y apoyo | Verifica ambas cadenas hasta los dedos, mangas y articulaciones según la ficha. El objeto mantiene escala, ejes y agarre hasta soltarse. Sigue su trayectoria libre después. Pies y sombras comparten suelo. |
 | Giro, emergencia o cambio de cámara | La malla mantiene volumen y orientación. La oclusión explica cada desaparición. Revisa el cruce del borde y el asentamiento en busca de caras duplicadas, vibración, desenfoque, recortes y saltos de escala. |
 | Últimas sílabas y último gesto | La mezcla conserva consonantes finales, pausas, colas y silencios previstos. El último impacto coincide con su ancla, la reacción se entiende y los rótulos terminan de leerse. |
 | Último cuadro y unión | Comprueba el último cambio de pose y el cuadro `N−1` por separado. Si existe bucle, contrasta además `N−1 → 0 → 1` cuando haya suficientes cuadros. Mantén dirección, velocidad, luz, objetos, continuidad verbal y ausencia de clics o cuadros extra. |
