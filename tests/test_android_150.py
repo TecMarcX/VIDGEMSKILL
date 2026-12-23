@@ -8,10 +8,10 @@ import unittest
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-APK = ROOT / "VIDGEM-PRO-1.8.2.apk"
+APK = ROOT / "VIDGEM-PRO-1.5.0.apk"
 
 
-class Android182(unittest.TestCase):
+class Android150(unittest.TestCase):
     def setUp(self):
         self.apk = zipfile.ZipFile(APK)
         self.addCleanup(self.apk.close)
@@ -23,10 +23,12 @@ class Android182(unittest.TestCase):
         for path in sorted(paths):
             self.assertFalse(path.lower().endswith((".zip", ".p12", ".jks", ".pem", ".keystore",
                                                     "contrasena.txt", ".smali", ".java", ".jsx")), path)
-            if path not in ("classes.dex", "AndroidManifest.xml", "assets/motion/intro.webp") and not path.startswith("META-INF/"):
+            if path not in ("classes.dex", "classes2.dex", "AndroidManifest.xml",
+                            "res/layout/browser_toolbar.xml", "assets/VIDGEMSKILL.md",
+                            "assets/i18n.json") and not path.startswith("META-INF/"):
                 manifest.update(path.encode() + b"\0" + hashlib.sha256(self.apk.read(path)).digest())
         self.assertEqual(manifest.hexdigest(),
-                         "5dbd6ce66e10a890b7a2059434e5b6a4e06fc64f97da91688be5cdf180807727")
+                         "4fb91f6e8be0629dac2742ca684762618c367e50cd26a0904a83e734960433ef")
 
     def test_neutral_default_theme_colors(self):
         code = self.apk.read("classes.dex")

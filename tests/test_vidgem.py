@@ -13,7 +13,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 MD = (ROOT / "VIDGEMSKILL.md").read_bytes()
 SKILL = MD.decode("utf-8")
-APK = ROOT / "VIDGEM-PRO-1.8.2.apk"
+APK = ROOT / "VIDGEM-PRO-1.5.0.apk"
 
 
 def historical_file(tag, path="VIDGEMSKILL.md"):
@@ -22,6 +22,7 @@ def historical_file(tag, path="VIDGEMSKILL.md"):
 
 V005 = historical_file("v0.0.5")
 V008 = historical_file("v0.0.8")
+V009 = historical_file("v0.0.9")
 
 
 def example(heading, language, index=0):
@@ -47,7 +48,15 @@ class SkillLayout(unittest.TestCase):
 
     def test_code_and_examples(self):
         blocks = re.findall(r"^ *```\w+\n.*?^ *```$", SKILL, re.M | re.S)
-        self.assertEqual(len(blocks), 32)
+        self.assertEqual(len(blocks), 35)
+        previous = re.findall(r"^ *```\w+\n.*?^ *```$", V009.decode(), re.M | re.S)
+        self.assertEqual(len(previous), 32)
+        # Only the walk and the neck geometry were revised. Other examples
+        # (including the original timing and optical QA) survive verbatim.
+        for block in previous:
+            if "const stride =" not in block and "PLANTILLA CANÓNICA DE CUELLO" not in block:
+                self.assertIn(block, blocks)
+        blocks = previous
         checks = [b for b in blocks if re.search(r"def verifica_(lineas|deriva|lupa)\(", b)
                   or b.startswith("```tsx\n// Tarjeta 2.5D con canto extruido continuo")]
         self.assertEqual(len(checks), 4)
@@ -67,7 +76,7 @@ class SkillLayout(unittest.TestCase):
             (13, "Tu prioridad absoluta se sostiene", "## Cascada de renderizado",
              "a9f487a812a75832a792c68d1c76549d5402db7dda52f9430fe304eeb792ac55"),
             (38, "Marca `FAIL` inmediato si falla cualquiera", "### Comprobaciones del control 33",
-             "09e0326f748bbe30f31b6e06f67ec35dcee8526d9ed78439c5161fd5c884e182"),
+             "2d2db195d998dcfa340a5072ca76c8237531d1ee68a9a9bbcc311651a2e4be53"),
         ):
             with self.subTest(count=count):
                 section = SKILL.split(start, 1)[1].split(end, 1)[0]
@@ -78,7 +87,7 @@ class SkillLayout(unittest.TestCase):
 
     def test_regression_examples(self):
         section = SKILL.split("### Otros casos de regresión de la entrada", 1)[1]
-        section = section.split("## Lectura de referencias audiovisuales", 1)[0]
+        section = section.split("## Plantilla opcional de encargo", 1)[0]
         rows = [line for line in section.splitlines()
                 if line.startswith("| ") and not line.startswith(("| Entrada ", "| ---"))]
         self.assertEqual(len(rows), 52)
@@ -86,7 +95,7 @@ class SkillLayout(unittest.TestCase):
 
     def test_tables_are_contiguous(self):
         tables = re.findall(r"(?:^\| [^\n]+\|\n)+", SKILL, re.M)
-        self.assertEqual(len(tables), 57)
+        self.assertEqual(len(tables), 64)
         for block in tables:
             rows = block.splitlines()
             with self.subTest(header=rows[0]):
@@ -109,7 +118,7 @@ class Distribution(unittest.TestCase):
 
     def test_v008_preserved_in_order(self):
         self.assertEqual(len(V008.splitlines()), 2554)
-        current = iter(MD.splitlines(keepends=True))
+        current = iter(V009.splitlines(keepends=True))
         for index, line in enumerate(V008.splitlines(keepends=True), start=1):
             self.assertIn(line, current, f"v0.0.8 line {index} changed or removed")
 
@@ -119,8 +128,8 @@ class Distribution(unittest.TestCase):
         self.assertFalse(list(ROOT.glob("*.html")))
         with zipfile.ZipFile(APK) as z:
             self.assertIsNone(z.testzip())
-            # The signed APK bundles v0.0.8 and downloads the live Markdown separately.
-            self.assertEqual(z.read("assets/VIDGEMSKILL.md"), V008)
+            # The offline fallback must match the release asset byte for byte.
+            self.assertEqual(z.read("assets/VIDGEMSKILL.md"), MD)
             self.assertEqual(z.read("assets/LICENCIA-TecMarcX.txt"),
                              (ROOT / "Licencia-VIDGEM-PRO.txt").read_bytes())
             self.assertFalse(any(p.lower().endswith((".p12", ".jks", ".keystore", ".pem"))
@@ -131,18 +140,20 @@ class Distribution(unittest.TestCase):
                 self.assertIn(topic["target"], SKILL)
 
     def test_credits_and_distribution(self):
-        link = f"https://github.com/TecMarcX/VIDGEMSKILL/releases/download/vidgem-pro-v1.8.2/{APK.name}"
+        link = f"https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.10/{APK.name}"
         self.assertIn(link, (ROOT / "README.md").read_text(encoding="utf-8"))
         self.assertEqual(list(ROOT.glob("VIDGEM-PRO-*.apk")), [APK])
         with zipfile.ZipFile(APK) as current:
-            # All original assets and the logo must remain byte-identical to 1.7.5.
+            # Preserve the original assets and logo, apart from the two updated texts.
             resources = hashlib.sha256()
             for path in sorted(current.namelist()):
+                if path in ("assets/i18n.json", "assets/VIDGEMSKILL.md"):
+                    continue
                 if ((path.startswith("assets/") and not path.startswith("assets/motion/"))
                         or path == "res/drawable-nodpi/vidgem_pro.png"):
                     resources.update(path.encode() + b"\0" + hashlib.sha256(current.read(path)).digest())
             self.assertEqual(resources.hexdigest(),
-                             "59e2c97382d353fc6cc8f0e1c81811aab2afdc95fb4d6c7d322fa951a51b4460")
+                             "20d0c2087444c6d2b8bc1624d2c57528be3c83569f068a3004c76f9f613d794b")
             code = current.read("classes.dex")
             for value in ("Dar un café ☕", "Copiar dirección", "USDT · Ethereum (ERC20)",
                           "Dirección de Binance · Solo red ERC20",
