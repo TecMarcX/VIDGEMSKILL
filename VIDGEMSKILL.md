@@ -55,12 +55,12 @@ description: "Dirige, anima, renderiza y verifica videos verticales en 2D y 2.5D
 | Deducir un mapamundi de «global», o calles, avenidas y autos 3D de «tráfico web». | Sigue el dato en el sistema. Reserva los mapas para la geografía pertinente y los vehículos para recorridos que los requieren. | Valida [cada modelo](#selección-de-modelos-por-necesidad) por separado. Una calle autorizada no autoriza un auto. |
 | Ampliar «sofren», otra fila o una aparición distinta de «esquizofrenia». | Mide la palabra completa antes de entrar. Ajusta radio y encuadre desde el primer sonido. Sigue la misma tinta del soporte. | Coteja [voz, original y lupa](#qa-inmediato-de-voz-original-y-lupa) en todos los cuadros de lectura. |
 | Mover a alguien a tirones para cambiar de lugar o cortar justo el paso que se pidió ver. | Si basta el cambio de escena, enlaza por mirada o acción. Si el paso importa, anima carga, despegue, contacto y frenado. | Sigue [huella, pelvis y pie](#auditoría-de-pasos-y-cortes) a ambos lados del corte. |
-| Alargar el cuello sin motivo, separar la mano de la muñeca o mover un objeto antes del agarre sin causa. | Reconstruye la pose desde el último apoyo válido. Conserva proporciones y encadena la respuesta al contacto. | Revisa el [rig completo](#verificación-de-la-morfología) entre claves y tras cada oclusión. |
+| Perder o duplicar pelo al girar, comprimir el cuerpo al sentarse o desconectar mano o cuello. | Conserva el [cabello posterior](#rig-del-cabello-posterior) y la [estatura](#estatura-y-edad). Reconstruye desde el último apoyo válido. | Revisa el [rig](#verificación-de-la-morfología) entre claves y tras cada oclusión. El objeto responde al contacto salvo otra causa. |
 | Hacer hablar a una figura silenciosa con la voz en off o inventar un presentador. | Conserva el reparto. Dirige la atención al proceso o a una reacción permitida. | Coteja [voz y visibilidad](#voz-y-visibilidad) por hablante y tramo. |
-| Tapar una acción ausente con un título, subtítulos continuos, barras o instrucciones de producción. | Muestra la acción. Respeta «sin texto» y conserva solo el material autorizado. | Revisa el [encuadre completo](#texto-en-pantalla-y-encuadre-limpio), incluidos los bordes. |
+| Tapar la acción con títulos, subtítulos continuos, barras, instrucciones o preguntas anticipadas. | Anima la escena desde el inicio. Sincroniza el [énfasis](#énfasis-tipográfico-animado) permitido con cada palabra. | Respeta «sin texto» y los originales autorizados. Revisa el [encuadre](#texto-en-pantalla-y-encuadre-limpio) sin casillas vacías. |
 | Tachar una afirmación antes de oír la negación o inventar una cifra para ilustrarla. | Sincroniza la negación con su palabra. Si falta una cantidad, representa únicamente la relación que sí se conoce. | Contrasta sentido, signo, unidad y orden con la frase exacta. |
 | Extender «solo la botella en 3D» al fondo, las manos o la escena siguiente. | Aplica el cambio únicamente a la botella y conserva el resto aprobado. | Compara [alcance y exclusiones](#alcance-visual-de-la-pieza-y-sus-correcciones) por capa y tramo. |
-| Añadir música en «solo voz» o efectos en «sin audio». | En «solo voz» deja solo la voz. En «sin audio» conserva el silencio. En «sin música» mantén las demás capas permitidas. | Escucha la [mezcla](#decisión-musical) de principio a fin, incluidas las colas de efectos. |
+| Repetir el mismo efecto en gestos distintos o añadir sonidos excluidos. | Varía el [sonido por causa](#refuerzo-de-efectos-sonoros-y-transiciones-con-difuminado). «Solo voz» deja solo voz, «sin audio» exige silencio y «sin música» conserva las demás capas permitidas. | Escucha la [mezcla](#decisión-musical) completa y sus colas. |
 | Dar por bueno un fallo porque la segunda aparición coincide o porque un pase salió limpio. | Corrige el primer defecto, conserva lo aprobado y reinicia los dos pases sobre la nueva exportación. | Exige [dos informes independientes](#comprobación-de-la-cobertura-de-la-última-exportación) del mismo archivo, sin discrepancias ni pendientes. |
 
 **Ejemplo de decisión combinada.** Ante «el filtro retiene las partículas, más movimiento, sin texto y sin 3D», sigue el flujo por capas, detén las partículas en la malla al oír «retiene» y deja avanzar el líquido. Silencia la reproducción. Comprueba que se ve qué queda en la malla y qué la atraviesa sin necesidad de rótulos. Ningún ejemplo autoriza a insertar ese filtro en otro tema.
@@ -828,9 +828,9 @@ Siempre que en el video aparezcan personas (en Modo C, en Modo B o como actores 
 
 ### Modelos de cuello y silueta
 
-**Uso del cuadro.** Elige una variante solo si hay una figura humana que diseñar. Son propuestas de estilización para adultos. Ante una persona concreta, conserva su anatomía, vestuario, edad, diversidad corporal y rasgos aprobados. Estos valores no son mediciones clínicas ni sirven para inferir la identidad de alguien. Aplica las siete dimensiones del rostro al diseño elegido con la misma precaución.
+**Uso del cuadro.** Estas variantes ilustran adultos. En figuras reales conserva edad, anatomía, diversidad corporal, ropa y rasgos aprobados. Aplica la misma cautela a las siete dimensiones faciales. Estas medidas de diseño carecen de valor clínico o identificativo.
 
-Define `H` como la altura local del cráneo desde coronilla hasta mentón, sin contar el pelo. En una vista neutra, con la cabeza nivelada, mide la parte libre del cuello entre la cara inferior de la mandíbula y la unión anatómica con los hombros. El hueco del escote y la clavícula no suman altura al cuello. Fija los puntos antes de proyectar. No estires el cuello para despejar el pelo ni para acomodar la boca al hablar.
+`H` mide de coronilla a mentón sin pelo. En pose neutra y cabeza nivelada, mide antes de proyectar el cuello libre desde debajo de la mandíbula hasta su unión con los hombros, excluyendo escote y clavícula. No lo estires para despejar pelo o boca.
 
 | Variante de ejemplo | Contorno y altura libre de partida | Qué revisar de frente, a tres cuartos y de perfil |
 | --- | --- | --- |
@@ -838,15 +838,15 @@ Define `H` como la altura local del cráneo desde coronilla hasta mentón, sin c
 | Masculina de líneas firmes | Arranca en `0.19 H`. Ajusta entre `0.17 H` y `0.22 H`. Da más anchura y una transición firme al trapecio, sin extremos cuadrados. | Puede leerse una prominencia laríngea discreta de perfil si corresponde al modelo. Intégrala en el contorno y la luz. Evita una bola pegada o un pico que sube y baja con cada sílaba. |
 | Modelo propio o referencia autorizada | Toma medidas de su pose neutra y conserva las diferencias reales. Si usa cuello alto, pelo cruzado, pañuelo o una pose recogida, modela primero y resuelve después la oclusión. | Todas las personas tienen cartílago tiroides y su prominencia visible varía. Ni su presencia ni su ausencia determinan el género. No fuerces piel visible a través de una prenda ni sustituyas los rasgos originales. |
 
-**Control del movimiento.** Guarda mentón, base cervical, clavículas, hombros, caja torácica y pelvis en las coordenadas del modelo. Al girar, inclinar la cabeza, respirar o caminar, rota alrededor de la inserción en el cráneo y distribuye el gesto hasta el tórax. Conserva la longitud del esqueleto y el ancho de la unión. La altura visible puede acortarse por perspectiva. No compenses el escorzo alargando el cuello. Contrasta la silueta sin pelo ni ropa en el pase técnico y la oclusión vestida en el plano final. Si aparece un hueco, arregla la unión. Si solo cambia la proyección, conserva el modelo.
+**Control del movimiento.** Guarda mentón, base cervical, clavículas, hombros, tórax y pelvis en espacio local. Al girar, inclinarse, respirar o caminar, pivota en la inserción craneal y reparte el gesto hasta el tórax. Conserva largos y ancho de unión. Compara silueta sin pelo ni ropa y oclusión vestida. Repara huecos, respeta el escorzo sin alargar el cuello.
 
-En la plantilla SVG que sigue, el origen vertical coincide con la base del cuello. La piel se prolonga por detrás de la barbilla y de la prenda para evitar costuras. Mide solo la franja expuesta. En 3D conserva las mismas referencias anatómicas y resuelve la visibilidad con profundidad real.
+En el SVG, `y=0` coincide con la base cervical. Solapa piel tras barbilla y ropa para evitar costuras. Mide solo la franja expuesta. En 3D usa las mismas referencias y profundidad real.
 
 ### Arquitectura del cuello y clavícula de piel (`Z-LAYER NECK & COLLARBONE POP`)
 
 - **PROHIBIDO** que entre el mentón (`chinY`) y el borde superior de la prenda (`collarY`) se vea una franja marrón o negra de cabello tapando la piel del cuello, o que los mechones laterales se cierren bajo la barbilla como capucha.
 - **ORDEN DE LAS 7 CAPAS Z DE `<CharacterRig />` EN LA VISTA FRONTAL DE REFERENCIA.** En 2.5D y MID subdivide las que se cruzan y ordena cada región por profundidad real de la pose. Respeta la unión del cuello con la mandíbula y la clavícula.
-  1. **`Z-Layer 1 — BackHair` (Fondo absoluto del personaje):** cae estrictamente por detrás de los hombros y por detrás del cuello, recibiendo encima una sombra suave proyectada (`rgba(0,0,0,0.22)`) que despega la piel del cuello del pelo oscuro trasero.
+  1. **`Z-Layer 1 — BackHair`.** De frente, detrás de hombros y cuello. La sombra suave proyectada (`rgba(0,0,0,0.22)`) separa piel y pelo oscuro. Al girar manda la profundidad local.
   2. **`Z-Layer 2 — FarArm` (Brazo lejano cuando está en `3/4`).**
   3. **`Z-Layer 3 — Torso + Escote Diferenciado con Piel de Clavícula` (`CollarboneSkinPatch`):**
      - **En personajes femeninos:** escote abierto elegante (`scoop-neck` curvo amplio, cuello barco suave o cuello en `V` delicado) cuyo interior superior (`ancho = 0.44 * H`, `profundidad = 0.17 * H`) se rellena con el mismo `skinBaseColor` exacto de la cara y el cuello, con ribete de tela abajo y dos trazos curvos sutiles de clavícula (`stroke={darken(skinBaseColor, 0.15)}`, `strokeWidth={1.6}`).
@@ -876,6 +876,18 @@ En la plantilla SVG que sigue, el origen vertical coincide con la base del cuell
 />
 ```
 
+### Rig del cabello posterior
+
+**Si el peinado lo requiere, en especial en melenas largas.** Fija coronilla y raíces al cráneo. Une la nuca sin huecos. Da a cada mechón un ID persistente y una cadena raíz–medio–punta. Fija largo de arco, grosor y volumen de referencia. Al girar o frenar, arrastra medios y puntas con inercia, gravedad y amortiguación. Mantén el estado entre cortes continuos. En cada paso fija la raíz, integra las puntas con el tiempo real, restituye las distancias entre nodos y resuelve contactos sin estirar las hebras. Precalcula la simulación a paso fijo y consulta por cuadro global. Un salto de cámara o lote no reinicia la melena.
+
+| Técnica | Giro de frente a perfil y espalda |
+| --- | --- |
+| 2.5D | Deforma las mismas curvas y máscaras por tramo. `BackHairFullCrown` completa la vista trasera de `BackHair` sin duplicarla. Al mirar desde atrás, la melena cubre la espalda donde corresponde. El corredor de `FrontHair` bajo el mentón es frontal. |
+| MID | Proyecta las raíces con la cámara del cuerpo. Divide los mechones al cruzar hombros y compara profundidades en cada zona. Evita transformar dos veces. |
+| 3D | Fija las raíces al cráneo y guía los mechones con huesos o curvas. Resuelve colisiones con cuello, hombros, espalda y respaldo. Conserva la malla al cambiar de vista. |
+
+**QA 5 y 17.** En cada cuadro compara por ID el pase aislado y la imagen final. Acepta el acortamiento proyectado y la oclusión demostrable. Rechaza calvas súbitas, mechones que nacen, desaparecen, atraviesan el asiento o reaparecen con otra longitud. Comprueba también el giro inverso si lo hay.
+
 ### Dimorfismo facial 2D (`FEMININE` y `MASCULINE`, cero caras clonadas)
 
 Para las dos variantes ilustradas, diseña las **7 dimensiones anatómicas** como un conjunto. Los detalles de estilismo son propios del ejemplo. Prioriza los rasgos reales del sujeto y conserva la silueta reconocible sin maquillaje, accesorios ni pelo.
@@ -894,6 +906,10 @@ Para las dos variantes ilustradas, diseña las **7 dimensiones anatómicas** com
 
 ## Posturas naturales, pies permanentes y paridad espacial
 
+### Estatura y edad
+
+Fija por ID la estatura de pie y sin calzado, de la planta a la coronilla sin pelo. Compara al mismo nivel y profundidad. Sin pistas de edad, diseña adultos de unos 20 años. Sin tallas dadas, introduce diferencias mínimas. Por ejemplo, el hombre puede medir `1,0003 ×` la estatura de la mujer (+0,03 %). Conserva la precisión subpíxel. Prevalecen el encargo y la referencia. En niños usa una estatura menor acorde con la edad y ajusta cabeza, tronco, extremidades y alcance a su etapa de crecimiento. Sustituye las proporciones adultas del torso (pilar 9 y control 19) por las del modelo infantil.
+
 **Continuidad de las piernas y los apoyos.** Evita asimetrías involuntarias. Respeta una marcha asimétrica o una postura específica cuando formen parte de la persona o del encargo.
 
 1. **Pies y Calzado Permanentes (`NEVER HIDE SHOES IN SVG`) + Cero Piernas Cortadas en el Vacío:**
@@ -904,7 +920,8 @@ Para las dos variantes ilustradas, diseña las **7 dimensiones anatómicas** com
    Para la trayectoria de cada suela usa el ejemplo de [auditoría de pasos y cortes](#auditoría-de-pasos-y-cortes). La fase de vuelo nunca mueve el ancla del pie contrario.
 
 2. **Postura Sentada Real con Regazo (`Seated Lap Geometry`) y Manos Apoyadas:**
-   - En el asiento con respaldo, conserva la pelvis en `LOCAL_SEAT_Y + 6` y el respaldo visible detrás. Construye el regazo de referencia (`0.34 * H`) con ambos muslos en escorzo y rodillas sin parches grises. Apoya las manos en los muslos, escritorio, teclado o brazo del asiento cuando estén en reposo. Para una postura en el suelo usa el apoyo real de la pose descrita en «Morfología y volumen de personajes en 2.5D y MID». Teléfono junto a la oreja durante llamadas y guardado al terminar.
+   - Con respaldo visible detrás, apoya la pelvis en `LOCAL_SEAT_Y + 6` en el modelo de referencia. Regazo `0.34 * H`, muslos en escorzo, rodillas sin parches grises. En reposo apoya las manos en muslos, mesa, teclado o reposabrazos. En el suelo sigue «Morfología y volumen de personajes en 2.5D y MID». Móvil a la oreja y guardado al colgar.
+   - Al sentarse, baja la pelvis flexionando caderas, rodillas y tobillos. Invierte el gesto al levantarse. Mantén escala y longitudes locales. Ajusta asiento o reposapiés a la talla si el diseño lo permite. La cabeza baja por la flexión de las piernas. Conserva la distancia anatómica de pelvis a hombros. Reencuadra con la cámara sin escalar el personaje. En ambos pases compara cabeza, tronco y segmentos con la ficha, descontando perspectiva y flexión. Falla si el personaje se comprime, flota o cambia de talla.
 3. **Balcones Completos y Escala por Profundidad Z:** losa sólida + baranda completa con barrotes/vidrio; escala `0.72×` cuando alguien se ve afuera detrás de una ventana; transición `Stand ↔ Walk` en 2 fases sobre `LOCAL_FLOOR_Y`.
 
 ### Auditoría de pasos y cortes
@@ -1832,25 +1849,29 @@ Revisa y elimina sistemáticamente estos nueve fallos antes de dar por buena cua
 
 ## Texto en pantalla y encuadre limpio
 
-Esta regla vale en 2D/2.5D, MID y 3D, incluso en aperturas, transiciones, retornos y cierre. **Cero encabezados, pies de página y barras de progreso editoriales**, aunque solo duren un instante. Prohíbe también cintillos, franjas reservadas, tarjetas de capítulo, fuentes al pie, avisos de recreación, paneles flotantes, títulos con subtítulo y la misma plantilla desplazada al centro.
+En 2D, 2.5D, MID y 3D, incluida toda transición, apertura, retorno y cierre, prohíbe encabezados, pies, barras de progreso editoriales, cintillos, franjas reservadas, capítulos en tarjeta, fuentes al pie, avisos de recreación, paneles flotantes y títulos con subtítulo, incluso centrados.
 
-Para distinguir un encabezado de un énfasis, observa a qué se vincula. El encabezado anuncia la escena desde una franja o una posición de plantilla. El énfasis acompaña un gesto, una palabra o una cifra y se retira al terminar ese instante. Animar un encabezado no lo vuelve admisible. Deja que el mundo de la escena ocupe el encuadre.
+Un encabezado anuncia el plano desde una plantilla aunque se anime. El énfasis acompaña un gesto, palabra o cifra y se retira al terminar ese instante. La escena ocupa el encuadre.
 
-Conserva la marca configurada, los textos literales autorizados en su canal y la interfaz auténtica de un tutorial. Distingue la barra real de una aplicación de una barra añadida para mostrar cuánto falta de video. Las fuentes de investigación se guardan en `FUENTES.md`. Los títulos y descripciones para publicar pertenecen al `.txt`. No escribas instrucciones de producción en pantalla.
+Conserva la marca configurada, literales autorizados en su canal e interfaz auténtica, incluida su barra real. Guarda fuentes en `FUENTES.md` y títulos y descripciones de publicación en el `.txt`. Nunca muestres instrucciones de producción.
 
 ### Énfasis tipográfico animado
 
-**Usa énfasis selectivo por defecto en las tres técnicas.** Al revisar el guion identifica los cambios de sentido, contrastes, magnitudes y remates que ganan fuerza si se ve entrar una palabra. Elige varios momentos separados si el contenido lo permite. En un clip breve puede bastar uno. Alterna con tramos de pura animación y deja respirar cada aparición.
+**Énfasis selectivo en todas las técnicas.** Elige cambios de sentido, contrastes, magnitudes y remates. Si hay ocasiones, distribuye varias entradas separadas por animación sin texto. Una puede bastar en clips breves.
 
-Si hay un momento apto, incluye al menos una entrada de letras o cifras. Un simple cambio de color no la sustituye. Cuando el término ya sea visible en una interfaz o documento, anima el resaltado sobre el original en vez de duplicarlo.
+Incluye al menos una entrada de letras o cifras si procede. Cambiar solo el color es insuficiente. En documentos e interfaces resalta el original sin duplicarlo.
 
-Respeta «sin texto», el material que se debe conservar y cualquier restricción más concreta. En piezas mudas usa únicamente texto previsto en el guion visual. No impongas un porcentaje de planos ni transcribas la narración.
+Respeta «sin texto», originales y restricciones concretas. En mudo sigue el guion visual. Evita cuotas y transcripción continua.
 
-**Dirección visual tipo Claude.** Trabaja con tipografía editorial, espaciado cuidado y una jerarquía clara. Usa una palabra, una cifra con unidad o una expresión indivisible de dos o tres palabras tomada del contenido público. Conserva negaciones, decimales, unidades y sentido. Combina un tono legible de la escena con un solo color de acento. Puedes contrastar una serif expresiva con una sans sobria cuando el estilo lo admita. Evita cajas, contornos gruesos, brillos de neón, logotipos decorativos o ajenos al guion y entradas mecánicas repetidas. La referencia de estilo nunca se escribe en la pieza.
+**Dirección visual tipo Claude.** Tipografía editorial, espaciado cuidado, jerarquía clara, tono legible y un solo color de acento. Admite serif expresiva con sans sobria. Conserva sentido, negaciones, decimales y unidades. Evita cajas, contornos gruesos, neón, logos decorativos o ajenos y entradas mecánicas repetidas. Nunca escribas la referencia de estilo. Usa una palabra, cifra con unidad o expresión indivisible de dos o tres palabras del contenido público.
 
-1. **Elige el lugar.** Busca aire junto a la acción, en la dirección de una mirada, junto al recorrido de una pieza o en su superficie. Calcula la posición según la composición del plano. Evita las franjas superior e inferior y la interfaz lateral del teléfono. Varía el punto de entrada con el foco real de cada toma. Protege ojos, manos, datos, marca y contacto durante toda la trayectoria. Si no cabe, selecciona otro instante o reencuadra antes de animar. No reserves una banda ni reduzcas la palabra hasta hacerla ilegible.
-2. **Anima las letras.** Haz entrar la palabra con una máscara que acompañe el gesto, un desplazamiento corto y desaceleración. Puedes escalonar las letras levemente, manteniendo juntas las cifras y su unidad. Como punto de partida usa 0,15–0,25 s de entrada, 0,6–1,2 s de lectura estable y 0,12–0,20 s de salida. Convierte segundos con la cadencia real. Haz coincidir la palabra ya legible o el acento de su aparición con la voz o el hito visual, con tolerancia de ±2 cuadros. No adelantes una revelación. Retírala cuando cumpla su función, antes del siguiente foco.
-3. **Mantén la acción.** El gesto, el contacto y la reacción siguen visibles mientras entra y sale el énfasis. El texto no cuenta como apoyo, cambio de escenario ni acción del guion. En 2.5D usa máscaras y profundidad de capas. En MID y 3D sigue la proyección del punto de interés con una sola transformación. Estabiliza la lectura sin obligar a extruir las letras.
+1. **Ubica el énfasis** junto al gesto, la mirada, el recorrido o la superficie. Varía según el foco. Evita franjas superior e inferior e interfaz lateral. Protege ojos, manos, datos, marca y contacto en todo el trayecto. Si falta espacio, reencuadra o elige otro acento sin reservar banda ni sacrificar legibilidad.
+2. **Anima con la voz.** Prepara solo la máscara invisible. Al sonar cada palabra, revela su tinta y acompáñala con trazo progresivo o desplazamiento corto con frenado. Conserva juntas cifra y unidad. A la cadencia real, orienta el gesto de entrada a 0,15–0,25 s, lectura a 0,6–1,2 s y salida a 0,12–0,20 s. El gesto puede asentarse después de la lectura inicial. La entrada y la lectura pueden coincidir desde el cuadro 0. Retira antes del siguiente foco.
+3. **Mantén la acción** visible durante entrada y salida. El énfasis no cuenta como apoyo, acción ni escenario. En 2.5D usa máscaras y capas. En MID y 3D proyecta el foco una vez y estabiliza la lectura sin exigir extrusión.
+
+**Pregunta breve ocasional.** Si la voz pregunta y hay espacio, admite la pregunta literal aunque supere tres palabras. Céntrala en grande sobre la escena ya en movimiento. Calcula en memoria las líneas y posiciones definitivas con la fuente cargada. Escribe palabra a palabra sin desplazar lo escrito. Hasta su ancla oculta cada término, incluidos sus bordes y sombras. Mientras suena cada palabra, recorre las letras con un trazo de énfasis. Junta «¿» con la primera palabra y «?» con la última. Al acabar, aparta el texto sin pausar la escena. Si es larga, rápida o tapa el gesto, destaca solo la expresión clave.
+
+**QA 28 y 37.** En `enfasis` y `SYNC_EVENTS` usa un ID por palabra con su marca real en `words.json`. En ambos pases mide con `verifica_revelaciones` desde la primera tinta y comprueba también la palabra legible dentro de la [misma ventana](#cuadro-de-timing-por-escena). Falla si se adelanta una letra, aparece una casilla vacía, falta un glifo o el fondo espera al texto. Ensayo a 60 fps con anclas 0, 12 y 24 para «¿Por», «qué», «cruje?». En el cuadro 11 solo se lee «¿Por». La pregunta completa se entiende al oír «cruje».
 
 | Recurso conservado | Aplicación |
 | --- | --- |
@@ -1863,7 +1884,7 @@ Respeta «sin texto», el material que se debe conservar y cualquier restricció
 
 **Ejemplo de lectura.** Si la voz dice «la distancia se reduce a la mitad», acerca los extremos en pantalla. Al llegar al nuevo punto, revela «mitad» junto al espacio que queda y retírala con el movimiento. La reducción debe entenderse también ocultando la palabra. Un título «LA DISTANCIA» arriba durante la toma falla.
 
-Si «mitad» cae a los 4,00 s en un plano a 30 fps, el acento corresponde al cuadro 120. Puedes preparar la máscara en el 114, dejar la palabra legible del 120 al 143 y retirarla entre el 144 y el 149. En `lecturas` la entrada del ejemplo queda como `["palabra", "mitad", 114, 120, 144, 150]`. A 60 fps duplica esos cuatro límites para conservar los segundos. Ajusta la ventana a la locución real.
+A 30 fps, si «mitad» suena en 4,00 s, prepara la máscara sin tinta en 114, lee del 120 al 143 y retira del 144 al 149. En `lecturas` usa `["palabra", "mitad", 114, 120, 144, 150]`. A 60 fps duplica esos índices. Ajusta siempre a la voz real.
 
 ### Capturas y videos reales autorizados
 
@@ -2097,13 +2118,13 @@ El silencio entre tramos es obligatorio. Cuando existan dos rutas en tiempos dif
 
 #### Sincronía de efectos con la acción visible
 
-Aplica esta regla en todas las técnicas y motores. Respeta «solo voz», «sin efectos», «sin audio» y las demás restricciones. Mantén separados el ambiente continuo, la música y los efectos puntuales.
+En todas las técnicas y motores separa ambiente, música y efectos. Respeta «solo voz», «sin efectos», «sin audio» y las demás restricciones.
 
-1. **Identifica la causa.** En `SYNC_EVENTS` vincula cada efecto elegido a una acción, su objetivo y la zona que debe cambiar. Para una pasada identifica también qué sale y qué entra. Una frase nueva, una pausa en la voz o el ritmo musical por sí solos nunca disparan una transición. Un corte directo puede quedar en silencio.
-2. **Mira antes de sonorizar.** Con el audio apagado localiza el primer cuadro visible, el cruce o contacto decisivo y el fin del gesto en la composición final. Comprueba la zona afectada con sus máscaras y oclusiones. Si continúa el mismo plano, solo corresponde el sonido específico de una acción que sí se ve. El parpadeo del fondo, la marca o el cambio de letras no justifican una pasada de escena. Si falta una acción exigida por el guion, corrige esa acción y vuelve a medir.
-3. **Coloca el sonido.** Recorta el silencio inicial del recurso. Haz coincidir el primer ataque audible con el inicio visible del desplazamiento, nunca antes y como máximo un cuadro después. Alinea su acento con el cruce visible (±1 cuadro). En cortes secos y contactos toma como inicio el primer cuadro de destino o de contacto. Ajusta la cola para que decaiga sin anunciar otra transición. Evita tapar consonantes o remates.
-4. **Revisa cada cambio.** Tras mover, borrar, repetir o recuperar un plano, cambiar de fps o ajustar un solape, reconstruye solo los efectos afectados con el reloj global. Si el movimiento desaparece, elimina su efecto y sus retornos. Si se desplaza, recoloca el efecto una vez. Conserva los cortes aprobados y la voz. Nunca añadas movimiento de relleno para justificar un sonido.
-5. **Escucha el resultado.** Compara la pista de efectos aislada y la mezcla con la imagen a velocidad normal y cuadro a cuadro alrededor de cada ataque. Repite en el MP4 decodificado, especialmente en los últimos 20 s y en dos vueltas del cierre. Usa los tiempos de presentación de audio y video con el mismo origen. Respeta el retardo de codificación ya corregido por el decodificador. Verifica que el último cuadro no anticipe un efecto del primero. Si solo tienes la mezcla, anota como aproximado cualquier ataque que no puedas aislar.
+1. **Causa.** En `SYNC_EVENTS` vincula cada efecto con acción, objetivo y zona. En una pasada identifica qué sale y entra. Ni frase nueva, pausa ni pulso musical justifican solos una transición. El corte directo admite silencio.
+2. **Imagen.** Sin audio, localiza inicio visible, cruce o contacto y fin del gesto en el montaje. Revisa máscaras y oclusiones. Sonoriza solo acciones visibles. Ni parpadeos del fondo, marca o letras justifican una pasada de escena. Si falta una acción exigida, corrígela y mide de nuevo.
+3. **Sonido.** Recorta el silencio inicial. Ataque de 0 a +1 cuadro desde el inicio visible, destino del corte seco o contacto. Acento a ±1 cuadro del cruce. La cola no debe anunciar otra transición ni tapar consonantes o remates.
+4. **Cambios.** Al mover, borrar, repetir o recuperar planos, variar fps o ajustar solapes, reconstruye solo efectos afectados en el reloj global. Recoloca una vez cada efecto desplazado. Retira el cancelado y sus retornos. Conserva voz y cortes aprobados. Evita animar relleno para justificar sonido.
+5. **Escucha.** Coteja con imagen los efectos aislados y la mezcla a velocidad real y cuadro a cuadro alrededor de cada ataque. Repite en el MP4 decodificado, especialmente los últimos 20 s y dos vueltas del cierre. Usa PTS con origen común sin descontar dos veces el retardo. Evita que el último cuadro anticipe el primero. Marca como aproximado todo ataque que no puedas aislar en la mezcla.
 
 #### Qué instante se mide
 
@@ -2114,17 +2135,22 @@ Aplica esta regla en todas las técnicas y motores. Respeta «solo voz», «sin 
 | Primer ataque de un efecto permitido | Inicio visible del movimiento. En corte seco o contacto, primer cuadro de destino o de contacto. | Desde ese cuadro hasta un cuadro después. Nunca antes. |
 | Acento del efecto | Cruce o hito visible de esa misma acción. | ±1 cuadro, desde el ataque y antes del fin de la acción. |
 
-**Al corregir el montaje.** Si la acción se mueve, recoloca el efecto una sola vez. Si desaparece, retira el efecto y sus retornos. Conserva las [restricciones de audio](#sincronía-de-efectos-con-la-acción-visible) y compara lo visible con lo oído en la [verificación de efectos](#verificación-de-efectos).
+Al corregir aplica los [mismos límites y restricciones](#sincronía-de-efectos-con-la-acción-visible) y repite la [verificación de efectos](#verificación-de-efectos).
 
 #### Refuerzo de efectos sonoros y transiciones con difuminado
 
-Respeta siempre las restricciones de «sin efectos», «solo voz» o «sin audio». Cuando los efectos estén habilitados, incrementa la presencia y variedad de micro-SFX sincronizados para acompañar la mayor densidad de animaciones y las transiciones entre escenarios:
+**Con efectos permitidos**, da sonido propio a más acciones relevantes, también en 2D y 2.5D. Registra por ID la causa, el material, la muestra o síntesis y su variante. Prioriza el foco cuando coincidan varios gestos.
 
-- **Cobertura sonora por tipo de evento animado:**
-  - *Aparición progresiva de objetos al ritmo del TTS:* micro-*pop* suave, clic táctil o *tick* mecánico discreto anclado al cuadro de entrada (`0` a `+1` cuadro).
-  - *Cambios de escenario y transiciones con difuminado:* *whoosh* filtrado, barrido de aire suave o *riser* corto que acompañe exactamente los `6–10` cuadros del cruce o cambio de foco.
-  - *Reentradas dinámicas de elementos recurrentes e impactos:* *swoosh* direccional, golpe amortiguado, roce de papel/metal o señal de interfaz coherente con el material del objeto.
-- **Jerarquía de mezcla limpia:** mantén los micro-SFX frecuentes entre `-12 dB` y `-18 dB` por debajo de la voz TTS (y hasta `-6` a `-9 dB` en impactos o remates principales) para dar dinamismo sin ensuciar la dicción ni provocar fatiga auditiva. Valida cada ataque en [Verificación de efectos](#verificación-de-efectos).
+| Evento visible | Decisión sonora |
+| --- | --- |
+| Aparición o reentrada | Pop suave, clic táctil, tick mecánico, roce de papel o señal de interfaz según objeto. Ataque en la entrada (0 a +1 cuadro). |
+| Paso de un lado a otro o cambio de foco | Sigue dirección, distancia y velocidad con aire filtrado, barrido o subida breve. Ajusta al cruce real del difuminado (6–10 cuadros a 60 fps). Evita repetir el mismo barrido en el regreso. |
+| Letra escrita o idea remarcada | Roce de pluma, tecla suave o pulso breve con el trazo o acento visible. Agrupa por palabra o gesto. Evita un clic por glifo y el sonido de transición al cambiar letras. |
+| Caída e impacto | Separa aire en descenso y golpe al tocar la superficie. Ajusta al peso, material y soporte. Madera con golpe seco, cristal con ataque fino y resonancia breve. Solo añade rotura o rebote si se ve. |
+
+**Variedad.** Alterna muestras o síntesis de la misma familia al repetirse una acción. Varía ataque, timbre, duración y cola según la fuerza. Evita encadenar la misma muestra o disfrazarla solo con volumen. Conserva la identidad de un aviso real que deba sonar igual.
+
+**Mezcla.** Deja los microefectos frecuentes de 12 a 18 dB bajo la voz TTS y los impactos o remates principales hasta 6–9 dB por debajo. Evita fatiga y protege la dicción. [Valida cada ataque](#verificación-de-efectos).
 
 #### Montaje de audio según el motor
 
@@ -2278,7 +2304,7 @@ Conserva los 38 controles completos. Estas comprobaciones especializan los que y
 
 | Qué se comprueba | Previsión | Evidencia independiente y función |
 | --- | --- | --- |
-| [Morfología](#verificación-de-la-morfología) | Unión, lado y anchura previstos en la pose | Máscaras locales y bordes de la pieza · `verifica_union_25d` |
+| [Morfología](#verificación-de-la-morfología) | Unión, lado, anchura y largos por ID | Máscaras, bordes y medidas · `verifica_union_25d` y `verifica_escala_rig` |
 | [Composición](#verificación-de-la-composición) | `planos`, apoyos, lectura simultánea y énfasis | `lecturas`, visibilidad e incidencias · `verifica_composicion` |
 | [Lupa](#verificación-de-la-lectura-bajo-la-lupa) | Aparición, ubicación e intervalo de lectura | Voz, vista sin lupa, foco, contornos y ampliación por cuadro · `verifica_cuadro_lupa` y `verifica_recorrido_lupa` |
 | [Líneas](#verificación-de-líneas-y-anclajes) | Dato original, punto de unión y visibilidad por cuadro | Centro del trazo y anclas observadas en pantalla · `verifica_lineas` |
@@ -2323,7 +2349,7 @@ Esta prueba detecta desplazamiento respecto a la huella, incluso si la cámara s
 
 | Momento | Qué seguir en la misma cadena de movimiento | Un solo cuadro que bloquea la toma |
 | --- | --- | --- |
-| Postura y preparación | Compara cráneo, facciones, mandíbula, cuello, hombros, columna y pelvis con el modelo en coordenadas locales. Después comprueba su proyección, el giro, la mirada y, si habla, la boca. | Cuello que se estira sin motivo, cara que se desliza, articulación separada o silueta que cambia de identidad. Distingue el escorzo real de una deformación. |
+| Postura y preparación | Contrasta cráneo, cara, mandíbula, cuello, hombros, columna, pelvis y [estatura](#estatura-y-edad) en local. Luego revisa proyección, giro, mirada, boca al hablar y [melena](#rig-del-cabello-posterior). | Cuello estirado, cara deslizante, articulación separada, compresión al sentarse o salto de silueta sin causa física. Distingue escorzo de deformación. |
 | Impulso y apoyo | Sigue el traslado del peso por pelvis, cadera, rodilla, tobillo y pie. Revisa apoyo, despegue, oscilación, llegada y frenado en el suelo de la escena. Incluye ruedas, bastón u otros apoyos si corresponden. | Pie plantado que patina, rodilla que se invierte, cuerpo que salta de posición, apoyo que atraviesa el suelo o cambio de peso sin causa. |
 | Acción, contacto y respuesta | Sigue hombro, codo, muñeca, dedos y objeto. Ancla por separado el gesto al verbo, el contacto al encuentro real y la reacción a su causa. Comprueba el agarre, la transferencia de carga y la liberación. | Mano que atraviesa, objeto que se mueve antes del contacto sin otra fuerza, dedos que cambian de lado o respuesta que delata la siguiente frase. |
 | Asentamiento, oclusión y corte | Revisa aceleración, trayectoria y frenado a velocidad normal y cuadro a cuadro. Contrasta el último estado visible, la pose oculta en el rig y la reaparición. Mantén mano, apoyo, dirección, escala y fase en un corte continuo. | Tirón accidental, extremidad duplicada, reinicio de un gesto, cambio de mano sin transferencia o corte que esconde el paso solicitado. |
@@ -2363,6 +2389,25 @@ def verifica_union_25d(n, parte, padre, pieza, base, interior=None, anchos=None)
 
 Una unión válida puede tener una silueta incorrecta. Comprueba siempre las tres etapas. Registra cada fallo en `incidencias` de la lectura del plano con ID, lado, cuadro y causa observada para que `verifica_composicion` bloquee la entrega. Corrige la geometría o la pose de paso y revisa de nuevo todo el gesto y los empalmes. Si solo dispones del MP4, informa de lo visible sin dar por medidos los anclajes internos.
 
+**Escala y cabello en ambos pases.** Por personaje, guarda en `base` los largos por ID de hueso y de arco de cada mechón guía. Mídelos en `vistos[cuadro]` tras aplicar escala y pose, antes de proyectar, incluso bajo oclusión. Suma tramos entre nodos, evitando medir la recta entre extremos. Fija `tol` absoluta según la precisión del rig, menor que la variación que quieres detectar. Contrasta también las máscaras con `verifica_capa_3d`.
+
+```python
+def verifica_escala_rig(inicio, fin, base, vistos, tol):
+    from math import isfinite
+    if (type(inicio) is not int or type(fin) is not int or not base
+            or not 0 <= inicio < fin or set(vistos) != set(range(inicio, fin))
+            or not isfinite(tol) or tol < 0):
+        raise ValueError("Faltan medidas o el intervalo es inválido")
+    for f, fila in vistos.items():
+        if fila.keys() != base.keys():
+            raise ValueError(f"Cuadro {f}: faltan o sobran piezas")
+        for k, ref in base.items():
+            x = fila[k]
+            if not (0 < ref and 0 < x and abs(x - ref) <= tol):
+                raise ValueError(f"Cuadro {f}: largo incorrecto en {k}")
+    return fin - inicio
+```
+
 ### Verificación de la composición
 
 Integra esta prueba o una equivalente en `qa_timing_full` con los controles 3, 13, 24–26, 28 y 37. Usa `cuadro_global` y `verifica_ancla` de «Comprobación del reloj de todas las técnicas». Conserva los registros dentro del proyecto.
@@ -2378,7 +2423,7 @@ Integra esta prueba o una equivalente en `qa_timing_full` con los controles 3, 1
   - Registra `incidencias` como una lista, vacía únicamente si la revisión pasó. Incluye encabezados o pies, elementos contados como relleno, pausas accidentales, reacciones ausentes, obstrucciones, ilegibilidad y cualquier énfasis que actúe como título o subtítulo.
 - **Énfasis.** En ambas listas guarda `enfasis` como un diccionario por aparición, vacío si no hay ninguna en ese plano.
   - Cada valor del plan contiene `[recurso, texto, segundo]`. Usa `palabra` para la entrada de letras o cifras, `resaltado` para texto ya presente o `sello` para la impresión sobre un soporte.
-  - En la observación usa `[recurso, texto, entrada, acento, retirada, fin]` en cuadros globales. Señala el inicio del movimiento, el acento legible, el comienzo de la retirada y el primer cuadro libre del efecto.
+  - Observa `[recurso, texto, entrada, acento, retirada, fin]` en cuadros globales. Entrada inicia el movimiento, incluso preparación invisible. Acento marca la primera lectura completa, retirada inicia la salida y fin es el primer cuadro libre.
   - Para el sello se retira el instrumento y la huella puede quedar.
   - Comprueba las tres fases a velocidad real. Un texto fijo, una palabra cortada o una aparición que tapa la acción se registran como incidencias aunque el segundo del acento coincida.
   - En un [enfoque pregeneracional](#enfoque-pregeneracional-del-detalle-al-conjunto), registra una sola aparición del énfasis. Contrasta por separado el detalle inicial, las incorporaciones durante el retroceso y el resultado en la vista amplia con los controles 25, 28 y 37.
@@ -2453,7 +2498,10 @@ def verifica_composicion(planos, lecturas, fps, total, motivo_sin_enfasis=""):
                 raise ValueError(f"{clave}: énfasis incorrecto")
             if not all(type(n) is int for n in (entrada, cuadro, retirada, salida)):
                 raise ValueError(f"{clave}: fases sin medir")
-            if not a <= entrada < cuadro < retirada < salida <= b:
+            if tipo == "palabra" and cuadro < cuadro_global(segundo, fps):
+                raise ValueError(f"{evento}: palabra anticipada")
+            if (not a <= entrada <= cuadro < retirada < salida <= b
+                    or (entrada == cuadro and tipo != "palabra")):
                 raise ValueError(f"{clave}: revisar entrada, lectura y retirada")
             if not a <= cuadro_global(segundo, fps) < b:
                 raise ValueError(f"{clave}: ancla fuera del plano")
@@ -3068,7 +3116,7 @@ Ante una excepción, registra la causa y conserva también los demás hallazgos 
 
 ### Verificación de efectos
 
-Integra esta prueba en `qa_timing_full` y repítela tras exportar. Usa `plan[id] = (tipo, objetivo)` para las acciones que llevarán sonido. Observa por separado `visibles[id] = (tipo, objetivo, inicio, hito, fin)` en cuadros globales `[inicio, fin)`. Omite de `visibles` cualquier acción que no se distinga. Para cada ataque percibido registra en `oidos` una fila `(id, muestra_de_ataque, muestra_de_acento)`. Incluye duplicados y efectos sin identificar. Agrupa las capas de un único golpe. Mide las muestras desde el origen de video con la tasa de audio `hz`. Nunca rellenes la observación copiando los tiempos previstos.
+En `qa_timing_full` y tras exportar usa `plan[id] = (tipo, objetivo)`. Mide aparte solo acciones distinguibles con `visibles[id] = (tipo, objetivo, inicio, hito, fin)` en cuadros globales `[inicio, fin)`. Para cada ataque percibido registra en `oidos` una fila `(id, muestra_de_ataque, muestra_de_acento)`, incluidos duplicados y efectos sin identificar. Agrupa capas del mismo golpe. Mide desde el origen de video a `hz` sin copiar el plan.
 
 ```python
 def verifica_efectos(plan, visibles, oidos, fps, total, hz):
@@ -3102,7 +3150,7 @@ def verifica_efectos(plan, visibles, oidos, fps, total, hz):
     return len(usados)
 ```
 
-Bloquea la entrega ante un efecto sin causa, adelantado, tardío o duplicado. Revisa también cualquier pasada audible que no figure en el plan, incluso si procede de otra pista. Retira del plan las acciones canceladas y repite la prueba en la mezcla corregida.
+El código valida tiempos y causas declaradas. En ambos pases escucha eventos vecinos y el bucle. Contrasta las variantes con el gesto y el material. Bloquea efectos sin causa, repetidos sin motivo, adelantados, tardíos o duplicados, incluso de otra pista. Retira acciones canceladas del plan y repite con la mezcla corregida.
 
 ### Control de formas visibles por escena
 
@@ -3359,7 +3407,7 @@ Al llegar al cierre del **MP4 final decodificado**, amplía la inspección del e
 
 | Punto crítico | Evidencia para aprobar el cierre |
 | --- | --- |
-| Cara, voz y mirada | Rostro, mandíbula, ojos, orejas y pelo siguen el cráneo. La boca corresponde al hablante y al último fonema. Quien escucha o permanece sin voz conserva su actuación visual. |
+| Cara, voz y mirada | Rostro, mandíbula, ojos, orejas y raíces siguen el cráneo. Las puntas conservan su inercia. La boca sigue al hablante hasta el último fonema. Quien escucha conserva su actuación. |
 | Manos, cuerpo y apoyo | Muñeca, dedos, mangas y articulaciones mantienen la anatomía de la ficha. Al agarrar, soltar o despedirse, el objeto conserva tamaño y contacto. Pies y sombras se apoyan en el mismo suelo. |
 | Giro, emergencia o cambio de cámara | La malla mantiene volumen y orientación. La oclusión explica cada desaparición. Revisa el cruce del borde y el asentamiento en busca de caras duplicadas, vibración, desenfoque, recortes y saltos de escala. |
 | Últimas sílabas y último gesto | La mezcla conserva consonantes finales, pausas, colas y silencios previstos. El último impacto coincide con su ancla, la reacción se entiende y los rótulos terminan de leerse. |
