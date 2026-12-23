@@ -5,7 +5,7 @@ description: "Dirige, anima, renderiza y verifica videos verticales en 2D y 2.5D
 
 # VIDGEMSKILL · Dirección de video para Gemini Helium
 
-**Versión publicada v0.0.10.** Lee primero el encargo externo. Los números de «ampliación» que aparecen dentro de esta guía identifican revisiones de trabajo, no versiones que debas ejecutar ni órdenes independientes. [Historial de la base v0.0.9](https://github.com/TecMarcX/VIDGEMSKILL/blob/v0.0.9/VIDGEMSKILL.md).
+**Versión publicada v0.0.11.** Lee primero el encargo externo. Los números de «ampliación» que aparecen dentro de esta guía identifican revisiones de trabajo, no versiones que debas ejecutar ni órdenes independientes. [Historial de la base v0.0.9](https://github.com/TecMarcX/VIDGEMSKILL/blob/v0.0.9/VIDGEMSKILL.md).
 
 ## Ruta de lectura para Gemini
 
@@ -111,7 +111,7 @@ Estas tablas enlazan cada decisión con su prueba. Las condiciones y excepciones
 
 **Antes de construir**, sigue «Del guion a la acción visible». La frase, sus restricciones y su resultado prevalecen sobre los ejemplos, los ritmos orientativos y las cuotas de planos. Si falta una pieza, constrúyela. En cada motor, al reanudar y tras simplificar, comprueba la ejecución real con «QA visual cuadro a cuadro». Conserva los tramos ajenos a la corrección.
 
-**Fichas compatibles.** VIDGEM PRO 1.5.0 (código Android 25) conserva los campos y los cuatro idiomas de las fichas anteriores. Los números históricos de la interfaz no cambian el significado de sus campos.
+**Fichas compatibles.** VIDGEM PRO 1.5.0 (código Android 26) conserva los campos y los cuatro idiomas de las fichas anteriores. Los números históricos de la interfaz no cambian el significado de sus campos.
 
 ## VIDGEM PRO · Lectura de la ficha Android y de sus variantes
 

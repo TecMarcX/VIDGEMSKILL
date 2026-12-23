@@ -2,11 +2,11 @@
 
 Con **VIDGEMSKILL** puedes darle a Gemini Helium un tema y las instrucciones para producir un video vertical con narración, animación y texto para publicar. También sirve para preparar un tutorial con tus capturas. Puedes usar la skill directamente en Gemini o preparar el encargo con **VIDGEM PRO** en Android.
 
-**[Descargar VIDGEMSKILL.md](https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/heads/main/VIDGEMSKILL.md)** · [Publicación v0.0.10](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.10)
+**[Descargar VIDGEMSKILL.md](https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/heads/main/VIDGEMSKILL.md)** · [Publicación v0.0.11](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.11)
 
 La skill es **100 % de código abierto** y se comparte con [CC BY 4.0](LICENSE). VIDGEM PRO tiene la [licencia privada de TecMarcX](https://github.com/TecMarcX/VIDGEMSKILL/blob/main/Licencia-VIDGEM-PRO.txt).
 
-[Cómo usar la app](#cómo-usar-vidgem-pro-150) · [Qué cambió en la skill](#qué-trae-la-v0010) · [Reportar un problema](https://github.com/TecMarcX/VIDGEMSKILL/issues/new) · [English](#quick-start-in-english)
+[Cómo usar la app](#cómo-usar-vidgem-pro-150) · [Qué cambió en la skill](#qué-trae-la-v0011) · [Reportar un problema](https://github.com/TecMarcX/VIDGEMSKILL/issues/new) · [English](#quick-start-in-english)
 
 ## Cómo usarla en Gemini
 
@@ -31,7 +31,9 @@ Si no pones duración, la skill apunta a 60 segundos. También puedes contarle a
 
 En [Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/commands.md#L523-L538), guarda el archivo en tu carpeta de trabajo y empieza el mensaje con `@VIDGEMSKILL.md` seguido de tu pedido.
 
-## Qué trae la v0.0.10
+## Qué trae la v0.0.11
+
+[Ver cambios, comprobaciones y sumas SHA-256](CAMBIOS.md)
 
 - **Lectura por decisiones.** La [ruta para Gemini](VIDGEMSKILL.md#ruta-de-lectura-para-gemini) reúne la base común y separa las diferencias de 2.5D, MID y 3D. El catálogo de ejemplos y las pruebas de entrada quedan al final. Una referencia de mapa, calle o vehículo solo interviene si explica el tema.
 - **Más acciones por frase.** Cada [hito](VIDGEMSKILL.md#de-la-frase-a-los-hitos-visibles) conecta voz, gráficos, movimiento, cambio de escenario y evidencia del MP4. Se comprueban orden, cobertura y desfase a 60 o 45 fps según la técnica.
@@ -86,9 +88,9 @@ Marca: sin marca de agua
 
 ## Cómo usar VIDGEM PRO 1.5.0
 
-**Instalación.** Descarga [el APK firmado de la versión 1.5.0](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.10/VIDGEM-PRO-1.5.0.apk) y ábrelo desde Descargas. Para actualizar, instala encima de la copia oficial anterior y conserva tus perfiles. Si Android muestra «No se instaló la app», comprueba el espacio, el permiso de instalación de la app que abre el archivo y si ya hay una copia con otra firma. Si persiste, incluye el modelo, la versión de Android y el código de error en el reporte. Evita desinstalar antes de guardar tus datos.
+**Instalación.** Descarga [el APK firmado de la versión 1.5.0](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.11/VIDGEM-PRO-1.5.0.apk) y ábrelo desde Descargas. Para actualizar, instala encima de la copia oficial anterior y conserva tus perfiles. Si Android muestra «No se instaló la app», comprueba el espacio, el permiso de instalación de la app que abre el archivo y si ya hay una copia con otra firma. Si persiste, incluye el modelo, la versión de Android y el código de error en el reporte. Evita desinstalar antes de guardar tus datos.
 
-**Actualizaciones de la app.** La nueva numeración comercial conserva el paquete y la firma de TecMarcX. El código interno sube de 24 a 25, por lo que Android reconoce la actualización desde la antigua 1.8.2. Instala esta versión una vez desde el enlace. A partir de ella, al volver a la pantalla de perfiles la app consulta [el manifiesto de versiones](vidgem-pro.json) de GitHub. Tras una consulta correcta espera 12 horas antes de volver a consultar automáticamente. **Actualizar app** permite comprobarlo en cualquier momento.
+**Actualizaciones de la app.** La nueva numeración conserva el paquete y la firma de TecMarcX. El código interno sube de 24 a 26, por lo que Android reconoce la actualización desde la antigua 1.8.2. La compilación intermedia 25 también puede actualizarse. Instala esta versión una vez desde el enlace. A partir de ella, al volver a la pantalla de perfiles la app consulta [el manifiesto de versiones](vidgem-pro.json) de GitHub. Tras una consulta correcta espera 12 horas antes de volver a consultar automáticamente. **Actualizar app** permite comprobarlo en cualquier momento.
 
 Si hay una versión posterior, VIDGEM PRO descarga el APK en segundo plano, comprueba tamaño, SHA-256, paquete, versión y certificado y deja el instalador en `Descargas/VIDGEMSKILL PRO/`. Solo reemplaza su propia descarga anterior tras comprobar la nueva. Puedes elegir **Instalar** o **Más tarde**. Android pide autorización para instalar desde esta fuente y confirmar la actualización. Si prefieres, abre después el APK desde Descargas. La consulta de versión no envía perfiles ni claves de API.
 
@@ -99,7 +101,7 @@ Si hay una versión posterior, VIDGEM PRO descarga el APK en segundo plano, comp
 | 1.2.0 | 1.8.0 | 22 |
 | 1.3.0 | 1.8.1 | 23 |
 | 1.4.0 | 1.8.2 | 24 |
-| 1.5.0 | 1.5.0 | 25 |
+| 1.5.0 | 1.5.0 | 26 |
 
 En las publicaciones anteriores, las copias idénticas comparten el mismo número de descarga. Se conservan los binarios firmados y sus etiquetas de Git originales.
 
@@ -123,7 +125,7 @@ En **Créditos → Dar un café** se desbloquean nueve temas sin necesidad de do
 ### Del tema a Gemini
 
 1. **Configura un perfil.** Toca **Añadir perfil** y elige el número de cuenta de Chrome. Si hace falta otra sesión, toca **Iniciar sesión en Google** dentro del editor de perfil y vuelve a VIDGEM. La primera cuenta es la 1. Selecciona el idioma arriba a la derecha. La app empieza en **ESP (LAT)** y también ofrece **ENG (USA)**, **Русский** y **Português (BR)**.
-2. **Prepara la skill.** Abre un perfil y toca **Actualizar MD** en la barra inferior. La app consulta [el Markdown de la rama principal](https://github.com/TecMarcX/VIDGEMSKILL/blob/main/VIDGEMSKILL.md) y lo guarda en `Descargas/VIDGEMSKILL/VIDGEMSKILL.md`. Espera **OK · Última versión** para confirmar la consulta. El APK incluye la v0.0.10. Puedes actualizar la skill sin reinstalar la app.
+2. **Prepara la skill.** Abre un perfil y toca **Actualizar MD** en la barra inferior. La app consulta [el Markdown de la rama principal](https://github.com/TecMarcX/VIDGEMSKILL/blob/main/VIDGEMSKILL.md) y lo guarda en `Descargas/VIDGEMSKILL/VIDGEMSKILL.md`. Espera **OK · Última versión** para confirmar la consulta. El APK incluye la v0.0.11. Puedes actualizar la skill sin reinstalar la app.
 3. **Elige el modo.** En **⋮ → Tema rápido**, escribe el tema, la duración mínima en segundos y tu marca. El mood recomendado en español es «lisuriento». Puedes editarlo, borrarlo o tocar **No usar recomendación**. Si activas **3D**, la barra elige entre sutil, moderado, marcado e inmersivo para toda la escena.
 4. **Copia y revisa.** Toca **Copiar prompt y abrir Gemini** o **Copiar y volver a Gemini** si ya estás en el chat. Pega el mensaje, abre **+ → Archivos**, elige el Markdown y confirma que aparezca el adjunto. Pulsa **Enviar** cuando quieras. La guía de **Actualizar MD** explica estos pasos. El pegado, el adjunto y el envío quedan en tus manos.
 
@@ -185,9 +187,9 @@ Si se adelantó un texto, se marcó el botón equivocado o se cortó la voz al f
 
 ## Versiones y licencia
 
-La versión actual es [v0.0.10](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.10). Puedes [comparar los cambios con la v0.0.9](https://github.com/TecMarcX/VIDGEMSKILL/compare/v0.0.9...v0.0.10). Las versiones anteriores están en [Releases](https://github.com/TecMarcX/VIDGEMSKILL/releases).
+La versión actual es [v0.0.11](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.11). Puedes [comparar los cambios con la v0.0.9](https://github.com/TecMarcX/VIDGEMSKILL/compare/v0.0.9...v0.0.11). Las versiones anteriores están en [Releases](https://github.com/TecMarcX/VIDGEMSKILL/releases).
 
-La skill y el README se publican bajo [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](LICENSE). Puedes compartirlos y adaptarlos, también para uso comercial, si das crédito a **TecMarcX** (antes MarcoAF02X), enlazas la licencia e indicas qué cambiaste. Para citar esta versión puedes usar «VIDGEMSKILL v0.0.10, de TecMarcX, CC BY 4.0» con los enlaces al archivo y a la licencia.
+La skill y el README se publican bajo [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](LICENSE). Puedes compartirlos y adaptarlos, también para uso comercial, si das crédito a **TecMarcX** (antes MarcoAF02X), enlazas la licencia e indicas qué cambiaste. Para citar esta versión puedes usar «VIDGEMSKILL v0.0.11, de TecMarcX, CC BY 4.0» con los enlaces al archivo y a la licencia.
 
 Gemini, Remotion, HyperFrames, [Sculta](https://github.com/wrong-nebula/sculta/blob/v0.4.7/LICENSE) y los recursos que uses en tu proyecto se rigen por sus propios términos y licencias. Revisa esos permisos antes de publicar un video y guarda las atribuciones en `FUENTES.md`.
 
@@ -211,6 +213,6 @@ VIDGEMSKILL helps you make vertical videos with **Gemini Helium**. It was develo
 2. Tell Gemini to follow it. Give it a topic and add `Marca: YourName` for a faint, centered watermark, or say «sin marca de agua» to skip it. For a flexible length, try `DURACION: 40s or longer`. Add screenshots or recordings for a walkthrough. To request English narration, add `EXTRAS: Use English narration`.
 3. Rendering requires a code-enabled session that can encode video. The skill delivers a vertical MP4 and a TXT with suggested titles, descriptions and hashtags for TikTok and YouTube. The editable project ZIP is available on request.
 
-The [Android 1.5.0 APK](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.10/VIDGEM-PRO-1.5.0.apk) includes VIDGEMSKILL v0.0.10. **Update MD** refreshes the file from the profile toolbar. **Update app** checks for signed APK updates. Android asks before installing. The version code advances to 25, so you can update from the previous 1.8.2 without uninstalling. The default **Plata polar** theme uses neutral grays and soft white. All themes have static backgrounds. A previous Grafito selection switches to Plata polar. Antigravity Remote copies up to five Gemini profiles once and keeps edits separate. Open the coffee section in Credits to unlock nine themes for free. Use Settings to change the theme and control the logo and intro animations. Switch languages in the top right, choose **Quick topic** or arrange blocks in the scene editor, then copy the prompt. Paste it in Gemini, attach the Markdown and review the message before sending it. The skill is licensed under CC BY 4.0. The publicly downloadable APK has a separate proprietary license.
+The [Android 1.5.0 APK](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.11/VIDGEM-PRO-1.5.0.apk) includes VIDGEMSKILL v0.0.11. **Update MD** refreshes the file from the profile toolbar. **Update app** checks for signed APK updates. Android asks before installing. The version code advances to 26, so you can update from the previous 1.8.2 without uninstalling. The default **Plata polar** theme uses neutral grays and soft white. All themes have static backgrounds. A previous Grafito selection switches to Plata polar. Antigravity Remote copies up to five Gemini profiles once and keeps edits separate. Open the coffee section in Credits to unlock nine themes for free. Use Settings to change the theme and control the logo and intro animations. Switch languages in the top right, choose **Quick topic** or arrange blocks in the scene editor, then copy the prompt. Paste it in Gemini, attach the Markdown and review the message before sending it. The skill is licensed under CC BY 4.0. The publicly downloadable APK has a separate proprietary license.
 
 Found a problem? Open an [issue](https://github.com/TecMarcX/VIDGEMSKILL/issues/new) in your language. Include the skill version, the prompt you can share, the timestamp, and what you expected to see.

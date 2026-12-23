@@ -1,0 +1,47 @@
+# VIDGEMSKILL v0.0.11 · VIDGEM PRO 1.5.0
+
+[Cambios desde la última publicación v0.0.9](https://github.com/TecMarcX/VIDGEMSKILL/compare/v0.0.9...v0.0.11) · [Guía de uso](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.11/README.md)
+
+## Qué descargar
+
+| Archivo | Para qué sirve |
+| --- | --- |
+| [VIDGEMSKILL.md](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.11/VIDGEMSKILL.md) | Adjunta este archivo en Gemini junto con tu encargo. Es la guía completa. |
+| [VIDGEM-PRO-1.5.0.apk](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.11/VIDGEM-PRO-1.5.0.apk) | Instala o actualiza la app de Android 10 o posterior. Incluye la misma guía. |
+| [README.md](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.11/README.md) | Consulta cómo preparar una ficha, elegir voces, adjuntar la guía y actualizar la app. |
+| CAMBIOS.md | Este resumen de cambios, pruebas y huellas de los archivos. |
+
+## Dirección de vídeo
+
+- **Lectura más rápida.** Una ruta inicial separa encargo, planificación, reloj, construcción y comprobación. La base compartida se consulta una vez. El cuadro de diferencias conserva proyección, contactos y cadencia por técnica.
+- **Modelos condicionales.** Un mapa, una avenida, un auto o un globo requieren una razón en el guion. Las referencias especializadas, los ensayos y las regresiones se agrupan al final para evitar que se interpreten como pedidos.
+- **Personajes.** Se acorta el cuello visible de los modelos de ejemplo, se distingue la clavícula de la altura del cuello y se refina la silueta. Cada variante conserva sus proporciones en los giros. La marcha incluye transferencia de peso, anclaje del pie, recepción y frenado. Si no hace falta caminar, puede bastar un gesto o un cambio de plano.
+- **Voz y movimiento.** Cada frase puede generar varias acciones, reacciones, gráficos y cambios de escenario. Las mismas claves permiten contrastar el plan con la voz y el vídeo decodificado. Se revisan el orden, los huecos y el desfase a 60 fps en 2.5D sin 3D y 45 fps si hay 3D real.
+- **Lupa.** La lente calcula su radio con toda la palabra y el movimiento previsto. El primer y el último carácter tienen que ser legibles desde el comienzo. Se incorpora el caso «esquizofrenia».
+- **Render.** Se amplían las referencias de Remotion, HyperFrames, Three.js y medición de texto. Se planifica la calidad con el límite real de cada canal. Los 80 MB son orientativos.
+- **Reglas revisadas.** La marca activa mantiene el 8 % salvo indicación distinta. Se separan permisos visuales, investigación de hechos y documentación técnica. La verificación del MP4 ocurre tras exportar el candidato.
+
+## VIDGEM PRO para Android
+
+1. Instala sobre la versión oficial anterior sin desinstalar. El paquete sigue siendo `com.techmarx.perfiles.studio`. El código Android 26 permite actualizar desde la antigua 1.8.2 (24) o desde la compilación intermedia 25. La numeración de los instaladores anteriores está en el README.
+2. En **Añadir perfil** o **Editar perfil** puedes iniciar sesión en Google. Se quitaron los accesos independientes a Markdown, añadir cuenta y TikTok de la pantalla de cuentas. La barra del perfil conserva YouTube y el acceso inferior a perfiles, sin icono duplicado arriba.
+3. **Actualizar MD** guarda la guía en `Descargas/VIDGEMSKILL/`. El envío a Gemini continúa siendo manual.
+4. **Actualizar app** comprueba la versión sin esperar a la consulta automática. La app verifica el APK antes de reemplazar su propia descarga en `Descargas/VIDGEMSKILL PRO/`. El permiso `REQUEST_INSTALL_PACKAGES` permite solicitar la instalación. Android pide confirmación.
+
+## Control de calidad
+
+- El Markdown pasa de 449 399 a 472 094 bytes (+5,05 %). Conserva los 13 pilares, 38 controles y 52 casos de entrada. Contiene 64 tablas y 35 bloques de código y ejemplos.
+- Se conservaron 30 de los 32 bloques anteriores sin modificaciones. Se ajustó la geometría del cuello y se reemplazó el balanceo del pie de apoyo por una trayectoria entre huellas. Se añadieron las comprobaciones de apoyos, ajuste de lente y cobertura de la frase.
+- Pruebas de regresión locales con Python, FFmpeg, FFprobe, Sculta y herramientas Android. Las muestras sintéticas verifican señales específicas. Cada vídeo generado necesita su propia revisión.
+- Se verifican paquete, certificado y contenido del APK. El archivo de licencia y los recursos de autoría se conservan. El instalador no contiene la clave privada.
+
+## SHA-256
+
+| Archivo o certificado | Huella |
+| --- | --- |
+| VIDGEMSKILL.md | `932f4118e1e76ed16c2e74ce350591100cb34c4891ad633631d7dfe84457c190` |
+| VIDGEM-PRO-1.5.0.apk | `05e6359417d3167279be468acc9b88901cc6e040e92a71d8572814e5b0ce5f6a` |
+| README.md | `8153f0cc20d2fac745872e4575b1b1d3faa3cf1bc708a68cc9adc5008514a668` |
+| Certificado de firma de TecMarcX | `0e3cb0ed109d9e446e0a238de16d454b6509d6115fb7e38f3b2e728df4da9d8f` |
+
+La guía se comparte bajo [CC BY 4.0](https://github.com/TecMarcX/VIDGEMSKILL/blob/v0.0.11/LICENSE). La app mantiene la [licencia privada de TecMarcX](https://github.com/TecMarcX/VIDGEMSKILL/blob/v0.0.11/Licencia-VIDGEM-PRO.txt).

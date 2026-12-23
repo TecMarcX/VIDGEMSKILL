@@ -29,7 +29,7 @@ class Release(unittest.TestCase):
         self.assertEqual(hashlib.sha256(old).hexdigest(),
                          "19fe3726cc025d497a60392bba60e0ac4381dea6ce54af0afdce94c6a6caa38d")
         self.assertEqual(len(old.splitlines()), 2384)
-        # The v0.0.10 reorganization changes reading order. Check the last
+        # The v0.0.11 reorganization changes reading order. Check the last
         # append-only release here and compare the reorganized text separately.
         previous = subprocess.check_output(["git", "show", "v0.0.9:VIDGEMSKILL.md"], cwd=ROOT)
         lines = iter(previous.splitlines(keepends=True))
@@ -180,7 +180,7 @@ class AndroidPackage(unittest.TestCase):
     @unittest.skipUnless(shutil.which("aapt"), "Requires Android SDK build-tools")
     def test_android_manifest(self):
         info = subprocess.check_output(["aapt", "dump", "badging", APK], text=True)
-        self.assertIn("name='com.techmarx.perfiles.studio' versionCode='25' versionName='1.5.0'", info)
+        self.assertIn("name='com.techmarx.perfiles.studio' versionCode='26' versionName='1.5.0'", info)
         self.assertIn("sdkVersion:'29'", info)
         self.assertIn("targetSdkVersion:'36'", info)
         self.assertEqual(re.findall(r"^uses-permission: name='([^']+)'", info, re.M),

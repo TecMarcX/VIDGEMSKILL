@@ -1,4 +1,4 @@
-"""Regression checks for VIDGEMSKILL v0.0.10 and its signed Android distribution."""
+"""Regression checks for VIDGEMSKILL v0.0.11 and its signed Android distribution."""
 from collections import Counter
 import hashlib
 import json
@@ -24,7 +24,7 @@ for section in ("Ajuste de la lupa", "Verificación de la lectura bajo",
 
 class Reading(unittest.TestCase):
     def test_navigation(self):
-        self.assertIn("**Versión publicada v0.0.10.**", MD[:1200])
+        self.assertIn("**Versión publicada v0.0.11.**", MD[:1200])
         titles = re.findall(r"^#+ (.*)$", MD, re.M)
         anchors = Counter(re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in titles)
         for link in re.findall(r"\]\(#([^)]+)\)", MD):
@@ -130,9 +130,20 @@ console.log(JSON.stringify(Array.from({length: 31}, (_, f) => huella(f, 5, 25, 1
 
 
 class Distribution(unittest.TestCase):
+    def test_release_assets(self):
+        changes = (ROOT / "CAMBIOS.md").read_text(encoding="utf-8")
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        prefix = "https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.11/"
+        for name in ("README.md", "VIDGEMSKILL.md", APK.name):
+            self.assertIn(prefix + name, changes)
+            self.assertIn(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), changes)
+        self.assertIn("v0.0.11", readme)
+        self.assertIn("](CAMBIOS.md)", readme)
+        self.assertNotIn("releases/download/v0.0.10/", readme + changes)
+
     def test_signed_update_channel(self):
         data = json.loads((ROOT / "vidgem-pro.json").read_text())
-        self.assertEqual(data, dict(versionName="1.5.0", versionCode=25,
+        self.assertEqual(data, dict(versionName="1.5.0", versionCode=26,
                                     size=APK.stat().st_size, sha256=hashlib.sha256(APK.read_bytes()).hexdigest()))
         with zipfile.ZipFile(APK) as z:
             code = z.read("classes2.dex")

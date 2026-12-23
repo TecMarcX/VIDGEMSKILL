@@ -140,7 +140,7 @@ class Distribution(unittest.TestCase):
                 self.assertIn(topic["target"], SKILL)
 
     def test_credits_and_distribution(self):
-        link = f"https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.10/{APK.name}"
+        link = f"https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.11/{APK.name}"
         self.assertIn(link, (ROOT / "README.md").read_text(encoding="utf-8"))
         self.assertEqual(list(ROOT.glob("VIDGEM-PRO-*.apk")), [APK])
         with zipfile.ZipFile(APK) as current:
