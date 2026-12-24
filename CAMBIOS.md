@@ -2,6 +2,7 @@
 
 ## VIDGEM PRO 1.6.1
 
+- Al entrar, Gemini y Antigravity crean los perfiles 1 a 5 por defecto, sin tener que agregarlos uno por uno. El sexto aparece en la página siguiente y en la tanda de abajo. Si después se borra uno de esos cinco, no se vuelve a crear solo.
 - Se corrigió el cierre al abrir la app. Android rechazaba `MainActivity.refresh()` por un registro mal usado al dibujar las páginas de perfiles.
 - Se corrigió el regreso de la tanda de perfiles 6 en adelante a la tanda 1–5. Al pintar los colores de la barra, se perdía el número de tanda, la flecha hacia arriba quedaba desactivada y no volvía. Vale igual para Gemini y Antigravity.
 - Se corrigió el cierre al abrir un usuario, al entrar a un perfil y al agregar. Al elegir un perfil en la barra, Android recibía un número en lugar del Intent y rechazaba la clase. También se devolvieron los colores de la barra inferior y de los números de página, que habían quedado transparentes.
