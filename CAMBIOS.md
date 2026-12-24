@@ -3,6 +3,7 @@
 ## VIDGEM PRO 1.6.1
 
 - Se corrigió el cierre al abrir la app. Android rechazaba `MainActivity.refresh()` por un registro mal usado al dibujar las páginas de perfiles.
+- Se corrigió el regreso de la tanda de perfiles 6 en adelante a la tanda 1–5. Al pintar los colores de la barra, se perdía el número de tanda, la flecha hacia arriba quedaba desactivada y no volvía. Vale igual para Gemini y Antigravity.
 - Se corrigió el cierre al abrir un usuario, al entrar a un perfil y al agregar. Al elegir un perfil en la barra, Android recibía un número en lugar del Intent y rechazaba la clase. También se devolvieron los colores de la barra inferior y de los números de página, que habían quedado transparentes.
 
 - En **Todos los perfiles**, tanto en Gemini como en Antigravity, se muestran cinco perfiles por página. Las flechas izquierda y derecha cambian de página, y también se puede tocar el número de página. En la primera página, la flecha izquierda no salta a la última.
@@ -52,7 +53,7 @@
 | Archivo o certificado | Huella |
 | --- | --- |
 | VIDGEMSKILL.md | `932f4118e1e76ed16c2e74ce350591100cb34c4891ad633631d7dfe84457c190` |
-| VIDGEM-PRO-1.6.1.apk | `9cfa2210f608d1201c64ee4201455d2ff6c7a8a02888fd02b45b08ce020baa55` |
+| VIDGEM-PRO-1.6.1.apk | `e3e67dd1c2ca3909d7e54539a2acdb17cb0609edeabe17b1e40c7ae5716081ff` |
 | README.md | `8153f0cc20d2fac745872e4575b1b1d3faa3cf1bc708a68cc9adc5008514a668` |
 | Certificado de firma de TecMarcX | `0e3cb0ed109d9e446e0a238de16d454b6509d6115fb7e38f3b2e728df4da9d8f` |
 
