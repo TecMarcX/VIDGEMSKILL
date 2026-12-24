@@ -16,7 +16,7 @@
 | Archivo | Para qué sirve |
 | --- | --- |
 | [VIDGEMSKILL.md](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.11/VIDGEMSKILL.md) | Adjunta este archivo en Gemini junto con tu encargo. Es la guía completa. |
-| [VIDGEM-PRO-1.5.0.apk](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.11/VIDGEM-PRO-1.5.0.apk) | Instala o actualiza la app de Android 10 o posterior. Incluye la misma guía. |
+| [VIDGEM-PRO-1.6.1.apk](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.11/VIDGEM-PRO-1.6.1.apk) | Instala o actualiza la app de Android 10 o posterior. Incluye la misma guía. |
 | [README.md](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.11/README.md) | Consulta cómo preparar una ficha, elegir voces, adjuntar la guía y actualizar la app. |
 | CAMBIOS.md | Este resumen de cambios, pruebas y huellas de los archivos. |
 
