@@ -113,6 +113,7 @@ description: "Dirige, anima, renderiza y verifica videos verticales en 2D y 2.5D
 | Extender «solo la botella en 3D» al fondo, las manos o la escena siguiente. | Aplica el cambio únicamente a la botella y conserva el resto aprobado. | Compara [alcance y exclusiones](#alcance-visual-de-la-pieza-y-sus-correcciones) por capa y tramo. |
 | Repetir el mismo efecto en gestos distintos o añadir sonidos excluidos. | Varía el [sonido por causa](#refuerzo-de-efectos-sonoros-y-transiciones-con-difuminado). «Solo voz» deja solo voz, «sin audio» exige silencio y «sin música» conserva las demás capas permitidas. | Escucha la [mezcla](#decisión-musical) completa y sus colas. |
 | Dar por bueno un fallo porque la segunda aparición coincide o porque un pase salió limpio. | Corrige el primer defecto, conserva lo aprobado y reinicia los dos pases sobre la nueva exportación. | Exige [dos informes independientes](#comprobación-de-la-cobertura-de-la-última-exportación) del mismo archivo, sin discrepancias ni pendientes. |
+| Mapas de países, regiones o costas dibujados con coordenadas aproximadas o escritas a mano. | Todo mapa debe cargarse desde un GeoJSON/TopoJSON real (p. ej. Natural Earth `world-atlas` `countries-10m.json` / `50m.json` o equivalente) con proyección proporcional (`cos(lat)` o Mercator). | Compruébalo en la web, con referencias y búsquedas. |
 
 **Ejemplo de decisión combinada.** Ante «el filtro retiene las partículas, más movimiento, sin texto y sin 3D», sigue el flujo por capas, detén las partículas en la malla al oír «retiene» y deja avanzar el líquido. Silencia la reproducción. Comprueba que se ve qué queda en la malla y qué la atraviesa sin necesidad de rótulos. Ningún ejemplo autoriza a insertar ese filtro en otro tema.
 
@@ -2098,6 +2099,15 @@ Revisa y elimina sistemáticamente estos nueve fallos antes de dar por buena cua
 | **Banding en degradados** | Degradados suaves de 8 bits comprimidos por H.264 sin ruido ordenado. | Aplica *dithering* determinista (`±1/255` con semilla fija) y codifica con `-crf 15..16` y `-pix_fmt yuv420p`. |
 | **Texto montado sobre el bisel** | Colocar títulos, cifras o iconos demasiado cerca del canto inclinado. | Respeta un margen interior (`inset >= bevelWidth + 8 px`) para que todo texto e icono viva sobre la superficie plana frontal. |
 
+#### Cartografía real obligatoria
+
+- Prohibido aproximar siluetas de países, fronteras o líneas de costa con listas de coordenadas escritas a mano.
+- Toda cartografía debe extraer la geometría real desde archivos vectoriales verificables (GeoJSON/TopoJSON como `world-atlas` / Natural Earth `10m` o `50m`, u otra fuente oficial equivalente) usando `geopandas`/`shapely` o parser equivalente.
+- Usar proyección que respete la proporción real (`cos(lat_media)` en equirectangular o Mercator); nunca estirar lon/lat linealmente sin corregir la escala.
+- Si el mapa lleva bandas térmicas, rutas u overlays sobre el litoral, deben seguir el arco real de la costa extraído de la misma geometría.
+- Cuando ayude al contexto, incluir países o regiones vecinas con relleno y borde sutiles.
+
+
 ---
 
 ## Texto en pantalla y encuadre limpio
@@ -2476,6 +2486,7 @@ Marca `FAIL` inmediato si falla cualquiera de estos 38 controles automáticos:
 4. **Auditoría Cartográfica Global y Nacional (`>= 350 vértices` en Mapamundi / `>= 70 vértices` por País + Lupa 100% Opaca):**
    - Si el video representa geografía real en un mapamundi SVG, incluida una red sobre ese mapa, cuenta el total de vértices SVG de las masas continentales y marca **`FAIL` inmediato si tiene menos de `350 vértices`** (prohibidos los mapamundis de 6 polígonos low-poly; exige `world-atlas` / GeoJSON real). Para mapas de un país individual, exige `>= 70 vértices` + países vecinos.
    - En todo `<OpticalMagnifier />`, verifica que el primer nodo pintado del grupo recortado por `<clipPath>` sea un `<circle>` con **`fillOpacity === 1` y `opacity === 1`** del color sólido exacto de la hoja/tarjeta para que jamás se trasluzca el texto `1.0×` debajo del texto ampliado. Mide [la palabra completa](#ajuste-de-la-lupa-a-la-palabra-completa) y el borde útil antes de la entrada y durante toda la lectura.
+- Confirmar en el fotograma de prueba que cualquier mapa proviene de un dataset geográfico real (no de un polígono inventado), que la proporción no está deformada, que los pines caen en la coordenada real de la ciudad y que ninguna tarjeta, etiqueta o marca tapa extremos del territorio (p. ej. Tumbes o Tacna). Si no cumple, bloquear el render hasta corregir.
 
 #### 5–11 · Anatomía, postura y apoyos
 

@@ -2,7 +2,7 @@
 
 Con **VIDGEMSKILL** puedes darle a Gemini Helium un tema y las instrucciones para producir un video vertical con narración, animación y texto para publicar. También sirve para preparar un tutorial con tus capturas. Puedes usar la skill directamente en Gemini o preparar el encargo con **VIDGEM PRO** en Android.
 
-**[Descargar VIDGEMSKILL.md](https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/heads/main/VIDGEMSKILL.md)** · [Publicación v0.0.11](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.11)
+**[Descargar VIDGEMSKILL.md](https://github.com/TecMarcX/VIDGEMSKILL/raw/refs/heads/main/VIDGEMSKILL.md)** · [Publicación v0.0.11a · CORRECCION DE BUGS 1](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.11a)
 
 La skill es **100 % de código abierto** y se comparte con [CC BY 4.0](LICENSE). VIDGEM PRO tiene la [licencia privada de TecMarcX](https://github.com/TecMarcX/VIDGEMSKILL/blob/main/Licencia-VIDGEM-PRO.txt).
 
@@ -30,6 +30,14 @@ Indica el tema y tu marca. `Marca:`, `Cuenta:` o `Usuario:` añaden un texto gri
 Si no pones duración, la skill apunta a 60 segundos. También puedes contarle a Gemini lo que quieres en líneas separadas, sin etiquetas. Para un tutorial, adjunta las capturas o los clips e indica qué pasos quieres mostrar.
 
 En [Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/commands.md#L523-L538), guarda el archivo en tu carpeta de trabajo y empieza el mensaje con `@VIDGEMSKILL.md` seguido de tu pedido.
+
+## CORRECCION DE BUGS 1 · v0.0.11a · VIDGEM PRO 1.6.1a
+
+- Se quitó la pantalla «Perfil / Cuenta N de Chrome / Abrir Gemini web / Todos los perfiles». Al entrar a un perfil, desde el inicio o desde las personitas de la parte baja, se abre Gemini o Antigravity directamente. Si sales de Gemini con atrás, vuelves a la lista de perfiles.
+- **Nuevo chat**, en la barra de Chrome, abre el chat nuevo directamente, sin pasar por esa pantalla, con la cuenta seleccionada en ese momento.
+- Se mantienen los cinco perfiles por defecto y el cambio de página o de tanda con las flechas.
+- La versión de Android sigue siendo 1.6.1 por dentro, con código interno 29, así que se instala encima de la 1.6.1 sin desinstalar. El archivo se llama `VIDGEM-PRO-1.6.1a.apk`.
+- La guía VIDGEMSKILL.md y la edición de Windows no cambian respecto de la v0.0.11.
 
 ## Qué trae la v0.0.11
 
@@ -88,7 +96,7 @@ Marca: sin marca de agua
 
 ## Cómo usar VIDGEM PRO 1.5.0
 
-**Instalación.** Descarga [el APK firmado de la versión 1.6.1](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.11/VIDGEM-PRO-1.6.1.apk) y ábrelo desde Descargas. Para actualizar, instala encima de la copia oficial anterior y conserva tus perfiles. Si Android muestra «No se instaló la app», comprueba el espacio, el permiso de instalación de la app que abre el archivo y si ya hay una copia con otra firma. Si persiste, incluye el modelo, la versión de Android y el código de error en el reporte. Evita desinstalar antes de guardar tus datos.
+**Instalación.** Descarga [el APK firmado de la versión 1.6.1a](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.11a/VIDGEM-PRO-1.6.1a.apk) y ábrelo desde Descargas. Para actualizar, instala encima de la copia oficial anterior y conserva tus perfiles. Si Android muestra «No se instaló la app», comprueba el espacio, el permiso de instalación de la app que abre el archivo y si ya hay una copia con otra firma. Si persiste, incluye el modelo, la versión de Android y el código de error en el reporte. Evita desinstalar antes de guardar tus datos.
 
 **Actualizaciones de la app.** La nueva numeración conserva el paquete y la firma de TecMarcX. El código interno sube de 24 a 26, por lo que Android reconoce la actualización desde la antigua 1.8.2. La compilación intermedia 25 también puede actualizarse. Instala esta versión una vez desde el enlace. A partir de ella, al volver a la pantalla de perfiles la app consulta [el manifiesto de versiones](vidgem-pro.json) de GitHub. Tras una consulta correcta espera 12 horas antes de volver a consultar automáticamente. **Actualizar app** permite comprobarlo en cualquier momento.
 
@@ -187,9 +195,9 @@ Si se adelantó un texto, se marcó el botón equivocado o se cortó la voz al f
 
 ## Versiones y licencia
 
-La versión actual es [v0.0.11](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.11). Puedes [comparar los cambios con la v0.0.9](https://github.com/TecMarcX/VIDGEMSKILL/compare/v0.0.9...v0.0.11). Las versiones anteriores están en [Releases](https://github.com/TecMarcX/VIDGEMSKILL/releases).
+La versión actual es [v0.0.11a · CORRECCION DE BUGS 1](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v0.0.11a). Puedes [comparar los cambios con la v0.0.11](https://github.com/TecMarcX/VIDGEMSKILL/compare/v0.0.11...v0.0.11a). Las versiones anteriores están en [Releases](https://github.com/TecMarcX/VIDGEMSKILL/releases).
 
-La skill y el README se publican bajo [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](LICENSE). Puedes compartirlos y adaptarlos, también para uso comercial, si das crédito a **TecMarcX** (antes MarcoAF02X), enlazas la licencia e indicas qué cambiaste. Para citar esta versión puedes usar «VIDGEMSKILL v0.0.11, de TecMarcX, CC BY 4.0» con los enlaces al archivo y a la licencia.
+La skill y el README se publican bajo [Creative Commons Atribución 4.0 Internacional (CC BY 4.0)](LICENSE). Puedes compartirlos y adaptarlos, también para uso comercial, si das crédito a **TecMarcX** (antes MarcoAF02X), enlazas la licencia e indicas qué cambiaste. Para citar esta versión puedes usar «VIDGEMSKILL v0.0.11a, de TecMarcX, CC BY 4.0» con los enlaces al archivo y a la licencia.
 
 Gemini, Remotion, HyperFrames, [Sculta](https://github.com/wrong-nebula/sculta/blob/v0.4.7/LICENSE) y los recursos que uses en tu proyecto se rigen por sus propios términos y licencias. Revisa esos permisos antes de publicar un video y guarda las atribuciones en `FUENTES.md`.
 
@@ -213,6 +221,6 @@ VIDGEMSKILL helps you make vertical videos with **Gemini Helium**. It was develo
 2. Tell Gemini to follow it. Give it a topic and add `Marca: YourName` for a faint, centered watermark, or say «sin marca de agua» to skip it. For a flexible length, try `DURACION: 40s or longer`. Add screenshots or recordings for a walkthrough. To request English narration, add `EXTRAS: Use English narration`.
 3. Rendering requires a code-enabled session that can encode video. The skill delivers a vertical MP4 and a TXT with suggested titles, descriptions and hashtags for TikTok and YouTube. The editable project ZIP is available on request.
 
-The [Android 1.6.1 APK](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.11/VIDGEM-PRO-1.6.1.apk) includes VIDGEMSKILL v0.0.11. **Update MD** refreshes the file from the profile toolbar. **Update app** checks for signed APK updates. Android asks before installing. The version code advances to 26, so you can update from the previous 1.8.2 without uninstalling. The default **Plata polar** theme uses neutral grays and soft white. All themes have static backgrounds. A previous Grafito selection switches to Plata polar. Antigravity Remote copies up to five Gemini profiles once and keeps edits separate. Open the coffee section in Credits to unlock nine themes for free. Use Settings to change the theme and control the logo and intro animations. Switch languages in the top right, choose **Quick topic** or arrange blocks in the scene editor, then copy the prompt. Paste it in Gemini, attach the Markdown and review the message before sending it. The skill is licensed under CC BY 4.0. The publicly downloadable APK has a separate proprietary license.
+The [Android 1.6.1a APK](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.11a/VIDGEM-PRO-1.6.1a.apk) includes VIDGEMSKILL v0.0.11. This bug-fix release removes the intermediate «Abrir Gemini web» screen: opening a profile or tapping new chat goes straight to Gemini or Antigravity. **Update MD** refreshes the file from the profile toolbar. **Update app** checks for signed APK updates. Android asks before installing. The version code advances to 26, so you can update from the previous 1.8.2 without uninstalling. The default **Plata polar** theme uses neutral grays and soft white. All themes have static backgrounds. A previous Grafito selection switches to Plata polar. Antigravity Remote copies up to five Gemini profiles once and keeps edits separate. Open the coffee section in Credits to unlock nine themes for free. Use Settings to change the theme and control the logo and intro animations. Switch languages in the top right, choose **Quick topic** or arrange blocks in the scene editor, then copy the prompt. Paste it in Gemini, attach the Markdown and review the message before sending it. The skill is licensed under CC BY 4.0. The publicly downloadable APK has a separate proprietary license.
 
 Found a problem? Open an [issue](https://github.com/TecMarcX/VIDGEMSKILL/issues/new) in your language. Include the skill version, the prompt you can share, the timestamp, and what you expected to see.

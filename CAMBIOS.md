@@ -1,6 +1,30 @@
-# VIDGEMSKILL v0.0.11 · VIDGEM PRO 1.5.0
+# VIDGEMSKILL v0.0.11a · CORRECCION DE BUGS 1 · VIDGEM PRO 1.6.1a
 
-## VIDGEM PRO 1.6.1
+## CORRECCION DE BUGS 1 · VIDGEM PRO 1.6.1a
+
+- Se quitó la pantalla «Perfil / Cuenta N de Chrome / Abrir Gemini web / Todos los perfiles». Al entrar a un perfil, desde el inicio o desde las personitas de la parte baja, se abre Gemini o Antigravity directamente. Si sales de Gemini con atrás, vuelves a la lista de perfiles y no a esa pantalla.
+- **Nuevo chat** abre el chat nuevo directamente, sin pasar por esa pantalla, con la cuenta seleccionada en ese momento. Si Chrome no se puede abrir, aparece un aviso para instalarlo o activarlo y se vuelve a la lista de perfiles.
+- Se mantienen los cinco perfiles por defecto y el cambio de página o de tanda con las flechas, tanto en Gemini como en Antigravity.
+- La barra superior de Chrome no cambia.
+- La versión de Android sigue siendo 1.6.1 por dentro, con código interno 29 y la misma firma, para que la actualización llegue a quien tiene la 1.6.1 con código 28. El archivo de la release v0.0.11a se llama `VIDGEM-PRO-1.6.1a.apk`.
+- La guía VIDGEMSKILL.md no cambia respecto de la v0.0.11.
+- La edición de Windows no cambia en esta publicación.
+
+[Cambios desde la publicación v0.0.11](https://github.com/TecMarcX/VIDGEMSKILL/compare/v0.0.11...v0.0.11a) · [Guía de uso](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.11a/README.md)
+
+## Qué descargar
+
+| Archivo | Para qué sirve |
+| --- | --- |
+| [VIDGEMSKILL.md](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.11a/VIDGEMSKILL.md) | Adjunta este archivo en Gemini junto con tu encargo. Es la guía completa. |
+| [VIDGEM-PRO-1.6.1a.apk](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.11a/VIDGEM-PRO-1.6.1a.apk) | Instala o actualiza la app de Android 10 o posterior. Incluye la misma guía. |
+| [VIDGEM-PRO-1.5.0-Windows-x64.exe](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.11a/VIDGEM-PRO-1.5.0-Windows-x64.exe) | Edición de Windows, sin cambios respecto de la v0.0.11. |
+| [README.md](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.11a/README.md) | Consulta cómo preparar una ficha, elegir voces, adjuntar la guía y actualizar la app. |
+| CAMBIOS.md | Este resumen de cambios, pruebas y huellas de los archivos. |
+
+## Publicación anterior v0.0.11
+
+### VIDGEM PRO 1.6.1
 
 - Al entrar, Gemini y Antigravity crean los perfiles 1 a 5 por defecto, sin tener que agregarlos uno por uno. El sexto aparece en la página siguiente y en la tanda de abajo. Si después se borra uno de esos cinco, no se vuelve a crear solo.
 - Se corrigió el cierre al abrir la app. Android rechazaba `MainActivity.refresh()` por un registro mal usado al dibujar las páginas de perfiles.
@@ -53,9 +77,9 @@
 
 | Archivo o certificado | Huella |
 | --- | --- |
-| VIDGEMSKILL.md | `932f4118e1e76ed16c2e74ce350591100cb34c4891ad633631d7dfe84457c190` |
-| VIDGEM-PRO-1.6.1.apk | `e3e67dd1c2ca3909d7e54539a2acdb17cb0609edeabe17b1e40c7ae5716081ff` |
-| README.md | `8153f0cc20d2fac745872e4575b1b1d3faa3cf1bc708a68cc9adc5008514a668` |
+| VIDGEMSKILL.md | `38dbd7f3366df27217e3e1b3782a3fe3ea75daab9a296ddb0589d8f70d8cb536` |
+| VIDGEM-PRO-1.6.1a.apk | `c86e632e1f55c42a1d2f09028061c31d0e4ff4227998ae8cdad1afd2dd09c575` |
+| VIDGEM-PRO-1.5.0-Windows-x64.exe | `cb1d7d9828aa8d229af564784793bbff6be65c798c5a141b7abb78cf3f50ff28` |
 | Certificado de firma de TecMarcX | `0e3cb0ed109d9e446e0a238de16d454b6509d6115fb7e38f3b2e728df4da9d8f` |
 
-La guía se comparte bajo [CC BY 4.0](https://github.com/TecMarcX/VIDGEMSKILL/blob/v0.0.11/LICENSE). La app mantiene la [licencia privada de TecMarcX](https://github.com/TecMarcX/VIDGEMSKILL/blob/v0.0.11/Licencia-VIDGEM-PRO.txt).
+La guía se comparte bajo [CC BY 4.0](https://github.com/TecMarcX/VIDGEMSKILL/blob/v0.0.11a/LICENSE). La app mantiene la [licencia privada de TecMarcX](https://github.com/TecMarcX/VIDGEMSKILL/blob/v0.0.11a/Licencia-VIDGEM-PRO.txt).
