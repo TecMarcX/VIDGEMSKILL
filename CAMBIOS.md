@@ -1,5 +1,14 @@
 # VIDGEMSKILL v0.0.11 · VIDGEM PRO 1.5.0
 
+## VIDGEM PRO 1.6.1
+
+- En **Todos los perfiles**, tanto en Gemini como en Antigravity, se muestran cinco perfiles por página. Las flechas izquierda y derecha cambian de página, y también se puede tocar el número de página. En la primera página, la flecha izquierda no salta a la última.
+- Dentro de Gemini y de Antigravity, la barra inferior sigue mostrando cinco perfiles. Abajo a la derecha hay una flecha hacia arriba y otra hacia abajo. La flecha hacia abajo muestra la siguiente tanda, solo con los perfiles que ya existen, y la flecha hacia arriba vuelve a la tanda anterior.
+- No se agregó ningún aviso que obligue a iniciar sesión en Google. El botón que ya estaba dentro de **Editar perfil** se mantiene.
+- La versión de Android es 1.6.1, con código interno 28 y la misma firma. El archivo de la release v0.0.11 sigue llamándose `VIDGEM-PRO-1.5.0.apk`, y su contenido ahora es la 1.6.1.
+- La edición de Windows no cambia en esta publicación.
+
+
 [Cambios desde la última publicación v0.0.9](https://github.com/TecMarcX/VIDGEMSKILL/compare/v0.0.9...v0.0.11) · [Guía de uso](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v0.0.11/README.md)
 
 ## Qué descargar
@@ -40,7 +49,7 @@
 | Archivo o certificado | Huella |
 | --- | --- |
 | VIDGEMSKILL.md | `932f4118e1e76ed16c2e74ce350591100cb34c4891ad633631d7dfe84457c190` |
-| VIDGEM-PRO-1.5.0.apk | `05e6359417d3167279be468acc9b88901cc6e040e92a71d8572814e5b0ce5f6a` |
+| VIDGEM-PRO-1.5.0.apk | `afb4233f2cf0299ef88fb79cf2c87ea10f91f173eb5eb074778666e260bdc9ec` |
 | README.md | `8153f0cc20d2fac745872e4575b1b1d3faa3cf1bc708a68cc9adc5008514a668` |
 | Certificado de firma de TecMarcX | `0e3cb0ed109d9e446e0a238de16d454b6509d6115fb7e38f3b2e728df4da9d8f` |
 
