@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.glb binary
+*.apk binary
+*.exe binary
+*.zip binary
+*.png binary
+*.wav binary
+*.jpg binary

@@ -1,0 +1,86 @@
+{
+  "cristal": {
+    "hz": 48000,
+    "muestras": 30000,
+    "ancla": 96,
+    "accion": "contacto breve con vidrio íntegro"
+  },
+  "ceramica": {
+    "hz": 48000,
+    "muestras": 16608,
+    "ancla": 96,
+    "accion": "taza apoyada en superficie firme"
+  },
+  "mesa": {
+    "hz": 48000,
+    "muestras": 10512,
+    "ancla": 96,
+    "accion": "apoyo seco de objeto sobre madera"
+  },
+  "papel": {
+    "hz": 48000,
+    "muestras": 20160,
+    "ancla": 9408,
+    "accion": "página al cruzar el lomo"
+  },
+  "rotulo": {
+    "hz": 48000,
+    "muestras": 5136,
+    "ancla": 96,
+    "accion": "confirmación tipográfica discreta"
+  },
+  "lapiz": {
+    "hz": 48000,
+    "muestras": 14928,
+    "ancla": 96,
+    "accion": "punta al tocar el papel"
+  },
+  "interruptor": {
+    "hz": 48000,
+    "muestras": 6288,
+    "ancla": 96,
+    "accion": "clic mecánico y retorno"
+  },
+  "bisagra": {
+    "hz": 48000,
+    "muestras": 15840,
+    "ancla": 8640,
+    "accion": "cierre de articulación con tope"
+  },
+  "tela": {
+    "hz": 48000,
+    "muestras": 19536,
+    "ancla": 9408,
+    "accion": "pico del roce de manga o abrigo"
+  },
+  "paso-blando": {
+    "hz": 48000,
+    "muestras": 11952,
+    "ancla": 96,
+    "accion": "talón en superficie amortiguada"
+  },
+  "paso-duro": {
+    "hz": 48000,
+    "muestras": 11376,
+    "ancla": 96,
+    "accion": "zapato con suela firme"
+  },
+  "deslizar": {
+    "hz": 48000,
+    "muestras": 14352,
+    "ancla": 6864,
+    "accion": "cruce de dos planos contiguos"
+  },
+  "acercar": {
+    "hz": 48000,
+    "muestras": 15792,
+    "ancla": 8304,
+    "accion": "llegada de travelling corto"
+  },
+  "agua": {
+    "hz": 48000,
+    "muestras": 11712,
+    "ancla": 96,
+    "accion": "contacto de gota con agua"
+  }
+}

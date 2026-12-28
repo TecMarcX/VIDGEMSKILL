@@ -1,0 +1,110 @@
+{
+  "lino": {
+    "lado_m": 0.106,
+    "escala_relieve_mm": 0.23,
+    "uso": "camisa, cortina o estuche de tejido plano",
+    "resolucion": 256,
+    "color_base": "#bdab91",
+    "rugosidad_media": 0.8098,
+    "metalico": 0
+  },
+  "roble": {
+    "lado_m": 0.45,
+    "escala_relieve_mm": 0.29,
+    "uso": "tapa de mesa, canto o zócalo con veta",
+    "resolucion": 256,
+    "color_base": "#a36b43",
+    "rugosidad_media": 0.5041,
+    "metalico": 0
+  },
+  "papel": {
+    "lado_m": 0.22,
+    "escala_relieve_mm": 0.052,
+    "uso": "fibra de hoja, cartulina o cubierta mate",
+    "resolucion": 256,
+    "color_base": "#eee8db",
+    "rugosidad_media": 0.83,
+    "metalico": 0
+  },
+  "gres": {
+    "lado_m": 0.32,
+    "escala_relieve_mm": 0.72,
+    "uso": "arcilla cocida con esmalte mineral",
+    "resolucion": 256,
+    "color_base": "#598789",
+    "rugosidad_media": 0.2212,
+    "metalico": 0
+  },
+  "acero": {
+    "lado_m": 0.3,
+    "escala_relieve_mm": 0.035,
+    "uso": "chapa pulida a cepillo, sin pintura",
+    "resolucion": 256,
+    "color_base": "#bcc0c5",
+    "rugosidad_media": 0.31,
+    "metalico": 1
+  },
+  "goma": {
+    "lado_m": 0.18,
+    "escala_relieve_mm": 0.32,
+    "uso": "suela, junta o empuñadura moldeada",
+    "resolucion": 256,
+    "color_base": "#383d48",
+    "rugosidad_media": 0.73,
+    "metalico": 0
+  },
+  "pizarra": {
+    "lado_m": 0.7,
+    "escala_relieve_mm": 1.25,
+    "uso": "placa, muro o baldosa estratificada",
+    "resolucion": 256,
+    "color_base": "#505b62",
+    "rugosidad_media": 0.71,
+    "metalico": 0
+  },
+  "cuero": {
+    "lado_m": 0.18,
+    "escala_relieve_mm": 0.3,
+    "uso": "correa, cubierta, tapizado de grano fino",
+    "resolucion": 256,
+    "color_base": "#864b31",
+    "rugosidad_media": 0.4705,
+    "metalico": 0
+  },
+  "sarga": {
+    "lado_m": 0.085,
+    "escala_relieve_mm": 0.17,
+    "uso": "costura, pantalón o chaqueta de algodón",
+    "resolucion": 256,
+    "color_base": "#384f6e",
+    "rugosidad_media": 0.8098,
+    "metalico": 0
+  },
+  "yeso": {
+    "lado_m": 0.65,
+    "escala_relieve_mm": 0.81,
+    "uso": "pared o cielo raso de grano blanco",
+    "resolucion": 256,
+    "color_base": "#d2c3ae",
+    "rugosidad_media": 0.86,
+    "metalico": 0
+  },
+  "fieltro": {
+    "lado_m": 0.08,
+    "escala_relieve_mm": 0.18,
+    "uso": "paño, interior de estuche, base de apoyo",
+    "resolucion": 256,
+    "color_base": "#4e786c",
+    "rugosidad_media": 0.87,
+    "metalico": 0
+  },
+  "corcho": {
+    "lado_m": 0.23,
+    "escala_relieve_mm": 0.65,
+    "uso": "tapón, tablón o salvamanteles",
+    "resolucion": 256,
+    "color_base": "#bd8755",
+    "rugosidad_media": 0.725,
+    "metalico": 0
+  }
+}
