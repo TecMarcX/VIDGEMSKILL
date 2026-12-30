@@ -1,6 +1,6 @@
-# VIDGEMSKILL · Beta 1.0.0
+# VIDGEMSKILL 1.0.1 · VIDGEM PRO 1.0.0
 
-**De una frase a una escena que se entiende al verla.** Creé VIDGEMSKILL para dirigir videos verticales en Gemini Helium. La comparto para que cualquiera pueda usarla, adaptarla y aprender de ella. Si prefieres preparar el encargo desde una app, VIDGEM PRO organiza los perfiles, los prompts, las escenas y el historial.
+**De una frase a una escena que se entiende al verla.** Creé VIDGEMSKILL para dirigir videos verticales en Gemini Helium y Neon. La comparto para que cualquiera pueda usarla, adaptarla y aprender de ella. Si prefieres preparar el encargo desde una app, VIDGEM PRO organiza los perfiles, los prompts, las escenas y el historial.
 
 [Descargar la beta](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v1.0.0) · [Guía de Windows](WINDOWS.md) · [Modelos y sonidos](assets/README.md) · [Cambios y pruebas](CAMBIOS.md)
 
@@ -13,6 +13,8 @@
 
 Los cuatro archivos son gratuitos. La skill se puede usar sin instalar las aplicaciones. Gemini y los demás servicios externos tienen sus propias condiciones, límites y posibles costes.
 
+**La guía se actualiza por separado.** En los activos de la beta `v1.0.0`, el MD y el ZIP contienen la guía **1.0.1**. Los instaladores originales incluyen la **1.0.0** para trabajar sin conexión. En Android pulsa **Actualizar MD** con conexión o descarga directamente el MD de arriba. En Windows puedes adjuntar esa misma descarga. Comprueba `VIDGEMSKILL 1.0.1` al principio del archivo. El código fuente que GitHub genera desde la etiqueta corresponde a la edición inicial.
+
 ## Tu primer video
 
 1. **Descarga y adjunta un solo archivo.** Usa el MD si tu sesión permite abrirlo y procesarlo como archivo. Si el chat lo recorta o solo admite texto, descarga [LECTURA.txt](https://raw.githubusercontent.com/TecMarcX/VIDGEMSKILL/main/assets/LECTURA.txt) y adjúntalo en su lugar.
@@ -24,6 +26,23 @@ Los cuatro archivos son gratuitos. La skill se puede usar sin instalar las aplic
 4. **Revisa el resultado.** En una sesión con herramientas de ejecución y renderizado, el flujo completo prepara el HTML de publicación, el MP4 y la portada vertical. Comprueba la voz, los primeros fotogramas de cada acción y la legibilidad de los textos antes de publicar.
 
 `LECTURA.txt` conserva las reglas y el código. Sustituye los datos binarios por el nombre, el tamaño y la huella de cada recurso. Si el modelo necesita utilizar uno de ellos, facilita ese archivo desde el ZIP. El tamaño de los adjuntos y la capacidad de contexto son límites diferentes. El modelo y las herramientas disponibles determinan cuánto puede procesarse en cada sesión.
+
+## Cómo se anima una explicación
+
+El modo inicial usa **2.5D a 60 fps**. Cada plano identifica qué se mueve, qué lo impulsa y qué cambia en consecuencia. La guía incluye 64 familias de rigs, conjuntos de piezas y controles que permiten animar desde una mano hasta una válvula o una red de datos. La actuación exagera el esfuerzo y la reacción según el tema. El encuadre puede quedarse quieto y la acción debe seguir entendiéndose.
+
+> Un video sobre qué carajo es GitHub. 90 s a más. Chill, lisuriento y cuestionador. Marca TecMarcX.
+
+En este ejemplo, dos personas parten del mismo archivo. Las ramas se separan, una modificación choca con otra y la decisión del equipo se ve en la línea que finalmente queda. La duración apunta a cerrar cerca de 90 s. Si hace falta explicar la resolución del conflicto, el video se extiende lo justo para entenderla. La misma lógica rige para «60 s a más» o cualquier otro mínimo.
+
+| Pedido | Cómo se trata |
+| --- | --- |
+| «Busca fotos reales» o «guíate por la captura» | Las imágenes ayudan a estudiar formas y relaciones. Se dibuja o modela la acción por código. La guía excluye generar imágenes con Nano Banana y otros generadores. |
+| «Combina esta foto con animación encima» | La foto autorizada aparece solo en la zona y el tiempo pedidos. Se ancla el mecanismo animado a la foto y se verifica su acción por separado. |
+| «Explica ChatGPT» en un encargo de video | Se contrasta el distintivo con fuentes oficiales. Sin una referencia verificable se muestra cómo funciona el producto y se omite el logo. |
+| «Solo la pinza en 3D» | Se usa volumen en la pieza indicada y capas en el resto, con un reloj común de 45 fps. |
+
+La guía pide investigar con la red disponible y permitida. Cuando falta acceso, continúa con fuentes locales sin pedir credenciales. Un archivo de instrucciones no puede habilitar la navegación ni instalar capacidades en el modelo. Consulta el [ensayo de lectura con ejemplos](QA-RIGS.md).
 
 ## Qué controla la skill
 

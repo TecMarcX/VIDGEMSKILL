@@ -159,6 +159,12 @@ def auditar_vg(plan,palabras,pts,observado,origen=0,error_pts=0):
             _exige(isinstance(s,dict) and s.get("objetivo")==e["sfx"]["objetivo"], k+": objeto sonoro incorrecto")
             _literal(s.get("evidencia"))
             f=s["inicio_visible"]
+            tipo=e["sfx"].get("tipo")
+            _literal(s["objetivo"])
+            _exige(tipo in ("pasada","corte","contacto","detalle") and
+                   (tipo not in ("contacto","corte") or f==j) and
+                   (tipo!="pasada" or (_indice(f) and fila["fin"]-f>=2)),
+                   k+": causa o instante del efecto incorrectos")
             _exige(_indice(f) and f<=j and 0<=_tiempo(s["ataque_pts"])-base-reloj[f]<=1/fps,
                     k+": ataque desfasado del inicio visible")
             acento=_tiempo(s["acento_pts"])-base
@@ -207,3 +213,41 @@ def vigencia_vg(manifiesto,hash_archivo,pases):
             fin=max(fin,hasta)
         _exige(fin==n,k+": revisión truncada")
     return sorted(firmas)
+
+def fuentes_rig_vg(nodos,salida,intervalo,actores,permisos=()):
+    """Comprueba las dependencias reales del tramo. No observa el MP4."""
+    a,b=intervalo
+    _exige(_indice(a) and _indice(b) and a<b,"Intervalo de fuentes")
+    grafo=_unicos(nodos)
+    autorizados=_unicos(permisos)
+    vistos=set()
+    camino=set()
+    def visitar(k):
+        k=_literal(k)
+        if k in vistos: return
+        _exige(k in grafo and k not in camino,k+": dependencia ausente o ciclo")
+        camino.add(k)
+        n=grafo[k]
+        clase=n.get("clase")
+        _exige(clase in ("pieza","material","efecto","composicion","original"),
+               k+": fuente de estudio, generada o sin clasificar")
+        _literal(n.get("origen"))
+        deps=n.get("usa")
+        _exige(type(deps) is list and (clase!="composicion" or deps),k+": faltan entradas")
+        if clase=="original":
+            r=autorizados.get(k)
+            _exige(r and r.get("origen")==n["origen"] and
+                   _indice(r.get("inicio")) and _indice(r.get("fin")) and
+                   r["inicio"]<=a<b<=r["fin"],k+": original fuera de permiso")
+            for campo in ("cita","licencia","region"):
+                _literal(r.get(campo))
+            _exige(r["region"]==n.get("region"),k+": otra region")
+        for d in deps: visitar(d)
+        vistos.add(k)
+        camino.remove(k)
+    visitar(salida)
+    _exige(type(actores) is list and actores,"Falta la pieza que realiza el verbo")
+    for k in actores:
+        _exige(k in vistos and grafo[k]["clase"]=="pieza",k+": sin modelo en salida")
+        _literal(grafo[k].get("control"))
+    return sorted(vistos)

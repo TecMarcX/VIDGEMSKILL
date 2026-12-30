@@ -17,7 +17,7 @@ class Lectura(unittest.TestCase):
         anclas = Counter(re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in titulos)
         anclas.update(re.findall(r'<a (?:name|id)="([^"]+)"', VISTA))
         enlaces = re.findall(r"\]\(#([^)]+)\)", VISTA)
-        self.assertEqual(len(enlaces), 843)
+        self.assertEqual(len(enlaces), 850)
         self.assertEqual({k: anclas[k] for k in enlaces if anclas[k] != 1}, {})
 
     def test_orden_y_cierre(self):
@@ -28,7 +28,7 @@ class Lectura(unittest.TestCase):
         sitios = [VISTA.index(p) for p in partes]
         self.assertEqual(sorted(sitios), sitios)
         sha = hashlib.sha256(MD).hexdigest()
-        self.assertTrue(VISTA.endswith(f"<!-- VG_LECTURA 1.0.0 ORIGINAL {sha} ACTIVOS 65 -->\n"))
+        self.assertTrue(VISTA.endswith(f"<!-- VG_LECTURA 1.0.1 ORIGINAL {sha} ACTIVOS 65 -->\n"))
 
     def test_el_texto_conserva_todo_el_contenido_operativo(self):
         pos = 0

@@ -27,7 +27,7 @@ for title in ("Referencia mínima para recorte", "Prueba de borde", "Comprobaci�
 
 class SkillLayout(unittest.TestCase):
     # Original source SHA-256: cafd1d31d516be1e1881a4c96701c38a455290afdc71dba69beb6384cb80b9ca.
-    # The expected digests below come from the unedited sections, joined with LF.
+    # Los pilares y controles originales siguen intactos. Las 53 decisiones reflejan la política 1.0.1.
     def check_section(self, lines, expected):
         self.assertEqual(hashlib.sha256("\n".join(lines).encode()).hexdigest(), expected)
 
@@ -57,14 +57,14 @@ class SkillLayout(unittest.TestCase):
         rows = [line for line in section.splitlines()
                 if line.startswith("| ") and not line.startswith(("| Entrada ", "| ---"))]
         self.assertEqual(len(rows), 53)
-        self.check_section(rows, "e037b2a0f1de535d97f3a6058d14d9469aa09364eda6ddb701a40ae4c0e8364f")
+        self.check_section(rows, "ab4ab497a4f3693f67f096abd226e5e88688a34d8876f4bfe6e69bbc75c57511")
 
     def test_tables_are_contiguous(self):
         # Exclude archival comments and literal snippets from the rendered tables.
         source = re.sub(r"<!--.*?-->", "", SKILL, flags=re.S)
         source = re.sub(r"^```[^\n]*\n.*?^```$", "", source, flags=re.M | re.S)
         tables = re.findall(r"(?:^\|[^\n]+\|\n)+", source, re.M)
-        self.assertEqual(len(tables), 158)
+        self.assertEqual(len(tables), 169)
         for block in tables:
             rows = block.splitlines()
             with self.subTest(header=rows[0]):

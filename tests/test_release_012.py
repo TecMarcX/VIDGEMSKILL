@@ -31,8 +31,8 @@ class Publicacion(unittest.TestCase):
         self.assertEqual(len(b), 5_000_000)
         self.assertFalse(b"\r" in b)
         self.assertTrue(b.startswith(b"---\nname: vidgemskill\n"))
-        self.assertEqual(b.count(b"<!-- VIDGEMSKILL 1.0.0 -->"), 1)
-        cuerpo, sello = b.rsplit(b"<!-- VG_FIN_SKILL 1.0.0 SHA256 ", 1)
+        self.assertEqual(b.count(b"<!-- VIDGEMSKILL 1.0.1 -->"), 1)
+        cuerpo, sello = b.rsplit(b"<!-- VG_FIN_SKILL 1.0.1 SHA256 ", 1)
         self.assertEqual(sello, sha(cuerpo).encode() + b" -->\n")
         self.assertEqual(len(re.findall(b"^VG_(?:GLTF|DATA)_1 ", b, re.M)), 65)
         self.assertEqual(sha(b), json.loads((DATOS / "indice.json").read_bytes())["sha256"])
@@ -45,6 +45,8 @@ class Publicacion(unittest.TestCase):
             self.assertEqual(z.read("VIDGEMSKILL.md"), GUIA.read_bytes())
             self.assertEqual(z.read("LICENSE"), (ROOT / "LICENSE").read_bytes())
             self.assertEqual(z.read("LECTURA.txt"), (DATOS / "LECTURA.txt").read_bytes())
+            self.assertEqual(z.read("HISTORIAL-1.0.0.txt"), (DATOS / "HISTORIAL-1.0.0.txt").read_bytes())
+            self.assertEqual(z.read("indice.json"), (DATOS / "indice.json").read_bytes())
             indice = json.loads(z.read("indice.json"))
             for fila in indice["activos"]:
                 self.assertEqual(sha(z.read("assets/" + fila["nombre"])), fila["sha256"])
@@ -86,7 +88,11 @@ class Publicacion(unittest.TestCase):
         self.assertEqual(struct.unpack_from("<H", b, pe+24+68)[0], 2)
         self.assertGreater(b.find(b'level="asInvoker"'), 0)
         self.assertEqual(b.find(b'requireAdministrator'), -1)
-        self.assertGreater(b.find(GUIA.read_bytes()), 0)
+        # La referencia exacta del EXE firmado es la misma guía de fábrica que trae el APK.
+        with zipfile.ZipFile(ROOT / "VIDGEM-PRO-1.0.0.apk") as apk:
+            original = apk.read("assets/VIDGEMSKILL.md")
+        self.assertEqual(sha(original), "29176b161a2aeec0f623361e46c317bc929b4cecfd1f2f9882ac0eaf1ac011a3")
+        self.assertGreater(b.find(original), 0)
         self.assertGreater(b.find(EXE.name.encode("utf-16le")), 0)
         self.assertGreaterEqual(len(base64.b64decode(m["signature"], validate=True)), 256)
 

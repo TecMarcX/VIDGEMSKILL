@@ -7,7 +7,7 @@ import json
 import re
 import zlib
 
-VERSION_VG = "1.0.0"
+VERSION_VG = "1.0.1"
 CIERRE_VG = re.compile(rb"<!-- VG_FIN_SKILL ([0-9]+\.[0-9]+\.[0-9]+) SHA256 ([a-f0-9]{64}) -->\n\Z")
 NOMBRE_VG = rb"(?:[a-z][a-z0-9_-]*/)?[a-zA-Z0-9_-]+\.(?:glb|sculta|png|wav|json|py|mjs)"
 BLOQUE_VG = re.compile(rb"^(VG_GLTF_1|VG_DATA_1) (" + NOMBRE_VG +

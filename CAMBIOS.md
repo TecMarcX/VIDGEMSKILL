@@ -2,6 +2,16 @@
 
 [Descargar la beta](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v1.0.0) · [Empezar con la guía](README.md) · [Usar Windows](WINDOWS.md) · [Explorar los recursos](assets/README.md)
 
+## Revisión de la guía 1.0.1
+
+Se actualizaron el Markdown y el ZIP de la beta. Los instaladores conservan su versión original. La guía incluye 64 familias de rigs, prueba de acción sin cámara, controles de procedencia y 10 obligaciones adicionales. En «N s a más» el primer objetivo es N, con flexibilidad según el tema. Se corrigieron la detección de adelantos, las ventanas de ritmo, el tratamiento de citas y las correcciones exclusivas de audio.
+
+[Resultados de las simulaciones y pruebas](QA-RIGS.md) · [Indicaciones para continuar](CONTINUAR.md)
+
+## Registro original de la beta 1.0.0
+
+Los resultados a continuación corresponden a la publicación inicial.
+
 ## De la narración al montaje
 
 El documento principal ocupa **5.000.000 bytes**. Se mantuvieron los 73 bloques de código y datos delimitados de la guía de partida. Se amplió el taller con ejemplos ejecutables y recursos originales. Los archivos forman parte de la guía y se pueden extraer sin conexión.

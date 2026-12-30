@@ -4,6 +4,30 @@ Estos son los mismos 65 recursos que contiene el [Markdown original](../VIDGEMSK
 
 [Descargar el ZIP completo](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.0.0/VIDGEMSKILL-v1.0.0-Activos.zip) · [Vista de lectura](LECTURA.txt) · [Índice de archivos](indice.json)
 
+## Animación por código en la guía 1.0.1
+
+Se conservaron los 65 recursos de la edición original con las mismas huellas tras extraerlos. Las vistas de este taller sirven para estudiar la construcción y revisar el modelado. La pista de video predeterminada se construye con piezas animadas. El [historial de 1.0.0](HISTORIAL-1.0.0.txt) conserva un comentario antiguo separado para evitar que se interprete como instrucciones actuales.
+
+Para probar la interacción de dos mordazas, prepara un Canvas de 1080 × 1920 con soporte para `roundRect`, importa [animar.mjs](animar.mjs) y recorre los cuadros 0 a 108 a 60 fps. La cámara queda fija. Tras el contacto en el cuadro 30, la goma cede y se ensancha verticalmente. En el 54 alcanza la presión máxima y en el 78 recupera su sección de reposo.
+
+```js
+import { pintarPrensa } from "./assets/animar.mjs";
+
+function dibujar(ctx, cuadro) {
+  ctx.save();
+  try {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, 1080, 1920);
+    ctx.translate(540, 960);
+    return pintarPrensa(ctx, cuadro, [0, 30, 54, 78, 108]);
+  } finally {
+    ctx.restore();
+  }
+}
+```
+
+En [montaje.py](montaje.py), `fuentes_rig_vg` revisa las dependencias declaradas desde la salida hasta cada fuente. Rechaza material de estudio conectado a la composición y apariciones originales sin permiso, región o intervalo válidos. Requiere un inventario fiel del proyecto y una inspección del MP4.
+
 ## Una mano que sostiene la lupa
 
 ![Vera en reposo, primer plano del agarre, vista posterior del cabello y pose de lectura](vistas/Vera.jpg)

@@ -4,6 +4,8 @@
 
 La aplicación portátil está escrita en Rust. Necesitas Windows 10 u 11 de 64 bits, un controlador gráfico con OpenGL y un navegador actualizado. Puedes abrirla con tu usuario habitual. El manifiesto usa `asInvoker` y la aplicación no solicita elevación de administrador.
 
+El EXE 1.0.0 conserva su guía de fábrica. Para emplear la revisión 1.0.1, adjunta al chat el [MD actualizado](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.0.0/VIDGEMSKILL.md) o la [versión de lectura](https://raw.githubusercontent.com/TecMarcX/VIDGEMSKILL/main/assets/LECTURA.txt). Usa una sola versión por solicitud.
+
 ## Primera apertura o cambio de versión
 
 1. Si ya usas VIDGEM PRO, cierra la versión anterior. **Descarga la beta manualmente.** La numeración pública vuelve a 1.0.0 y un cliente anterior puede considerar que su número es mayor.

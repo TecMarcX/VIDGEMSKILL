@@ -110,7 +110,12 @@ export function lupaEnCanvas(ctx,soporte,marco,voz,registro) {
     Number.isInteger(voz.frame)&&voz.frame>=0&&typeof voz.literal==="string"&&voz.literal.trim()&&
     voz.literal.normalize("NFC")===registro.literal.normalize("NFC"),"La voz y el fragmento ampliado no coinciden");
   const {centro:[x,y],radio:r,aumento:g,margen}=marco;
+  const [l,t,d,b]=marco.caja;
   exigir(marco.caja.length===4&&marco.caja.every((v,i)=>v===registro.caja[i]),"La caja de tinta se movió");
+  exigir(/^#[0-9a-f]{6}$/i.test(marco.fondo??"#111111"),"Falta fondo opaco");
+  exigir([l,t,d,b,x,y,r,g,margen].every(real)&&l<d&&t<b&&g>1&&margen>0&&
+    Math.hypot(Math.max(Math.abs(x-l),Math.abs(x-d)),Math.max(Math.abs(y-t),Math.abs(y-b)))*g+margen<=r+1e-7,
+    "Caja de lectura fuera de la lente o sin aumento");
   exigir(x-r>=0&&y-r>=0&&x+r<=soporte.width&&y+r<=soporte.height,"Lupa fuera del lienzo");
   ctx.save();
   try {
@@ -122,6 +127,8 @@ export function lupaEnCanvas(ctx,soporte,marco,voz,registro) {
     ctx.beginPath();
     ctx.arc(x,y,r,0,2*Math.PI);
     ctx.clip();
+    ctx.fillStyle=marco.fondo??"#111111";
+    ctx.fillRect(x-r,y-r,2*r,2*r);
     ctx.imageSmoothingEnabled=true;
     ctx.imageSmoothingQuality="high";
     ctx.drawImage(soporte,x-r/g,y-r/g,2*r/g,2*r/g,x-r,y-r,2*r,2*r);
@@ -141,4 +148,72 @@ export function lineaDeInteres(elemento,caja,recorridoX,recorridoY) {
     exigir(real(dx)&&real(dy),"Desplazamiento ilegible");
     return [lim(dx,ax,bx),lim(dy,ay,by)];
   };
+}
+
+// R34 + R49. Las claves son cuadros absolutos, el contacto es inclusivo.
+export function prensa(f,t){
+  exigir(Array.isArray(t)&&t.length===5&&Array.from(t).every((v,i)=>
+    Number.isSafeInteger(v)&&v>=0&&(!i||v>t[i-1]))&&
+    Number.isSafeInteger(f)&&f>=0,"Revisa las cinco marcas de la prensa");
+  const [entra,toca,maximo,libre,fin]=t;
+  // Acercamiento, carga, descarga y salida. Es el MISMO borde en contacto.
+  const fase=(a,b)=>lim((f-a)/(b-a),0,1);
+  let x=232;
+  if(f>=libre){
+    const u=fase(libre,fin);
+    const v=Math.min(360,72*(fin-libre)/(libre-maximo));
+    x=112+120*u*u*(3-2*u)+v*u*(1-u)**2;
+  }
+  else if(f>=maximo)x=76+36*fase(maximo,libre)**2;
+  else if(f>=toca)x=76+36*(1-fase(toca,maximo))**2;
+  else if(f>=entra){
+    const u=fase(entra,toca);
+    const v=Math.min(360,72*(toca-entra)/(maximo-toca));
+    x-=120*u*u*(3-2*u)-v*u*u*(1-u);
+  }
+  const rx=Math.min(112,x),ry=112*72/rx;
+  return {izq:-x,der:x,rx,ry,contacto:x<=112,hueco:x-rx};
+}
+
+export function pintarPrensa(ctx,f,t){
+  const p=prensa(f,t);
+  const caja=(x,y,w,h,r,color)=>{
+    ctx.beginPath();ctx.roundRect(x,y,w,h,r);
+    ctx.fillStyle=color;ctx.fill();
+  };
+  const bisel=(x,y,w,h,r,z,frente,canto)=>{
+    caja(x,y+z,w,h,r,canto);
+    caja(x,y,w,h,r,frente);
+  };
+  ctx.save();
+  try{
+    // Origen local en el centro del banco, Y hacia abajo.
+    bisel(-420,-226,840,452,54,26,"#283946","#101921");
+    caja(-400,-204,800,410,40,"#192832");
+    for(const y of [-88,88]){
+      bisel(-378,y-14,756,28,12,5,"#849ca6","#0f1d28");
+      caja(-370,y-11,740,4,2,"#c6d4d8");
+    }
+    for(const lado of [-1,1]){
+      const x=lado<0?p.izq:p.der;
+      ctx.save();
+      try{
+        ctx.scale(lado,1);
+        const a=lado*x;
+        bisel(a+50,-33,345-a-50,66,9,8,"#65808c","#30404f");
+        bisel(332,-131,54,262,14,13,"#486272","#233746");
+        bisel(a,-142,74,284,14,13,"#9ab2bc","#3e5868");
+        caja(a,-123,14,246,4,"#e1ebea");
+        caja(a+35,-70,8,140,4,"#5a7784");
+      }finally{ctx.restore()}
+    }
+    ctx.save();
+    try{
+      ctx.scale(p.rx,p.ry);
+      bisel(-1,-1,2,2,.34,11/p.ry,"#ec9052","#a64e2d");
+      caja(-.81,-.72,1.62,.09,.045,"#ffc28a");
+      for(let i=-2;i<=2;i++)caja(i*.27,-.35,.038,.93,.019,"#c46237");
+    }finally{ctx.restore()}
+  }finally{ctx.restore()}
+  return p;
 }
