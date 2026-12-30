@@ -1,21 +1,44 @@
-# VIDGEMSKILL 1.0.2 · VIDGEM PRO 1.0.0
+# VIDGEMSKILL y VIDGEM PRO 1.1.0
 
 **De una frase a una escena que se entiende al verla.** Creé VIDGEMSKILL para dirigir videos verticales con un asistente que pueda ejecutar código y renderizar. La comparto para que cualquiera pueda usarla, adaptarla y aprender de ella. Si prefieres preparar el encargo desde una app, VIDGEM PRO organiza los perfiles, los prompts, las escenas y el historial.
 
-[Descargar la beta](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v1.0.0) · [Guía de Windows](WINDOWS.md) · [Modelos y sonidos](assets/README.md) · [Cambios y pruebas](CAMBIOS.md)
+[Descargar la versión 1.1.0](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v1.1.0) · [Guía de Windows](WINDOWS.md) · [Modelos y sonidos](assets/README.md) · [Cambios y pruebas](CAMBIOS.md)
 
 | Elige tu punto de partida | Qué contiene |
 | --- | --- |
-| [**VIDGEMSKILL.md**](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.0.0/VIDGEMSKILL.md) | El archivo completo de **5.000.000 bytes**. Incluye instrucciones, código, ejemplos y 65 recursos que pueden extraerse sin conexión. |
-| [**Android 1.0.0**](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.0.0/VIDGEM-PRO-1.0.0.apk) | APK firmado para Android 10 o posterior. Incluye la guía y prepara ambos archivos en Descargas. |
-| [**Windows 1.0.0 x64**](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.0.0/VIDGEM-PRO-1.0.0-Windows-x64.exe) | Aplicación portátil en Rust para Windows 10 y 11. Arrastra el archivo al chat de tu perfil. |
-| [**Paquete de recursos**](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.0.0/VIDGEMSKILL-v1.0.0-Activos.zip) | El mismo MD, la vista de lectura, los modelos, las texturas, los efectos de sonido, las fuentes del taller y las utilidades. |
+| [**VIDGEMSKILL.md**](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.0/VIDGEMSKILL.md) | El archivo completo de **7.487.207 bytes**. Incluye instrucciones, código, ejemplos y 67 recursos que pueden extraerse sin conexión. |
+| [**Android 1.1.0**](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.0/VIDGEM-PRO-1.1.0.apk) | APK firmado para Android 10 o posterior. Incluye la guía y prepara ambos archivos en Descargas. |
+| [**Windows 1.1.0 x64**](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.0/VIDGEM-PRO-1.1.0-Windows-x64.exe) | Aplicación portátil en Rust para Windows 10 y 11. Arrastra el archivo al chat de tu perfil. |
+| [**Paquete de recursos**](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.0/VIDGEMSKILL-v1.1.0-Activos.zip) | El mismo MD, la vista de lectura, los modelos, las texturas, los efectos de sonido, las fuentes del taller y las utilidades. |
 
 Los cuatro archivos son gratuitos. La skill se puede usar sin instalar las aplicaciones. Gemini y los demás servicios externos tienen sus propias condiciones, límites y posibles costes.
 
-**La guía se actualiza por separado.** En los activos de la beta `v1.0.0`, el MD y el ZIP contienen la guía **1.0.2**. Los instaladores originales incluyen la **1.0.0** para trabajar sin conexión. En Android pulsa **Actualizar MD** con conexión o descarga directamente el MD de arriba. En Windows puedes adjuntar esa misma descarga. Comprueba `VIDGEMSKILL 1.0.2` al principio del archivo. El código fuente que GitHub genera desde la etiqueta corresponde a la edición inicial.
+**Actualiza primero VIDGEM PRO si usas la beta 1.0.0.** El APK y el EXE de esa edición aceptan guías de hasta 5 MB. Los de la 1.1.0 admiten hasta **10.000.000 de bytes** y traen la misma guía del lanzamiento para trabajar sin conexión. En las próximas revisiones puedes volver a buscar el MD desde la app. El archivo se adjunta al chat manualmente.
 
-En la [revisión 1.0.2](QA-RIGS.md) se probó el cierre del montaje, el contacto entre piezas, el agarre de la lupa y la sincronía con la voz. «Helium» y «Neon» identifican simulaciones de lectura en esas pruebas. Los MP4 de diagnóstico se procesaron en local.
+## Cómo funciona la dirección de animación
+
+Una idea nueva recibe una **viñeta animada en 2.5D**. En «un agente que puede hacer todo por ti», el agente recoge la tarea, mira al espectador y le señala en «ti». Al hablar de los problemas de la computadora se ve a la persona escribir, la tecla se hunde y el campo reacciona. El error se marca justo cuando falla la operación.
+
+[![Cinco poses del agente que señala, el intento, el error y la incógnita](assets/vistas/Vinetas.png)](assets/vinetas.mjs)
+
+*El ejemplo de SkyDive divide un monólogo en 22 momentos. La incógnita reserva la identidad hasta que se oye el nombre. Para el relieve del icono se usa la referencia real de la aplicación verificada. Esta prueba gráfica deja el frente en reserva y permite ensayar la tarea sin inventar una marca.*
+
+| Decisión | Qué cambia |
+| --- | --- |
+| **Timing obligatorio** | En la exportación, la primera lectura cae en el primer cuadro compatible con la señal prevista y la que realmente se oye. Se revisan el inicio, los enlaces, la deriva y el desenlace completo. |
+| **Nivel alto por defecto** | Se encadenan sujeto, mecanismo y reacción. Puedes pedir bajo, medio, alto o máximo. El nivel cambia la riqueza de las acciones y los encuadres y conserva el reloj de la voz. |
+| **40 viñetas y 32 moods** | Elige la acción, el cambio que provoca y el gesto que encaja con la voz. Combina tonos como curiosidad y alivio sin acelerar la locución. |
+| **Control de zonas muertas** | El montaje contrasta lo dicho con lo que se ve. Detecta una idea omitida, una acción que se estanca o un hueco de un cuadro y pide rehacer el tramo. |
+| **96 acciones y 64 familias de rigs** | La partitura enlaza preparación, contacto, respuesta y cámara. El código de ejemplo resuelve bisagras, telas, engranajes, pistones, apoyos y otros mecanismos. |
+| **Cambios de ambiente** | Se cambia de lugar, escala o punto de vista cuando ayuda a explicar la historia. Para volver a un escenario hay que mostrar qué se comprueba allí. |
+| **Humanización** | Un cuadro de 24 casos ayuda a ajustar la voz, el humor, la intención y las reacciones. Se respeta el guion literal. |
+| **Mapas** | Se incluyen un planisferio, un globo y una vista de la costa de Lima, Callao y Huaral a partir de datos vectoriales. Las ubicaciones de sucesos y el relieve necesitan fuentes adecuadas al caso. |
+
+[Pruebas, alcances y ejemplos](QA-RIGS.md) · [Geometría y fuentes](assets/geo/FUENTES.md)
+
+[![Planisferio y globo con Perú resaltado, ampliación del Callao y litoral y capital de Huaral](assets/vistas/Cartografia.png)](assets/geo/FUENTES.md)
+
+*Arriba a la izquierda, Perú en el mundo. Abajo, el globo y una ampliación de Callao. A la derecha, la provincia de Huaral, su litoral resaltado y la capital en el interior.*
 
 ## Tu primer video
 
@@ -31,7 +54,7 @@ En la [revisión 1.0.2](QA-RIGS.md) se probó el cierre del montaje, el contacto
 
 ## Cómo se anima una explicación
 
-El modo inicial usa **2.5D a 60 fps**. Cada plano identifica qué se mueve, qué lo impulsa y qué cambia en consecuencia. La guía incluye 64 familias de rigs, conjuntos de piezas y controles que permiten animar desde una mano hasta una válvula o una red de datos. La actuación exagera el esfuerzo y la reacción según el tema. El encuadre puede quedarse quieto y la acción debe seguir entendiéndose.
+El modo inicial usa **2.5D articulado a 60 fps con animación alta**. Cada plano identifica qué se mueve, qué lo impulsa y qué cambia en consecuencia. La guía incluye 64 familias de rigs, conjuntos de piezas y controles que permiten animar desde una mano hasta una válvula o una red de datos. La actuación exagera el esfuerzo y la reacción según el tema. El encuadre puede quedarse quieto y la acción debe seguir entendiéndose.
 
 > Un video sobre qué carajo es GitHub. 90 s a más. Chill, lisuriento y cuestionador. Marca TecMarcX.
 
@@ -39,12 +62,14 @@ Al crear una rama, dos punteros señalan el mismo commit. Al confirmar una edici
 
 | Pedido | Cómo se trata |
 | --- | --- |
-| «Busca fotos reales» o «guíate por la captura» | Las imágenes ayudan a estudiar formas y relaciones. Se dibuja o modela la acción por código. La guía excluye generar imágenes con Nano Banana y otros generadores. |
+| «Busca fotos reales» o «guíate por la captura» | Se descargan referencias permitidas para estudio y se modela la acción por código. Las fotos quedan fuera del video. |
+| «Explica una noticia reciente» | Se comprueban fuentes y se reconstruye lo confirmado. Para mostrar una fotografía documental en pantalla se requiere una instrucción expresa y permiso de uso. |
+| «Crea con Nano Banana diez imágenes relacionadas y proyéctalas en la pantalla del cine» | La orden permite crear esas imágenes y mostrarlas dentro de la pantalla. La sala, el proyector y los espectadores se animan por separado. Diez fotogramas indican duración y diez imágenes indican cantidad. |
 | «Combina esta foto con animación encima» | La foto autorizada aparece solo en la zona y el tiempo pedidos. Se ancla el mecanismo animado a la foto y se verifica su acción por separado. |
 | «Explica ChatGPT» en un encargo de video | Se contrasta el distintivo con fuentes oficiales. Sin una referencia verificable se muestra cómo funciona el producto y se omite el logo. |
 | «Solo la pinza en 3D» | Se usa volumen en la pieza indicada y capas en el resto, con un reloj común de 45 fps. |
 
-La guía pide investigar con la red disponible y permitida. Cuando falta acceso, continúa con fuentes locales sin pedir credenciales. Un archivo de instrucciones no puede habilitar la navegación ni instalar capacidades en el modelo. Consulta el [ensayo de lectura con ejemplos](QA-RIGS.md).
+La investigación visual es obligatoria cuando la sesión tiene acceso permitido. Si la herramienta requiere autorización, la guía pide solicitarla una vez. Sin acceso posible o ante una negativa se continúa con las fuentes locales y se omiten los detalles dudosos. El archivo no habilita internet, motores externos ni permisos por sí mismo. La creación con Nano Banana queda cerrada salvo petición directa. [Ver casos de prueba](QA-RIGS.md).
 
 ## Qué controla la skill
 
@@ -65,7 +90,7 @@ El 2D puro usa 30 fps y el 2.5D usa 60. En MID o 3D, todo el montaje comparte un
 
 ## VIDGEM PRO en Android
 
-- **Para actualizar**, instala el APK firmado sobre la instalación oficial anterior. La numeración visible comienza en 1.0.0 y el código interno sube a 37. Conserva la aplicación instalada para mantener sus datos. Android pide confirmación antes de instalar.
+- **Para actualizar**, instala el APK firmado sobre la instalación oficial anterior. La versión 1.1.0 tiene código interno 38 y conserva el identificador y el certificado de publicación. Conserva la aplicación instalada para mantener sus datos. Android pide confirmación antes de instalar.
 - **Para organizar cuentas**, abre **Cuentas**, comprueba el orden de Google y confirma las posiciones que utilizas. Hay hasta diez por navegador y cinco perfiles por página. Se respeta el navegador predeterminado de Android cuando es compatible y cualquier elección explícita del usuario.
 - **Si un perfil repite una cuenta**, la app vuelve al perfil original cuando puede identificar la coincidencia. Cierra la pestaña repetida y deja la posición disponible en **Elegir cuenta**. Puedes tocar el número activo o entrar en **⋮ → Cambiar cuenta** y elegir otra. Si el navegador está completo, usa otro compatible.
 - **Para llevar la guía al chat**, pulsa **Actualizar MD**. Busca `VIDGEMSKILL.md` y `LECTURA.txt` en `Descargas/VIDGEMSKILL`. Si no se puede verificar GitHub, comprueba el aviso de copia local. Los APK de actualización usan `Descargas/VIDGEMSKILL PRO`.
@@ -79,7 +104,7 @@ Los borradores y el historial son locales. Android y Windows se administran por 
 
 ## Autoría, uso y soporte
 
-**TecMarcX** comparte VIDGEMSKILL, sus ejemplos y recursos originales bajo [Creative Commons Atribución 4.0](LICENSE). Puedes utilizarlos, adaptarlos y compartirlos dando crédito e indicando los cambios. Una atribución de ejemplo es «Basado en VIDGEMSKILL de TecMarcX, CC BY 4.0, con adaptaciones propias».
+**TecMarcX** comparte VIDGEMSKILL, sus ejemplos y recursos originales bajo [Creative Commons Atribución 4.0](LICENSE). Puedes utilizarlos, adaptarlos y compartirlos dando crédito e indicando los cambios. Una atribución de ejemplo es «Basado en VIDGEMSKILL de TecMarcX, CC BY 4.0, con adaptaciones propias». Las capas geográficas de terceros conservan sus [fuentes, licencias y avisos](assets/geo/FUENTES.md).
 
 Las aplicaciones oficiales firmadas se pueden instalar y usar gratuitamente conforme a la [licencia de VIDGEM PRO](Licencia-VIDGEM-PRO.txt). Su código e interfaz originales tienen condiciones propias. Las marcas y dependencias pertenecen a sus respectivos titulares.
 

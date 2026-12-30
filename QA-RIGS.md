@@ -1,4 +1,60 @@
-# Pruebas de VIDGEMSKILL 1.0.2
+# Pruebas de VIDGEMSKILL y VIDGEM PRO 1.1.0
+
+Se ejecutaron **111 pruebas de Python**, los ensayos de dibujo en Node y las pruebas de interfaz en Chromium. La lectura de Helium y Neon es una simulación mediante casos de entrada. No se enviaron guiones a Gemini. Los tiempos de locución de los ejemplos se sustituyen por los del audio de cada producción.
+
+## Qué se examinó
+
+| Prueba | Método y alcance |
+| --- | --- |
+| Viñetas | El ejemplo de SkyDive recorre 22 momentos posibles de un monólogo. La comprobación de montaje vincula palabra, dibujo, cambio visible y rastro de movimiento. Hay pruebas negativas con una omisión de un cuadro, una acción tapada, una toma sin progreso, un efecto sin sujeto, un cambio de identidad, una repetición y un rastro de otro dibujo. |
+| Actuación y revelación | Se dibujaron los 420 cuadros de un ensayo mudo independiente a 60 fps. Se comprobó cuándo señala el agente, el recorrido del dedo, las seis pulsaciones, la orden, el primer cuadro de error y el instante de activar el frente de marca. El ensayo no presupone qué empresa identifica la palabra SkyDive. |
+| Exportación | El ensayo a 720 × 1280 dura 7 s. En el MP4 decodificado no se detectaron negros ni congelaciones de medio segundo al umbral de −55 dB. Se reprodujeron por separado daños de sincronía y cobertura en los casos de exportación, y se exigió una nueva revisión después de reparar. La detección de negro por sí sola no determina si se entiende una acción. |
+| Reloj | Se contrastan la señal del audio definitivo y la primera lectura visual respecto a los tiempos de presentación del archivo. Se ensayan el inicio, los anclajes simultáneos, la deriva, la dependencia de un contacto, los límites y el último cuadro. Una ventana de diagnóstico no autoriza un adelanto. |
+| Materiales y articulaciones | Se calcularon 405 poses y 1.620 anclas a 30, 45 y 60 fps. El control local detecta una textura desplazada incluso si la cámara sigue al sujeto. También se comprobaron 540 cuadros de apoyo, agarres y cadena posterior, 2.172 poses en cinco tallas y seis superficies de agarre con lupa. |
+| Mapas | Se comprobaron la geometría, la orientación de los anillos, el hemisferio visible y los marcadores en 183 encuadres. Las [fuentes y sus escalas](assets/geo/FUENTES.md) delimitan el uso del litoral y de las capitales. Se distingue la provincia costera de Huaral de su capital interior. |
+| Imágenes | Se ensayaron una referencia privada, una orden para mostrar un original, una secuencia de cine, la revocación de una autorización y restricciones de acceso. Una fotografía de consulta y una orden de generación tienen permisos independientes. |
+| Interfaz de copia | Se rechazaron 19 entradas inválidas. Se probaron 60 etiquetas en Chromium con 49 copias y 11 salidas manuales, siete tamaños de pantalla y cero errores registrados. |
+
+![Prueba del gesto, el teclado, el error y la incógnita](assets/vistas/Vinetas.png)
+
+## Distribución y compatibilidad
+
+- **Guía.** 7.487.207 bytes, 203 tablas, 147 bloques y 883 enlaces internos. Los 65 recursos históricos se conservan byte por byte. Las dos nuevas capas cartográficas llevan el total a 67. Se comparan el cierre de la guía, su índice, su vista de lectura y las sumas del ZIP.
+- **Android.** [Instalación y actualización en Android 11 y 15](https://github.com/TecMarcX/VIDGEMSKILL/actions/runs/52790853430). Se probaron el APK firmado en emuladores x86_64, el arranque limpio y la actualización desde la beta 1.0.0. El lector del propio APK comprueba la guía, la lectura, un sello dañado, los dos tamaños válidos junto al límite y el primer tamaño inválido.
+- **Windows.** Se arrancó el EXE x64 bajo Wine con perfiles de prueba. El archivo completo y la lectura de Descargas coincidieron byte por byte con los publicados. Con guías de prueba locales se admitieron 9.999.999 y 10.000.000 de bytes. Con 10.000.001 se descartó la guía mayor y se recuperó la incluida. Se verificó la firma del manifiesto de actualización.
+- **Alcance.** El límite del MD es de 10 MB decimales. La prueba de tamaños comprueba los lectores y el almacenamiento local. Las políticas de carga de cada chat y la conectividad del dispositivo pueden variar. Falta la comprobación en hardware físico y en Windows nativo.
+
+## Repetir las pruebas nuevas
+
+En un checkout de esta versión usa el entorno de la sección «Repetir las pruebas» más abajo. Añade las dependencias del dibujo en una carpeta temporal para mantener limpio el repositorio.
+
+```sh
+deps=$(mktemp -d)
+npm install --no-save --prefix "$deps" @napi-rs/canvas@0.1.80 d3-geo@3.1.1 topojson-client@3.1.0
+export NODE_PATH="$deps/node_modules${NODE_PATH:+:$NODE_PATH}"
+node tests/actuar.mjs
+node tests/cartografia.mjs
+node tests/vinetas_canvas.mjs "$deps/Vinetas.png"
+python3 -B -m unittest discover -s tests -v
+sha256sum -c --quiet assets/SHA256SUMS.txt
+```
+
+Para recrear el ensayo mudo y comprobar su cadencia se puede usar esta segunda secuencia en Bash.
+
+```sh
+set -o pipefail
+node tests/vinetas_canvas.mjs "$deps/Vinetas.png" video |
+  ffmpeg -nostdin -y -v error -f rawvideo -video_size 720x1280 -framerate 60 \
+    -pixel_format rgba -i - -an -pix_fmt yuv420p -c:v libx264 -threads 4 \
+    -preset fast -crf 14 -movflags +faststart -fps_mode cfr "$deps/Vinetas.mp4"
+ffprobe -v error -show_entries stream=width,height,r_frame_rate,duration,nb_frames "$deps/Vinetas.mp4"
+ffmpeg -hide_banner -i "$deps/Vinetas.mp4" \
+  -vf 'blackdetect=d=0.01:pix_th=0.05,freezedetect=n=-55dB:d=0.5' -an -f null -
+```
+
+La comprobación del montaje sigue necesitando observaciones del archivo final. Un guion validado y un ensayo de componentes no garantizan por sí solos que el resultado de otro modelo cumpla cada indicación.
+
+## Historial de pruebas de VIDGEMSKILL 1.0.2
 
 **Helium y Neon designan dos lecturas simuladas.** Se ensayó la interpretación sobre fichas ya normalizadas. La revisión audiovisual se hizo en local sobre dos MP4 de diagnóstico. Los encargos largos se probaron con datos de tiempo. No se publicaron películas ni se usaron servicios de esos modelos.
 

@@ -218,7 +218,9 @@ class Estructura(unittest.TestCase):
 
     def test_recursos_originales(self):
         activos = json.loads((ASSETS / "indice.json").read_bytes())["activos"]
-        registro = [(i["nombre"], i["bytes"], i["sha256"]) for i in activos]
+        registro = [(i["nombre"], i["bytes"], i["sha256"]) for i in activos if not i["nombre"].startswith("geo/")]
+        self.assertEqual({i["nombre"] for i in activos if i["nombre"].startswith("geo/")},
+                         {"geo/mundo.json", "geo/lima.json"})
         self.assertEqual(sha256(json.dumps(registro, ensure_ascii=False).encode()).hexdigest(),
                          "d06fdf8b37d5b8a48c635c697a7799c60d61c624837e8a81a0b4de09bf3395b7")
         historial = (ASSETS / "HISTORIAL-1.0.0.txt").read_bytes()

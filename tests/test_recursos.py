@@ -20,19 +20,20 @@ class Recursos(unittest.TestCase):
         cls.texto, cls.datos, cls.indice = abrir_vg(cls.original)
 
     def test_paridad(self):
-        self.assertEqual(self.indice["bytes"], 5_000_000)
-        self.assertEqual(len(self.datos), 65)
+        self.assertEqual(self.indice["bytes"], self.original.stat().st_size)
+        self.assertTrue(5_000_000 < self.indice["bytes"] <= 10_000_000)
+        self.assertEqual(len(self.datos), 67)
         self.assertEqual(self.texto, (ASSETS / "LECTURA.txt").read_bytes())
         self.assertEqual(self.texto.count(b"\nVG_EXTERNO "), len(self.datos))
         self.assertEqual(self.indice, json.loads((ASSETS / "indice.json").read_bytes()))
         for nombre, datos in self.datos.items():
             with self.subTest(archivo=nombre):
                 self.assertEqual(datos, (ASSETS / nombre).read_bytes())
-        for modulo in ("abrir.py", "montaje.py", "animar.mjs"):
+        for modulo in ("abrir.py", "montaje.py", "animar.mjs", "actuar.mjs", "cartografia.mjs", "vinetas.mjs"):
             self.assertIn((ASSETS / modulo).read_bytes().strip(), self.texto)
         self.assertNotIn(b"\nVG_DATA_1 ", self.texto)
         self.assertNotIn(b"\nVG_GLTF_1 ", self.texto)
-        self.assertIn(b"VG_LECTURA 1.0.2 ORIGINAL " + self.indice["sha256"].encode(), self.texto)
+        self.assertIn(b"VG_LECTURA 1.1.0 ORIGINAL " + self.indice["sha256"].encode(), self.texto)
 
     def test_recuperacion_sin_sobrescribir(self):
         with TemporaryDirectory() as temp:
@@ -62,7 +63,7 @@ class Recursos(unittest.TestCase):
             cuerpo, cola = original.rsplit(b"<!-- VG_FIN_SKILL ", 1)
             modificado = cuerpo.replace(b"VG_DATA_1 modelos/Vera.glb ", b"VG_DATA_1 ../Vera.glb ", 1)
             self.assertNotEqual(cuerpo, modificado)
-            muestra.write_bytes(modificado + b"<!-- VG_FIN_SKILL 1.0.2 SHA256 " +
+            muestra.write_bytes(modificado + b"<!-- VG_FIN_SKILL 1.1.0 SHA256 " +
                                 huella(modificado).encode() + b" -->\n")
             with self.assertRaises(ValueError):
                 abrir_vg(muestra)

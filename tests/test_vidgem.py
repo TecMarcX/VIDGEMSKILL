@@ -34,7 +34,7 @@ class SkillLayout(unittest.TestCase):
 
     def test_code_and_examples(self):
         blocks = re.findall(r"^```[^\n]*\n.*?^```$", SKILL, re.M | re.S)
-        self.assertEqual(len(blocks), 141)
+        self.assertEqual(len(blocks), 147)
         for lenguaje in ('sculta','python','tsx','json','js'):
             self.assertTrue(any(b.startswith("```"+lenguaje+'\n') for b in blocks),lenguaje)
 
@@ -65,7 +65,7 @@ class SkillLayout(unittest.TestCase):
         source = re.sub(r"<!--.*?-->", "", SKILL, flags=re.S)
         source = re.sub(r"^```[^\n]*\n.*?^```$", "", source, flags=re.M | re.S)
         tables = re.findall(r"(?:^\|[^\n]+\|\n)+", source, re.M)
-        self.assertEqual(len(tables), 169)
+        self.assertEqual(len(tables), 203)
         for block in tables:
             rows = block.splitlines()
             with self.subTest(header=rows[0]):

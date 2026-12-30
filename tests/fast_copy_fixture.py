@@ -12,7 +12,7 @@ dest = Path(sys.argv[1])
 dest.mkdir(parents=True, exist_ok=True)
 md = (root / "VIDGEMSKILL.md").read_bytes()
 src = md.decode("utf-8")
-assert len(md) <= 5_000_000
+assert len(md) <= 10_000_000
 assert src.count("<!-- FASTCOPY_VG INICIO -->") == src.count("<!-- FASTCOPY_VG FIN -->") == 1
 p = src.index("<!-- FASTCOPY_VG INICIO -->")
 q = src.index("<!-- FASTCOPY_VG FIN -->")

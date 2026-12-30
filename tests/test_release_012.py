@@ -13,9 +13,9 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 GUIA = ROOT / "VIDGEMSKILL.md"
-EXE = ROOT / "VIDGEM-PRO-1.0.0-Windows-x64.exe"
+EXE = ROOT / "VIDGEM-PRO-1.1.0-Windows-x64.exe"
 DATOS = ROOT / "assets"
-ZIP = DATOS / "VIDGEMSKILL-v1.0.0-Activos.zip"
+ZIP = DATOS / "VIDGEMSKILL-v1.1.0-Activos.zip"
 FIRMA = "0e3cb0ed109d9e446e0a238de16d454b6509d6115fb7e38f3b2e728df4da9d8f"
 
 def sha(b):
@@ -28,13 +28,13 @@ class Publicacion(unittest.TestCase):
     def test_guia(self):
         self.assertEqual(list(ROOT.glob("VIDGEMSKILL*.md")), [GUIA])
         b = GUIA.read_bytes()
-        self.assertEqual(len(b), 5_000_000)
+        self.assertTrue(5_000_000 < len(b) <= 10_000_000)
         self.assertFalse(b"\r" in b)
         self.assertTrue(b.startswith(b"---\nname: vidgemskill\n"))
-        self.assertEqual(b.count(b"<!-- VIDGEMSKILL 1.0.2 -->"), 1)
-        cuerpo, sello = b.rsplit(b"<!-- VG_FIN_SKILL 1.0.2 SHA256 ", 1)
+        self.assertEqual(b.count(b"<!-- VIDGEMSKILL 1.1.0 -->"), 1)
+        cuerpo, sello = b.rsplit(b"<!-- VG_FIN_SKILL 1.1.0 SHA256 ", 1)
         self.assertEqual(sello, sha(cuerpo).encode() + b" -->\n")
-        self.assertEqual(len(re.findall(b"^VG_(?:GLTF|DATA)_1 ", b, re.M)), 65)
+        self.assertEqual(len(re.findall(b"^VG_(?:GLTF|DATA)_1 ", b, re.M)), 67)
         self.assertEqual(sha(b), json.loads((DATOS / "indice.json").read_bytes())["sha256"])
 
     def test_zip(self):
@@ -50,7 +50,8 @@ class Publicacion(unittest.TestCase):
             indice = json.loads(z.read("indice.json"))
             for fila in indice["activos"]:
                 self.assertEqual(sha(z.read("assets/" + fila["nombre"])), fila["sha256"])
-            for programa in ("abrir.py", "montaje.py", "animar.mjs"):
+            for programa in ("abrir.py", "montaje.py", "animar.mjs", "actuar.mjs", "cartografia.mjs", "vinetas.mjs", "vistas/Vinetas.png", "geo/FUENTES.md",
+                             "geo/LICENSE-MIT.txt", "geo/LICENSE-MPL-2.0.txt"):
                 self.assertEqual(z.read("assets/" + programa), (DATOS / programa).read_bytes())
             nombres = set()
             for linea in z.read("SHA256SUMS.txt").decode().splitlines():
@@ -72,13 +73,13 @@ class Publicacion(unittest.TestCase):
             path = (ROOT / nombre).resolve()
             self.assertTrue(ROOT in path.parents)
             self.assertEqual(valor, sha(path.read_bytes()), nombre)
-        self.assertTrue({GUIA.name, ZIP.relative_to(ROOT).as_posix(), EXE.name, "VIDGEM-PRO-1.0.0.apk",
+        self.assertTrue({GUIA.name, ZIP.relative_to(ROOT).as_posix(), EXE.name, "VIDGEM-PRO-1.1.0.apk",
                          "vidgem-pro.json", "vidgem-windows.json", "assets/LECTURA.txt"} <= ficheros)
 
     def test_windows(self):
         m = json.loads((ROOT / "vidgem-windows.json").read_bytes())
         self.assertEqual(list(ROOT.glob("*.exe")), [EXE])
-        self.assertEqual(m["version"], "1.0.0")
+        self.assertEqual(m["version"], "1.1.0")
         b = EXE.read_bytes()
         self.assertEqual(m["size"], len(b))
         self.assertEqual(m["sha256"], sha(b))
@@ -89,9 +90,12 @@ class Publicacion(unittest.TestCase):
         self.assertGreater(b.find(b'level="asInvoker"'), 0)
         self.assertEqual(b.find(b'requireAdministrator'), -1)
         # La referencia exacta del EXE firmado es la misma guía de fábrica que trae el APK.
-        with zipfile.ZipFile(ROOT / "VIDGEM-PRO-1.0.0.apk") as apk:
+        with zipfile.ZipFile(ROOT / "VIDGEM-PRO-1.1.0.apk") as apk:
             original = apk.read("assets/VIDGEMSKILL.md")
-        self.assertEqual(sha(original), "29176b161a2aeec0f623361e46c317bc929b4cecfd1f2f9882ac0eaf1ac011a3")
+        self.assertEqual(original, GUIA.read_bytes())
+        self.assertEqual(b.count(original), 1)
+        self.assertIn(struct.pack("<I", 10_000_000), b)
+        self.assertIn(struct.pack("<I", 10_000_000 - 1024), b)
         self.assertGreater(b.find(original), 0)
         self.assertGreater(b.find(EXE.name.encode("utf-16le")), 0)
         self.assertGreaterEqual(len(base64.b64decode(m["signature"], validate=True)), 256)

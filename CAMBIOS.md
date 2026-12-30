@@ -1,6 +1,19 @@
-# Beta 1.0.0 · Qué cambió y cómo se probó
+# Cambios de VIDGEMSKILL y VIDGEM PRO
 
-[Descargar la beta](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v1.0.0) · [Empezar con la guía](README.md) · [Usar Windows](WINDOWS.md) · [Explorar los recursos](assets/README.md)
+[Descargar 1.1.0](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v1.1.0) · [Empezar con la guía](README.md) · [Pruebas](QA-RIGS.md)
+
+## Versión 1.1.0
+
+- El timing dirige el montaje. El cierre revisa la primera lectura compartida con el audio final, los contactos simultáneos, el orden de los efectos y el último cuadro.
+- Se incorporan 40 viñetas, 32 moods con ocho mezclas, un monólogo de 22 hitos y una prueba de dibujo por código. El control de continuidad cruza las palabras con los cambios visibles en cada gráfico y detecta huecos, repeticiones y anticipaciones.
+- La dirección para TikTok incluye cuatro niveles, 96 acciones adicionales para 64 familias de rig, 18 situaciones de encuadre y ambiente, 24 controles de humanización y una revisión por superficie y por cuadro.
+- La investigación visual usa fuentes auténticas y pide permiso si la herramienta lo requiere y permite concederlo. La visibilidad de originales y la generación con Nano Banana se resuelven por separado. La creación predeterminada sigue siendo una animación articulada por código.
+- Se sumaron dos capas geográficas y módulos de actuación y proyección. Los 65 recursos anteriores se conservan sin cambios. [Fuentes de los mapas](assets/geo/FUENTES.md).
+- Android 1.1.0, código 38, y Windows x64 1.1.0 incluyen el MD de 7.487.207 bytes. Ambos lectores admiten hasta 10.000.000 de bytes. Se mantiene el mismo certificado de TecMarcX y la licencia de las aplicaciones.
+
+## Historial de la beta 1.0.0
+
+[Consultar el lanzamiento anterior](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v1.0.0). Las cifras, nombres y resultados que siguen corresponden a las versiones anteriores.
 
 ## Revisión de la guía 1.0.2
 

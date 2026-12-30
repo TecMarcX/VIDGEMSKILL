@@ -1,18 +1,18 @@
-# VIDGEM PRO para Windows · Beta 1.0.0
+# VIDGEM PRO para Windows · 1.1.0
 
-[Descarga el EXE x64](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.0.0/VIDGEM-PRO-1.0.0-Windows-x64.exe) · [Sumas SHA-256](assets/SHA256SUMS.txt) · [Guía principal](README.md)
+[Descarga el EXE x64](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.0/VIDGEM-PRO-1.1.0-Windows-x64.exe) · [Sumas SHA-256](assets/SHA256SUMS.txt) · [Guía principal](README.md)
 
 La aplicación portátil está escrita en Rust. Necesitas Windows 10 u 11 de 64 bits, un controlador gráfico con OpenGL y un navegador actualizado. Puedes abrirla con tu usuario habitual. El manifiesto usa `asInvoker` y la aplicación no solicita elevación de administrador.
 
-El EXE 1.0.0 conserva su guía de fábrica. Para emplear la revisión 1.0.1, adjunta al chat el [MD actualizado](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.0.0/VIDGEMSKILL.md) o la [versión de lectura](https://raw.githubusercontent.com/TecMarcX/VIDGEMSKILL/main/assets/LECTURA.txt). Usa una sola versión por solicitud.
+El EXE 1.1.0 incluye [VIDGEMSKILL.md 1.1.0](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.0/VIDGEMSKILL.md) y acepta documentos de hasta **10.000.000 de bytes**, incluido el sello. La guía del lanzamiento pesa 7.487.207 bytes. Si el chat tiene un límite menor, elige [LECTURA.txt](assets/LECTURA.txt) y conserva el ZIP para consultar los recursos.
 
 ## Primera apertura o cambio de versión
 
-1. Si ya usas VIDGEM PRO, cierra la versión anterior. **Descarga la beta manualmente.** La numeración pública vuelve a 1.0.0 y un cliente anterior puede considerar que su número es mayor.
+1. Si ya usas VIDGEM PRO, cierra la versión anterior y descarga el EXE 1.1.0. La beta 1.0.0 solo puede aceptar guías de hasta 5 MB. Conserva los datos de tu perfil al cambiar el ejecutable.
 2. Guarda el EXE en una carpeta de tu usuario. Puedes comparar el resultado de este comando de PowerShell con el publicado para el EXE.
 
    ```powershell
-   Get-FileHash -Algorithm SHA256 .\VIDGEM-PRO-1.0.0-Windows-x64.exe
+   Get-FileHash -Algorithm SHA256 .\VIDGEM-PRO-1.1.0-Windows-x64.exe
    ```
 
 3. Comprueba el origen de la descarga y la huella. El certificado del autor es autofirmado y Windows puede mostrar «Editor desconocido». Si el archivo no coincide, descártalo y vuelve a obtenerlo desde esta publicación.

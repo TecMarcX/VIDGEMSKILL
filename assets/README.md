@@ -1,12 +1,33 @@
 # Recursos de VIDGEMSKILL
 
-Estos son los mismos 65 recursos que contiene el [Markdown original](../VIDGEMSKILL.md). Elige los que necesite el guion. Puedes abrir los modelos en un visor glTF, escuchar los efectos o usar el código del taller sin tener las aplicaciones instaladas.
+Estos son los mismos 67 recursos que contiene el [Markdown original](../VIDGEMSKILL.md). Elige los que necesite el guion. Puedes abrir los modelos en un visor glTF, escuchar los efectos o usar el código del taller sin tener las aplicaciones instaladas.
 
-[Descargar el ZIP completo](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.0.0/VIDGEMSKILL-v1.0.0-Activos.zip) · [Vista de lectura](LECTURA.txt) · [Índice de archivos](indice.json)
+[Descargar el ZIP completo](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.0/VIDGEMSKILL-v1.1.0-Activos.zip) · [Vista de lectura](LECTURA.txt) · [Índice de archivos](indice.json)
 
-## Animación por código en la guía 1.0.2
+## Animación por código en la guía 1.1.0
 
 Se conservaron los 65 recursos de la edición original con las mismas huellas tras extraerlos. Las vistas de este taller sirven para estudiar la construcción y revisar el modelado. La pista de video predeterminada se construye con piezas animadas. El [historial de 1.0.0](HISTORIAL-1.0.0.txt) conserva un comentario antiguo separado para evitar que se interprete como instrucciones actuales.
+
+## Dirección, actuación y mapas
+
+| Recurso | Aplicación |
+| --- | --- |
+| [montaje.py](montaje.py) | Interpreta la ficha normalizada, calcula ventanas, contrasta las anclas de la mezcla y revisa continuidad de planos, permisos de soportes y estabilidad de texturas. |
+| [vinetas.mjs](vinetas.mjs) | Dibuja el agente, el señalamiento, el teclado, la incidencia y la incógnita. Admite un frente vectorial propio tras la señal de revelación. |
+| [actuar.mjs](actuar.mjs) | Calcula el primer cuadro desde ticks enteros y resuelve apertura, giro con perspectiva, piezas flexibles, transmisión y biela. |
+| [cartografia.mjs](cartografia.mjs) | Crea el mapa desde los datos incluidos con `d3-geo` 3 y `topojson-client` 3. La cámara y los marcadores usan la misma proyección. |
+| [mundo.json](geo/mundo.json) | TopoJSON con 258 entidades y una selección de 46 lagos de Natural Earth. |
+| [lima.json](geo/lima.json) | Once provincias, tres capitales, el tramo costero de Huaral y una isla de referencia. [Fuentes y licencias](geo/FUENTES.md). |
+
+![Cinco viñetas del ensayo sin marca](vistas/Vinetas.png)
+
+El ejemplo de siete segundos usa 420 cuadros. El test compara la dirección del gesto, la distancia entre pulsaciones, la respuesta del campo y la primera aparición del color de error. Es un ensayo de dibujo independiente de la duración del monólogo del MD.
+
+![Ensayo del globo, el planisferio y dos vistas de la costa](vistas/Cartografia.png)
+
+Las dos capas geográficas nuevas están dentro del MD. Los módulos están también en los bloques de código de la vista de lectura. Se conservan las medidas de 5.000.000 de bytes por recurso individual descomprimido y de 16.000.000 en total para la extracción con Python. El límite de **10.000.000 de bytes** corresponde al documento completo en disco.
+
+## Ejemplo de movimiento
 
 Para probar la interacción de dos mordazas, prepara un Canvas de 1080 × 1920 con soporte para `roundRect`, importa [animar.mjs](animar.mjs) y recorre los cuadros 0 a 108 a 60 fps. La cámara queda fija. Tras el contacto en el cuadro 30, la goma cede y se ensancha verticalmente. En el 54 alcanza la presión máxima y en el 78 recupera su sección de reposo.
 
