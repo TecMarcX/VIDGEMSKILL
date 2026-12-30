@@ -1,6 +1,12 @@
 # Cambios de VIDGEMSKILL y VIDGEM PRO
 
-[Descargar 1.1.0](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v1.1.0) · [Empezar con la guía](README.md) · [Pruebas](QA-RIGS.md)
+[Descargar la versión actual](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v1.1.1) · [Empezar con la guía](README.md) · [Pruebas](QA-RIGS.md)
+
+## Android 1.1.1 · Guardado de la guía
+
+- **Actualizar MD** comprueba los dos destinos antes de escribir. Guarda `VIDGEMSKILL.md` y `LECTURA.txt` en la misma carpeta, `Descargas/VIDGEMSKILL`. Si una copia editada o de otra app ocupa uno de los nombres, conserva los originales y muestra el par numerado. Al repetir la operación reutiliza el par verificado.
+- La app comprueba los bytes guardados. Ante un error de escritura intenta recuperar la pareja anterior y permite reintentar. Si falta conexión, identifica la copia local. La guía incluida sirve también para actualizar una copia interna anterior a 1.1.0.
+- El APK tiene código 39 y conserva el paquete, el certificado y los permisos de la versión 1.1.0. Se instala sobre ella. Se mantienen la guía, sus 67 recursos, el ZIP y Windows 1.1.0 sin cambios.
 
 ## Versión 1.1.0
 

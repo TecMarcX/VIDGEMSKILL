@@ -73,7 +73,7 @@ class Publicacion(unittest.TestCase):
             path = (ROOT / nombre).resolve()
             self.assertTrue(ROOT in path.parents)
             self.assertEqual(valor, sha(path.read_bytes()), nombre)
-        self.assertTrue({GUIA.name, ZIP.relative_to(ROOT).as_posix(), EXE.name, "VIDGEM-PRO-1.1.0.apk",
+        self.assertTrue({GUIA.name, ZIP.relative_to(ROOT).as_posix(), EXE.name, "VIDGEM-PRO-1.1.1.apk",
                          "vidgem-pro.json", "vidgem-windows.json", "assets/LECTURA.txt"} <= ficheros)
 
     def test_windows(self):
@@ -90,7 +90,7 @@ class Publicacion(unittest.TestCase):
         self.assertGreater(b.find(b'level="asInvoker"'), 0)
         self.assertEqual(b.find(b'requireAdministrator'), -1)
         # La referencia exacta del EXE firmado es la misma guía de fábrica que trae el APK.
-        with zipfile.ZipFile(ROOT / "VIDGEM-PRO-1.1.0.apk") as apk:
+        with zipfile.ZipFile(ROOT / "VIDGEM-PRO-1.1.1.apk") as apk:
             original = apk.read("assets/VIDGEMSKILL.md")
         self.assertEqual(original, GUIA.read_bytes())
         self.assertEqual(b.count(original), 1)

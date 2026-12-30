@@ -1,19 +1,19 @@
-# VIDGEMSKILL y VIDGEM PRO 1.1.0
+# VIDGEMSKILL 1.1.0 y VIDGEM PRO
 
 **De una frase a una escena que se entiende al verla.** Creé VIDGEMSKILL para dirigir videos verticales con un asistente que pueda ejecutar código y renderizar. La comparto para que cualquiera pueda usarla, adaptarla y aprender de ella. Si prefieres preparar el encargo desde una app, VIDGEM PRO organiza los perfiles, los prompts, las escenas y el historial.
 
-[Descargar la versión 1.1.0](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v1.1.0) · [Guía de Windows](WINDOWS.md) · [Modelos y sonidos](assets/README.md) · [Cambios y pruebas](CAMBIOS.md)
+[Descargar la guía y las aplicaciones](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v1.1.1) · [Guía de Windows](WINDOWS.md) · [Modelos y sonidos](assets/README.md) · [Cambios y pruebas](CAMBIOS.md)
 
 | Elige tu punto de partida | Qué contiene |
 | --- | --- |
-| [**VIDGEMSKILL.md**](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.0/VIDGEMSKILL.md) | El archivo completo de **7.487.207 bytes**. Incluye instrucciones, código, ejemplos y 67 recursos que pueden extraerse sin conexión. |
-| [**Android 1.1.0**](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.0/VIDGEM-PRO-1.1.0.apk) | APK firmado para Android 10 o posterior. Incluye la guía y prepara ambos archivos en Descargas. |
-| [**Windows 1.1.0 x64**](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.0/VIDGEM-PRO-1.1.0-Windows-x64.exe) | Aplicación portátil en Rust para Windows 10 y 11. Arrastra el archivo al chat de tu perfil. |
-| [**Paquete de recursos**](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.0/VIDGEMSKILL-v1.1.0-Activos.zip) | El mismo MD, la vista de lectura, los modelos, las texturas, los efectos de sonido, las fuentes del taller y las utilidades. |
+| [**VIDGEMSKILL.md**](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.1/VIDGEMSKILL.md) | El archivo completo de **7.487.207 bytes**. Incluye instrucciones, código, ejemplos y 67 recursos que pueden extraerse sin conexión. |
+| [**Android 1.1.1**](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.1/VIDGEM-PRO-1.1.1.apk) | APK firmado para Android 10 o posterior. Guarda el MD y la lectura juntos en `Descargas/VIDGEMSKILL`. |
+| [**Windows 1.1.0 x64**](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.1/VIDGEM-PRO-1.1.0-Windows-x64.exe) | Aplicación portátil en Rust para Windows 10 y 11. Arrastra el archivo al chat de tu perfil. |
+| [**Paquete de recursos**](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.1/VIDGEMSKILL-v1.1.0-Activos.zip) | El mismo MD, la vista de lectura, los modelos, las texturas, los efectos de sonido, las fuentes del taller y las utilidades. |
 
 Los cuatro archivos son gratuitos. La skill se puede usar sin instalar las aplicaciones. Gemini y los demás servicios externos tienen sus propias condiciones, límites y posibles costes.
 
-**Actualiza primero VIDGEM PRO si usas la beta 1.0.0.** El APK y el EXE de esa edición aceptan guías de hasta 5 MB. Los de la 1.1.0 admiten hasta **10.000.000 de bytes** y traen la misma guía del lanzamiento para trabajar sin conexión. En las próximas revisiones puedes volver a buscar el MD desde la app. El archivo se adjunta al chat manualmente.
+**Si falla «Actualizar MD» en Android 1.1.0, instala la 1.1.1 encima de la anterior.** Abre la app y vuelve a tocar **Actualizar MD**. Android 1.1.1 y Windows 1.1.0 incluyen la misma guía 1.1.0 y admiten hasta **10.000.000 de bytes**. Si usas la beta 1.0.0, actualiza la aplicación primero porque su lector admite hasta 5 MB.
 
 ## Cómo funciona la dirección de animación
 
@@ -90,10 +90,10 @@ El 2D puro usa 30 fps y el 2.5D usa 60. En MID o 3D, todo el montaje comparte un
 
 ## VIDGEM PRO en Android
 
-- **Para actualizar**, instala el APK firmado sobre la instalación oficial anterior. La versión 1.1.0 tiene código interno 38 y conserva el identificador y el certificado de publicación. Conserva la aplicación instalada para mantener sus datos. Android pide confirmación antes de instalar.
+- **Para actualizar**, instala el APK firmado sobre la instalación oficial anterior. La versión 1.1.1 tiene código interno 39 y conserva el identificador y el certificado de publicación. Conserva la aplicación instalada para mantener sus datos. Android pide confirmación antes de instalar.
 - **Para organizar cuentas**, abre **Cuentas**, comprueba el orden de Google y confirma las posiciones que utilizas. Hay hasta diez por navegador y cinco perfiles por página. Se respeta el navegador predeterminado de Android cuando es compatible y cualquier elección explícita del usuario.
 - **Si un perfil repite una cuenta**, la app vuelve al perfil original cuando puede identificar la coincidencia. Cierra la pestaña repetida y deja la posición disponible en **Elegir cuenta**. Puedes tocar el número activo o entrar en **⋮ → Cambiar cuenta** y elegir otra. Si el navegador está completo, usa otro compatible.
-- **Para llevar la guía al chat**, pulsa **Actualizar MD**. Busca `VIDGEMSKILL.md` y `LECTURA.txt` en `Descargas/VIDGEMSKILL`. Si no se puede verificar GitHub, comprueba el aviso de copia local. Los APK de actualización usan `Descargas/VIDGEMSKILL PRO`.
+- **Para llevar la guía al chat**, pulsa **Actualizar MD**. Busca `VIDGEMSKILL.md` y `LECTURA.txt` en `Descargas/VIDGEMSKILL`. La app reutiliza los archivos que ya están al día. Si un nombre está ocupado por una copia editada o de otra aplicación, conserva la anterior y usa un número común, por ejemplo `VIDGEMSKILL (1).md` y `LECTURA (1).txt`. Mira el nombre mostrado por la app y adjunta un solo archivo. Si GitHub no responde, la app indica que se trata de la copia local. Los APK de actualización usan `Descargas/VIDGEMSKILL PRO`.
 - **Para escribir y guardar**, usa **Tema rápido**, **Prompt** u **Orquestar escenas**. La × conserva los campos. La papelera del generador pide confirmación y mantiene el historial. Eliminar el perfil es una operación distinta.
 
 ## Cuentas y privacidad
