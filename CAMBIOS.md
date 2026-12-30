@@ -2,6 +2,12 @@
 
 [Descargar la beta](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v1.0.0) · [Empezar con la guía](README.md) · [Usar Windows](WINDOWS.md) · [Explorar los recursos](assets/README.md)
 
+## Revisión de la guía 1.0.2
+
+Se corrigieron contradicciones sobre el primer cierre, las tres cadencias nativas y la revisión de los extremos del MP4. El control de movimiento compara el plano previsto con las piezas observadas. Los ejemplos de agarre comprueban el espacio para el asa y la forma del mango. El estudio de referencias queda separado del permiso para mostrar originales.
+
+Se conservaron los 65 recursos y los instaladores de la beta. Las [pruebas de regresión](QA-RIGS.md) distinguen las dos lecturas simuladas, los MP4 de diagnóstico y los límites del ensayo.
+
 ## Revisión de la guía 1.0.1
 
 Se actualizaron el Markdown y el ZIP de la beta. Los instaladores conservan su versión original. La guía incluye 64 familias de rigs, prueba de acción sin cámara, controles de procedencia y 10 obligaciones adicionales. En «N s a más» el primer objetivo es N, con flexibilidad según el tema. Se corrigieron la detección de adelantos, las ventanas de ritmo, el tratamiento de citas y las correcciones exclusivas de audio.

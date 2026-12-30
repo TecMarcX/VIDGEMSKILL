@@ -4,7 +4,7 @@ Estos son los mismos 65 recursos que contiene el [Markdown original](../VIDGEMSK
 
 [Descargar el ZIP completo](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.0.0/VIDGEMSKILL-v1.0.0-Activos.zip) · [Vista de lectura](LECTURA.txt) · [Índice de archivos](indice.json)
 
-## Animación por código en la guía 1.0.1
+## Animación por código en la guía 1.0.2
 
 Se conservaron los 65 recursos de la edición original con las mismas huellas tras extraerlos. Las vistas de este taller sirven para estudiar la construcción y revisar el modelado. La pista de video predeterminada se construye con piezas animadas. El [historial de 1.0.0](HISTORIAL-1.0.0.txt) conserva un comentario antiguo separado para evitar que se interprete como instrucciones actuales.
 
@@ -28,11 +28,27 @@ function dibujar(ctx, cuadro) {
 
 En [montaje.py](montaje.py), `fuentes_rig_vg` revisa las dependencias declaradas desde la salida hasta cada fuente. Rechaza material de estudio conectado a la composición y apariciones originales sin permiso, región o intervalo válidos. Requiere un inventario fiel del proyecto y una inspección del MP4.
 
+Para «60 s a más» puedes comprobar dos finales medidos con el siguiente ejemplo. La primera opción deja la acción abierta. La voz ya incluye las pausas internas. El final de la acción, el instante en que se entiende el resultado y la cola del efecto se miden desde el mismo origen.
+
+```python
+from assets.montaje import primer_cierre_vg
+
+ruta = {"minimo_s": 60, "fps": 60}
+opciones = [
+    {"id": "corte", "falta": "La goma aún no recuperó la forma", "evidencia": "medición de ejemplo a los 60 s"},
+    {"id": "salida", "voz": "62.65", "accion": "62.8", "resultado": 63,
+     "pausa": 0, "efecto": "62.9", "evidencia": "medición de ejemplo de la recuperación"},
+]
+assert primer_cierre_vg(ruta, opciones)["total_frames"] == 3780
+```
+
 ## Una mano que sostiene la lupa
 
 ![Vera en reposo, primer plano del agarre, vista posterior del cabello y pose de lectura](vistas/Vera.jpg)
 
 [**Vera.glb**](modelos/Vera.glb) incluye un movimiento de 4,8 segundos. Sigue el brazo desde el hombro hasta la muñeca. El mango depende de la mano derecha y el centro de la lente depende del agarre. El cabello posterior sigue el cráneo. En el giro, revisa el perfil del cuello, la distancia entre las puntas y la espalda y la continuidad de ambos brazos.
+
+Para usar el agarre calibrado en Three.js, importa `ajustarAgarreVera` de [animar.mjs](animar.mjs). Calcula el SHA-256 del archivo que se cargó y pásalo en hexadecimal junto con la raíz de la escena importada. Aplica el ajuste antes de reproducir el clip. El archivo original y la imagen de estudio se conservan. La corrección solo cambia la palma y los cinco dedos en la copia de trabajo. Si usas un modelo diferente, mide sus propias superficies.
 
 Para una palabra hablada, compón el recorte del texto real en la abertura de la lupa. Usa el punto `Centro_lente`, mide el renglón y comprueba que se vean las letras de los dos extremos. El aro por sí solo no amplía la imagen. Si el texto no cabe, abre el encuadre o usa un detalle del mismo plano.
 
@@ -67,7 +83,7 @@ En el ZIP, `LECTURA.txt`, `indice.json` y `SHA256SUMS.txt` están en la raíz ju
 
 | Herramienta | Qué resuelve |
 | --- | --- |
-| [montaje.py](montaje.py) | Calcula ventanas de acción con fracciones exactas, contrasta tiempos observados, sitúa el sonido y detecta revisiones obsoletas del MP4. Requiere mediciones del archivo real. |
+| [montaje.py](montaje.py) | Elige el primer cierre completo con `primer_cierre_vg`, calcula ventanas de acción con fracciones exactas, contrasta tiempos observados, sitúa el sonido y detecta revisiones obsoletas del MP4. Requiere mediciones del archivo real. |
 | [animar.mjs](animar.mjs) | Evalúa por fotograma la trayectoria, el pie en vuelo, el agarre, el cabello y la lupa sobre un lienzo. |
 | [malla.py](fuentes/malla.py), [vera.py](fuentes/vera.py) y [objetos.py](fuentes/objetos.py) | Construyen los tres modelos articulados y sus animaciones. |
 | [materiales.py](fuentes/materiales.py) y [foley.py](fuentes/foley.py) | Regeneran las superficies y los sonidos con parámetros reproducibles. |

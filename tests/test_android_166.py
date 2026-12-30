@@ -33,7 +33,7 @@ class Android(unittest.TestCase):
             self.assertEqual(hashlib.sha256(guia).hexdigest(),
                              "29176b161a2aeec0f623361e46c317bc929b4cecfd1f2f9882ac0eaf1ac011a3")
             self.assertIn(b"<!-- VIDGEMSKILL 1.0.0 -->", guia)
-            self.assertIn(b"<!-- VIDGEMSKILL 1.0.1 -->", (ROOT / "VIDGEMSKILL.md").read_bytes())
+            self.assertIn(b"<!-- VIDGEMSKILL 1.0.2 -->", (ROOT / "VIDGEMSKILL.md").read_bytes())
             self.assertFalse(any(n.lower().endswith((".p12", ".jks", ".pem", ".keystore")) for n in z.namelist()))
             dex = b"".join(z.read(f) for f in z.namelist() if re.fullmatch(r"classes\d*\.dex", f))
             for nombre in (b"Navigator;", b"ProfileAccounts;", b"AccountGuide;", b"BrowserSpaces;",

@@ -1,6 +1,6 @@
-# VIDGEMSKILL 1.0.1 · VIDGEM PRO 1.0.0
+# VIDGEMSKILL 1.0.2 · VIDGEM PRO 1.0.0
 
-**De una frase a una escena que se entiende al verla.** Creé VIDGEMSKILL para dirigir videos verticales en Gemini Helium y Neon. La comparto para que cualquiera pueda usarla, adaptarla y aprender de ella. Si prefieres preparar el encargo desde una app, VIDGEM PRO organiza los perfiles, los prompts, las escenas y el historial.
+**De una frase a una escena que se entiende al verla.** Creé VIDGEMSKILL para dirigir videos verticales con un asistente que pueda ejecutar código y renderizar. La comparto para que cualquiera pueda usarla, adaptarla y aprender de ella. Si prefieres preparar el encargo desde una app, VIDGEM PRO organiza los perfiles, los prompts, las escenas y el historial.
 
 [Descargar la beta](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v1.0.0) · [Guía de Windows](WINDOWS.md) · [Modelos y sonidos](assets/README.md) · [Cambios y pruebas](CAMBIOS.md)
 
@@ -13,7 +13,9 @@
 
 Los cuatro archivos son gratuitos. La skill se puede usar sin instalar las aplicaciones. Gemini y los demás servicios externos tienen sus propias condiciones, límites y posibles costes.
 
-**La guía se actualiza por separado.** En los activos de la beta `v1.0.0`, el MD y el ZIP contienen la guía **1.0.1**. Los instaladores originales incluyen la **1.0.0** para trabajar sin conexión. En Android pulsa **Actualizar MD** con conexión o descarga directamente el MD de arriba. En Windows puedes adjuntar esa misma descarga. Comprueba `VIDGEMSKILL 1.0.1` al principio del archivo. El código fuente que GitHub genera desde la etiqueta corresponde a la edición inicial.
+**La guía se actualiza por separado.** En los activos de la beta `v1.0.0`, el MD y el ZIP contienen la guía **1.0.2**. Los instaladores originales incluyen la **1.0.0** para trabajar sin conexión. En Android pulsa **Actualizar MD** con conexión o descarga directamente el MD de arriba. En Windows puedes adjuntar esa misma descarga. Comprueba `VIDGEMSKILL 1.0.2` al principio del archivo. El código fuente que GitHub genera desde la etiqueta corresponde a la edición inicial.
+
+En la [revisión 1.0.2](QA-RIGS.md) se probó el cierre del montaje, el contacto entre piezas, el agarre de la lupa y la sincronía con la voz. «Helium» y «Neon» identifican simulaciones de lectura en esas pruebas. Los MP4 de diagnóstico se procesaron en local.
 
 ## Tu primer video
 
@@ -33,7 +35,7 @@ El modo inicial usa **2.5D a 60 fps**. Cada plano identifica qué se mueve, qué
 
 > Un video sobre qué carajo es GitHub. 90 s a más. Chill, lisuriento y cuestionador. Marca TecMarcX.
 
-En este ejemplo, dos personas parten del mismo archivo. Las ramas se separan, una modificación choca con otra y la decisión del equipo se ve en la línea que finalmente queda. La duración apunta a cerrar cerca de 90 s. Si hace falta explicar la resolución del conflicto, el video se extiende lo justo para entenderla. La misma lógica rige para «60 s a más» o cualquier otro mínimo.
+Al crear una rama, dos punteros señalan el mismo commit. Al confirmar una edición avanza el puntero de la rama de trabajo. Se abre una propuesta, el equipo revisa la línea y la rama base incorpora el cambio al integrar. La duración apunta a cerrar cerca de 90 s. Si hace falta explicar la resolución del conflicto, el video se extiende lo justo para entenderla. La misma lógica rige para «60 s a más» o cualquier otro mínimo.
 
 | Pedido | Cómo se trata |
 | --- | --- |
@@ -59,7 +61,7 @@ En este ejemplo, el giro de Vera pone a prueba el cabello, el cuello y el agarre
 | Un material o un gesto | Elige luz, normal, rugosidad, sombras y reflejos según el plano. Sincroniza el efecto de sonido con la parte audible de la acción. |
 | Una historia con diálogo | MARCX STORY ENGINE coordina réplica, mirada, gesto, reacción y cambios de plano. |
 
-Puedes trabajar en 2D, 2.5D, mezcla MID o 3D. La guía conserva los ejemplos de Sculta y distingue las reglas comunes de las que dependen de la técnica. Los ejemplos son referencias condicionales. El tema y las instrucciones del usuario deciden qué entra en la escena.
+El 2D puro usa 30 fps y el 2.5D usa 60. En MID o 3D, todo el montaje comparte un reloj de 45 fps. La guía conserva los ejemplos de Sculta y distingue las reglas comunes de las que dependen de la técnica. Los ejemplos son referencias condicionales. El tema y las instrucciones del usuario deciden qué entra en la escena.
 
 ## VIDGEM PRO en Android
 

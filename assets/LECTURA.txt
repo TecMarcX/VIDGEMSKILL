@@ -5,7 +5,7 @@ description: "Crea y verifica videos verticales animados por código para Gemini
 
 # VIDGEMSKILL · Dirección de video para Gemini Helium y Neon
 
-<!-- VIDGEMSKILL 1.0.1 -->
+<!-- VIDGEMSKILL 1.0.2 -->
 
 **Si piden video, produce animación.** En una creación nueva sin técnica explícita, construye **2.5D articulado a 60 fps**. Escucha la voz o fija las señales mudas, [diseña los rigs](#dirección-de-rigs-y-animación-por-capas), programa sus movimientos y renderiza el MP4. **No uses Nano Banana ni otros generadores de imágenes**, tampoco para bocetos, fondos o referencias. Las imágenes que estudies quedan fuera de la composición. No entregues láminas, fotos, indicaciones para generarlas ni una presentación en lugar del video.
 
@@ -253,11 +253,11 @@ Para [`/Minecraft` · Personajes, cabañas, objetos y voz](#minecraft--historias
 | --- | --- | --- | --- |
 | Resolución y contenedor | `1080×1920` (`9:16`), `h264`, `yuv420p`, `crf 15–16`, `-video_track_timescale 90000` | Solo si el usuario pide otro formato o el canal impone tope de bytes | [Cascada de renderizado](#cascada-de-renderizado) · [Presupuesto del MP4](#presupuesto-del-mp4-según-la-sesión) |
 | Técnica y herramienta | **2.5D animado por código**, con estudio interno de referencias. Empieza con cero medios originales en el montaje. | Técnica explícita o ya aprobada. Inserción solo por orden expresa con derechos. Ninguna alternativa de motor habilita imágenes generadas. | [Prueba del rig](#prueba-de-acción-con-la-cámara-fija) |
-| Cadencia (`fps`) | `60 fps` si hay `2.5D` sin ningún `3D`; `45 fps` si hay **cualquier** tramo `3D` o `2D+3D` (MID) | `2D` puro: `30 fps` (u opción compatible de cascada) | [Cadencia y continuidad de la acción](#cadencia-y-continuidad-de-la-acción) |
+| Cadencia (`fps`) | `60 fps` si hay `2.5D` sin ningún `3D`; `45 fps` si hay **cualquier** tramo `3D` o `2D+3D` (MID) | `2D` puro: `30 fps` nativos | [Cadencia y continuidad de la acción](#cadencia-y-continuidad-de-la-acción) |
 | Música (`rutaMusical`) | `LOCAL` (beat o lo-fi instrumental generado localmente con código) | `FLOW` solo si pide Flow / «haz un track» / «haz música»; `OFF` si «sin música» / «solo voz» / «sin audio» | [Decisión musical](#decisión-musical) |
 | Marca de agua | Preguntar **1 vez** «¿Quieres continuar sin marca de agua?» si falta o está vacía | Si llega texto: centrada `(50%, 50%)`, `28 px`, `opacity: 0.08` (`8%`), nítida y sin blur/halo. Si piden «sin marca»: desactivar | [Marca de agua](#marca-de-agua) |
 | Narración (`SCENE_CAST_MODE`) | `Modo A`: voz en off (`offscreen_voiceover`), **masculina**, `mouthOpen = 0` en toda figura silenciosa | `narradora`/voz femenina → `female_tts` en off. `Modo B` (presentador visible) **solo** si pide que se vea. `Modo C`: ficción/diálogos | [Matriz maestra de narración](#matriz-maestra-de-narración) |
-| Ritmo y duración | `60s` si se omite. `N s a más` → cierre natural cerca del mínimo N. `~124–132 palabras/min`; `~20–26 cortes/min` | Duración final real: `masterAudioDurationSec + 0.35s` (`atempo <= 1.02`) | [Duración y ritmo](#duración-y-ritmo) |
+| Ritmo y duración | `60s` si se omite. `N s a más` → cierre natural cerca del mínimo N. `~124–132 palabras/min` según tono. Cortes libres | Cubre voz + 0,35 s una vez, pausas, última consecuencia y cola autorizada (`atempo <= 1.02`) | [Duración y ritmo](#duración-y-ritmo) |
 | Micro-beats / densidad | Progreso gráfico o mecánico legible cada `0,5–1,0 s` de actividad, avance continuo del sujeto; plano congelado o solo decorativo `≥ 0,5 s` = `FAIL` | Solo quietud expresamente pedida por el usuario; una pausa natural conserva animación pertinente | [Densidad de animación obligatoria](#densidad-de-animación-obligatoria-paridad-tts-y-reentradas-dinámicas) |
 | DVA / riqueza de modelos | Objetivo `0,8–1,5 s por hito semántico; gráfico 0,5–1,0 s` por avance significativo, máximo semántico `2 s`; MOV bloquea quietud ≥ 0,5 s; ventanas de 6 s con 3 avances y 2 funciones cuando corresponda | Más modelos y fases locales propias del tema; excluye texto, zoom ornamental y partículas del recuento. Excepciones previamente justificadas | [DVA](#densidad-visual-avanzada-y-modelado-25d-durante-la-narración-dva) · [QA DVA](#qa-dva-densidad-y-modelos-durante-la-voz) |
 | Timing de revelación | Preparación neutra `P` máx. `0,50 s` (`15f@30`, `22f@45`, `30f@60`). Revelación `V`: `max(M,A) ≤ V ≤ min(M,A)+2` | **0 cuadros de adelanto** para cualquier novedad. Objetivo de voz y acción en el primer PTS disponible. Reserva el anticipo visible al apoyo excepcional de una letra | [timing inmediato](#timing-inmediato-de-voz-y-acción) · [Deriva entre voz e imagen](#deriva-entre-voz-e-imagen) |
@@ -321,7 +321,7 @@ Cuando construyas un proyecto real, centraliza todos los datos en un solo manifi
       "inicio": 0,
       "fin": 180,
       "escala": "general | accion | detalle",
-      "tecnica": "2D | 2.5D | 2D+3D | 3D",
+      "tecnica": "2.5D",
       "foco": "<id_foco>",
       "apoyos": ["<id_apoyo_1>", "<id_apoyo_2>"],
       "lectura": [10, 170],
@@ -376,7 +376,7 @@ Cuando construyas un proyecto real, centraliza todos los datos en un solo manifi
 | Timing, adelantos y deriva | [Cuadro de timing por escena](#cuadro-de-timing-por-escena) | `cuadro_global`, `verifica_ancla`, `verifica_deriva`, `verifica_revelaciones`, `verifica_frase` |
 | Formas prohibidas (cubos) | [Geometría con una función visible](#geometría-con-una-función-visible) | [Control de formas visibles por escena](#control-de-formas-visibles-por-escena) · `verifica_formas_visibles` |
 | Densidad visual, modelos 2.5D y variedad real de planos | [Densidad visual avanzada y modelado 2.5D durante la narración](#densidad-visual-avanzada-y-modelado-25d-durante-la-narración-dva) | DVA-01…08 · `verifica_dva` · [QA DVA](#qa-dva-densidad-y-modelos-durante-la-voz) |
-| Doble pase sobre el MP4 final | [Cuadro de QA de timing con autoentrega antes de entregar](#cuadro-de-qa-de-timing-con-autoentrega-antes-de-entregar) | `verifica_cobertura_final`, `verifica_doble_pase` |
+| Pases de recepción A/B dentro de los cinco del MP4 final | [Cuadro de QA de timing con autoentrega antes de entregar](#cuadro-de-qa-de-timing-con-autoentrega-antes-de-entregar) | `verifica_cobertura_final`, `verifica_doble_pase` |
 
 > **F. Índice maestro de funciones ejecutables incluidas en esta skill — consulta obligatoria cuando aplique.** Consulta el índice de funciones y sus firmas en QA; los validadores de producción y de inspección conservan su propósito. [Abrir sección del QA integrado](#f-índice-maestro-de-funciones-ejecutables-incluidas-en-esta-skill).
 
@@ -416,7 +416,7 @@ Este cuadro decide el método. Lee **una fila por elemento y tramo**. Si cambia 
 
 | Técnica solicitada | Construcción y movimiento | Decisión que no se hereda de otra fila |
 | --- | --- | --- |
-| 2.5D por defecto | Dibuja masas articuladas, relieve por capas, cantos continuos, paralaje y sombras coherentes. Reordena las partes que se cruzan. Para logos, planeta Tierra, globos o iconos complejos, busca referencias visuales reales (preferencia a MP4 de YouTube) y reconstruye con capas propias. | [Bordes 2.5D](#bordes-25d-volumétricos-y-simulación-3d-limpia) y máscaras por región. Sin 3D real en el montaje, 60 fps. Un bisel dibujado no activa 3D. Una inserción autorizada no sustituye al rig. Para acciones cotidianas consulta [2.5D ilustrado cotidiano](#25d-ilustrado-cotidiano). |
+| 2.5D por defecto | Dibuja masas articuladas, relieve por capas, cantos continuos, paralaje y sombras coherentes. Reordena las partes que se cruzan. Para logos, planeta Tierra, globos o iconos complejos, busca referencias visuales reales (primero fuente oficial de la variante, después video legítimo para el movimiento) y reconstruye con capas propias. | [Bordes 2.5D](#bordes-25d-volumétricos-y-simulación-3d-limpia) y máscaras por región. Sin 3D real en el montaje, 60 fps. Un bisel dibujado no activa 3D. Una inserción autorizada no sustituye al rig. Para acciones cotidianas consulta [2.5D ilustrado cotidiano](#25d-ilustrado-cotidiano). |
 | Híbrido MID | [Reparte por función](#animación-híbrida-2d3d). Conserva cada parte 2D o 2.5D con su técnica. Proyecta al mismo encuadre los puntos de contacto y las guías de las partes 3D. | Prueba la unión en los cruces, incluso al alternar escenas. Una toma 3D basta para fijar 45 fps en todo el montaje. No impongas un porcentaje de mezcla. |
 | `/Minecraft` | Aplica el módulo de bloques al tramo pedido. | Conserva la voz y el reloj común. |
 | 3D selectivo o completo | [Resuelve el alcance](#dos-decisiones-independientes) antes de modelar. Construye volumen real, materiales, luz, cámara, oclusión y contactos en el espacio de la escena. | Comprueba la geometría en movimiento y la profundidad. Mantén a 45 fps la pieza completa, incluso si solo existe un tramo 3D. Conserva las exclusiones y los elementos planos autorizados. |
@@ -656,7 +656,7 @@ El usuario puede enviarte sus instrucciones al final de este documento o en un m
 
 **Ejemplos de decisión.** Para «60 s a más», si se entiende a los 63 s, termina ahí. Para «90 s a más», si cierra en 91 s, no lo lleves a 100. Puede llegar a 100, 110 o excepcionalmente un poco más si la complejidad lo exige. Son ejemplos de posibles cierres, no metas ni topes automáticos. «1:30 a más» equivale a «90 s a más». «90 s exactos», «hasta 90 s» y «entre 80 y 90 s» conservan sus propias restricciones. En esos casos ajusta el guion y reserva el remate dentro del tiempo pedido.
 
-| Duración solicitada | Palabras | Planos únicos | Estructura |
+| Duración solicitada | Palabras | Ejemplo opcional de planos | Estructura |
 | --- | --- | --- | --- |
 | `30s` | ~62–68 | 11–14 | 1 acto directo. |
 | `45s` | ~92–102 | 15–19 | 2 tiempos. |
@@ -666,7 +666,9 @@ El usuario puede enviarte sus instrucciones al final de este documento o en un m
 | `N s a más`, incluido `60s+`, `90s a más` o `1:30 a más` | Según la voz y el tema | Según acciones necesarias | Busca el primer cierre natural desde N. Si el tema quedó corto, completa una prueba útil y vuelve a medir. |
 | Metraje largo explícito, p. ej. `120–180 s` | ~248–396+ | 36–68+ | 3 a 4 actos cinematográficos estrenando composiciones nuevas en cada tramo, en 2.5D, MID o 3D según el alcance pedido. |
 
-**Total con voz.** `masterAudioDurationSec + 0.35s`. Cuenta ese remate una sola vez dentro del total. Para 90 s exactos reserva 0,35 s dentro de los 90. Respeta la última sílaba y la cadencia (`atempo <= 1.02`).
+**Total con voz.** La voz maestra ensamblada incluye sus pausas y excluye el remate. Reserva `masterAudioDurationSec + 0.35s` dentro del total una sola vez. Mide además el final de la acción, su consecuencia **ya legible**, la pausa expresiva y el último sonido debido. Usa el más tardío de esos finales, sin sumar intervalos que ya se solapan. Con 90 s exactos, ajusta el guion antes de grabar y vuelve a medir si algún final rebasa el límite. Respeta la última sílaba y la cadencia (`atempo <= 1.02`). Sin voz rigen las señales acordadas.
+
+**Decisión de montaje.** Para «N a más» parte de N. Anota en orden cada cierre posible desde allí, qué falta si lo descartas y la evidencia del primer cierre suficiente. Si termina antes de N, desarrolla una demostración útil y vuelve a medir. Si ya concluyó, evita otro ejemplo o despedida. Pasa los registros a `primer_cierre_vg` en «Implementación del reloj». Cada opción lleva `id`, `evidencia` y, cuando sigue incompleta, `falta` con la razón concreta. En las completas indica **segundos finales exclusivos** desde el origen común para `voz` sin remate, `accion`, `resultado`, `pausa` y `efecto`. Usa 0 para pausa o efecto ausentes y omite `voz` en mudo (`con_voz=False`). La función elige entre opciones medidas. Un registro parcial deja el cierre pendiente. Vincula el resultado a `meta.cierre` y contrasta total, último índice, PTS y audio contra el MP4. Repite si cambian las tomas. En una duración exacta o acotada fuera de la cuadrícula CFR, informa el conflicto y evita certificar un tiempo imposible.
 
 <!-- DVA-INICIO:ritmo -->
 **Diferencia cortes de avances visuales:** usa las estimaciones de la tabla como orientación y respeta las restricciones expresas. El objetivo DVA de `0,8–1,5 s` es por *hito semántico animado*, no por corte. Haz que un plano de varios segundos desarrolle mecanismo, contacto, reacción y resultado; que los elementos del tema vayan cambiando mientras la voz habla. Consulta [DVA](#densidad-visual-avanzada-y-modelado-25d-durante-la-narración-dva). **MOV vigente:** los valores de tiempo semántico no autorizan intervalos gráficos inactivos; progresa cada 0,5–1,0 s y falla ante inactividad gráfica ≥ 0,5 s.
@@ -1089,7 +1091,7 @@ Si el contenedor no tiene Chromium ni Remotion, construye en Python modular limp
 
 ### Sin Miedo al Peso del Archivo (Prioridad Calidad Máxima y Fluidez)
 
-**No escatimes complejidad vectorial, cantidad de nodos `<path>`, capas de animación simultáneas, texturas, gradientes, sombras ni bitrate de video por miedo a que el `.mp4` pese varios megabytes.** Usa `crf 15` o `crf 16` para que los degradados nocturnos no tengan *banding*. Sigue «Nitidez temporal» para fijar 60 fps en 2.5D y 45 fps con 3D. Solo en 2D puro usa `60 fps` cuando la velocidad de render del contenedor lo soporte con fluidez, o `30 fps` animados en todos los fotogramas.
+**No escatimes complejidad vectorial, cantidad de nodos `<path>`, capas de animación simultáneas, texturas, gradientes, sombras ni bitrate de video por miedo a que el `.mp4` pese varios megabytes.** Usa `crf 15` o `crf 16` para que los degradados nocturnos no tengan *banding*. Sigue «Nitidez temporal» para fijar 60 fps en 2.5D y 45 fps con 3D. En 2D puro anima a `30 fps` nativos en cualquier motor. La capacidad del equipo solo cambia el tamaño del lote.
 
 <!-- DVA-INICIO:presupuesto -->
 **Presupuesto de escena antes de peso de exportación.** No confundas ahorrar bytes con escatimar gráficos. Asigna tiempo a modelos específicos, piezas articuladas, ambientes, interacciones y micro-beats vinculados a la voz; la geometría reusable y el render por lotes optimizan el tiempo sin convertir el video en tarjetas estáticas. La [densidad visual avanzada](#densidad-visual-avanzada-y-modelado-25d-durante-la-narración-dva) es un bloqueo de calidad. Si el motor disponible no alcanza el resultado solicitado, conserva el proyecto y declara el límite real siguiendo la cascada, no certifiques una simplificación como final.
@@ -1122,7 +1124,7 @@ Las observaciones parciales de `MarketingOscuro.mp4` contenidas en esta skill ju
 
 Prioriza detalle que se vea, bordes estables, movimiento útil y lectura completa. Los **80 MB por MP4** son una referencia de planificación comunicada para Helium. Comprueba el límite efectivo de la sesión y del canal de entrega antes de prometer un tamaño. Usa 100 MB solo cuando estén admitidos y el resultado lo justifique. No presupongas que el tamaño del vídeo equivale al del proyecto fuente ni que una cuota de entrada corresponde a la descarga final.
 
-- **Planifica con la duración real.** En MB decimales, estima el promedio disponible en bits por segundo con `8 × MB × 1 000 000 × 0.97 / segundos − bitrate_audio`. El 3 % deja margen orientativo para el contenedor y la variación de la codificación. Con 80 MB, 60 s y audio de 192 kb/s quedan unos 10,15 Mb/s para vídeo. Si el presupuesto fuera insuficiente, detecta el conflicto antes de prometer la entrega.
+- **Planifica con la duración real.** Usa `MB = B / 1 000 000`, presupuesto seguro en megabytes decimales. Estima el promedio disponible en bits por segundo con `8 × MB × 1 000 000 × 0.97 / segundos − bitrate_audio`. El 3 % deja margen orientativo para el contenedor y la variación de la codificación. Con límite de 80 MB, presupuesto de 68 MB, 60 s y audio de 192 kb/s quedan unos 8,60 Mb/s para vídeo. Si el presupuesto fuera insuficiente, detecta el conflicto antes de prometer la entrega.
 - **Haz una prueba representativa.** Incluye el movimiento más rico, degradados, letras, sombras, cambios de plano y un tramo tranquilo. Prueba H.264 a CRF 15–16 con la cadencia nativa decidida. CRF regula calidad y no garantiza el peso. Mide los bytes reales de la salida completa. Si el canal impone un máximo, compara una codificación de dos pasadas dentro del presupuesto, manteniendo el mismo máster, duración, pistas, resolución y cadencia. Si la alternativa exige rebajar la calidad acordada, informa del límite y acuerda otra vía.
 - **Usa el margen donde haga falta.** Si se ven escalones, saltos o bandas, mejora el modelo, el muestreo, la trayectoria o la compresión que los causa. Si la imagen ya pasa, entrega el archivo más eficiente que conserve la calidad. Nunca rellenes bytes, dupliques cuadros ni añadas escenas o ruido para acercarte a una cifra.
 - **Prueba de aceptación.** Registra bytes, segundos, códec, tasa, fotogramas previstos y decodificados, pistas y límite observado. Comprueba que el canal acepte el archivo. Si recodificas, verifica la nueva exportación completa, incluida la voz y el cierre.
@@ -1511,7 +1513,7 @@ Una restricción comprobada del anfitrión se registra como tal con la vía alte
 
 **Referencia de estilo integrada.** Para el acabado de `descarga.mp4` consulta [2.5D ilustrado cotidiano](#25d-ilustrado-cotidiano). Estudiar su composición y animarla con elementos propios no requiere insertar el vídeo. No deduzcas de «como ese estilo» una petición de paridad literal.
 
-**Animación propia en todas las técnicas. La base es 2.5D.** Construye y anima formas, articulaciones, mallas, materiales, luces y cámara sobre la línea de tiempo. No invoques generadores de imágenes o clips, ni crees fotos ficticias, láminas, fondos o texturas con IA. No sustituyas la acción por imágenes de banco, fotomontajes, diapositivas o paneos sobre una ilustración. En 2.5D, para logos, planeta Tierra o iconos complejos, guía el modelado con referencias visuales reales (preferencia a MP4 de YouTube) y reconstruye con capas propias; no uses imágenes estáticas salvo que se pida de forma explícita.
+**Animación propia en todas las técnicas. La base es 2.5D.** Construye y anima formas, articulaciones, mallas, materiales, luces y cámara sobre la línea de tiempo. No invoques generadores de imágenes o clips, ni crees fotos ficticias, láminas, fondos o texturas con IA. No sustituyas la acción por imágenes de banco, fotomontajes, diapositivas o paneos sobre una ilustración. En 2.5D, para logos, planeta Tierra o iconos complejos, guía el modelado con referencias visuales reales (primero fuente oficial de la variante, después video legítimo para el movimiento) y reconstruye con capas propias; no uses imágenes estáticas salvo que se pida de forma explícita.
 
 Un estilo realista se resuelve con geometría, materiales, iluminación y movimiento. Los fotogramas que calcula tu escena, sus máscaras, pases de profundidad y muestras de QA son parte del render.
 
@@ -1519,7 +1521,7 @@ Un estilo realista se resuelve con geometría, materiales, iluminación y movimi
 
 **Distinción clave (precedencia):** El guion hablado determina qué referencias estudiar internamente y descargar cuando sea posible para reconstruir correctamente elementos mediante animación propia en 2D, 2.5D, MID o 3D; esto es obligatorio cuando corresponda aunque `EXTRAS` esté vacío, salvo negativa explícita. Solo una orden explícita de mezclar originales visibles con animación activa la inserción de medios autorizados, nunca una decisión unilateral de paridad 1:1.
 
-**Referencias obligatorias para modelado 2.5D natural.** En 2.5D, al modelar logos, el planeta Tierra, globos, iconos de marca o cualquier objeto complejo cuya forma, proporciones o relieve no se resuelvan con geometría simple, busca varias referencias visuales reales (preferencia fuerte a MP4 de YouTube, si permite observar movimiento, iluminación y siluetas) para guiar el dibujo de capas, cantos, paralaje y sombras. Reconstruye siempre con animación propia en 2.5D. Prohibido insertar imágenes estáticas, fotos o capturas como si fueran el modelo. Una foto o un recorte de prensa solo se muestra si se pide combinarlo con animación. En una mezcla solicitada respeta el tipo de medio. Si pide una foto, no la sustituyas por un clip.
+**Referencias obligatorias para modelado 2.5D natural.** En 2.5D, al modelar logos, el planeta Tierra, globos, iconos de marca o cualquier objeto complejo cuya forma, proporciones o relieve no se resuelvan con geometría simple, busca varias referencias visuales reales (primero titular y soporte correspondiente para identidad, después video de YouTube permitido para movimiento, iluminación y siluetas) para guiar el dibujo de capas, cantos, paralaje y sombras. Reconstruye siempre con animación propia en 2.5D. Prohibido insertar imágenes estáticas, fotos o capturas como si fueran el modelo. Una foto o un recorte de prensa solo se muestra si se pide combinarlo con animación. En una mezcla solicitada respeta el tipo de medio. Si pide una foto, no la sustituyas por un clip.
 
 **Composición del original autorizado.** Respeta origen, región, intervalo, escala, encuadre y técnica pedidos. Cuando se combina estático con animación, registra el soporte y superpón el rig en la zona pertinente. Solo colócalo al costado si así se solicita. En 2.5D enlaza capas y máscaras locales. En MID y 3D ajusta escala y perspectiva, proyecta anclajes y comprueba oclusión. Protege la evidencia documental. La fotografía puede quedar fija, la acción que explica el tema evoluciona sobre ella.
 
@@ -1933,10 +1935,10 @@ Tiempos de taller inventados, nunca una orden de insertar estos temas. Anclas de
 
 | Tramo de demostración | Dirección de las piezas | Prueba con cámara bloqueada |
 | --- | --- | --- |
-| GitHub, 2.5D 60 fps · `[0,42)` «la rama» | R59. En un grafo propio parte un recorrido desde una revisión existente. Avanza el puntero de rama y conserva el principal. | El origen común sigue conectado. El nombre de la app por sí solo no explica el gesto. |
+| GitHub, 2.5D 60 fps · `[0,42)` «la rama» | R59. En tu grafo de Git crea otra referencia al mismo commit de partida. Mantén ambas allí hasta el cambio confirmado. | El origen común sigue conectado. El nombre de la app por sí solo no explica el gesto. |
 | `[42,90)` «cambias una línea» | R58 + R59. Abre la versión de trabajo, mueve la inserción y recalcula el renglón. Conserva intacta la versión principal. | El cambio pertenece al archivo. Sin confirmación de guardado o commit inventada. |
 | `[90,138)` «guardas el commit» | Incorpora el nodo con su padre y actualiza solo la referencia de trabajo. Conserva la línea modificada. | El cambio de texto no altera retroactivamente el nodo anterior. |
-| `[138,192)` «propones integrarlo» | R57. Abre la solicitud, enfrenta diferencia y base. Transfiere el foco a revisión. | Proponer no equivale a fusionar. El puntero principal todavía no avanza. |
+| `[138,192)` «propones integrarlo» | R57. Abre la solicitud, enfrenta diferencia y base. Transfiere el foco a revisión. | En GitHub, proponer, revisar y aprobar son actos distintos. Solo al integrar cambia la base de este ejemplo. |
 | Animación animal, 2.5D 60 fps · `[0,36)` «se agacha» | R17 + R18. Baja la pelvis, cambia el ángulo de los corvejones, adelanta hombros y fija las almohadillas. | Comprueba compresión sin encoger huesos. |
 | `[36,78)` «salta» | R03 + R19. Extiende patas, despega por los dedos, recoge apoyos en vuelo y compensa cabeceo con la cola. | El centro de masa describe un arco continuo hasta la recepción. |
 | `[78,111)` «aterriza» | Recibe primero con las patas delanteras en este salto. Ceden hombros y columna, entra el peso trasero y se recoge la cola. | Rastrea cada contacto. La cola termina después del torso. |
@@ -2267,7 +2269,7 @@ Los valores de la tabla son aproximaciones para lectura. Decide con fracciones e
 **Prueba breve en Gemini o Helium.** Si piden solo probar el estilo o la sincronía, toma 2–5 s con voz y acción reales, a la cadencia prevista. Si ya hay material, usa el tramo de mayor riesgo con contexto a ambos lados y conserva los índices globales. Comprueba el [procedimiento corto](#prueba-corta-de-timing-inmediato). No renderices 90 s para evaluar un único golpe. Una muestra pedida termina como muestra y no acredita el resto de la pieza. En una producción completa conserva los controles y los cinco pases íntegros.
 
 <!-- QAPLUS-INICIO:timing-escena -->
-**Orden SC-TIM de escena antes de animar:** el responsable temporal de cada `scene_id` fija el reloj y los hitos reales junto al Súper Animador Sénior. QA Visual co-diseña la puesta, revisa el primer impacto perceptible y las correcciones. El plan de escena se aprueba por la [tríada](#tríada-obligatoria-por-cada-escena--timing-súper-animador-sénior-y-qa-visual) y al final D vuelve a medir desde el MP4 decodificado, con [regla inviolable de timing final](#pase-d--regla-inviolable-de-timing-final-y-control-del-cierre): PTS exactos, cero adelanto del contenido nuevo, margen técnico máximo de dos cuadros y cierre ampliado de diez segundos o más si la frase/acción final lo exige.
+**Orden SC-TIM de escena antes de animar:** el responsable temporal de cada `scene_id` fija el reloj y los hitos reales junto al Súper Animador Sénior. QA Visual co-diseña la puesta, revisa el primer impacto perceptible y las correcciones. El plan de escena se aprueba por la [tríada](#tríada-obligatoria-por-cada-escena--timing-súper-animador-sénior-y-qa-visual) y al final D vuelve a medir desde el MP4 decodificado, con [regla inviolable de timing final](#pase-d--regla-inviolable-de-timing-final-y-control-del-cierre): PTS exactos, cero adelanto del contenido nuevo, margen técnico máximo de dos cuadros y revisión hacia atrás de los últimos diez segundos o desde el inicio de la frase o acción final si empezó antes. Esta ventana de inspección jamás añade metraje.
 <!-- QAPLUS-FIN:timing-escena -->
 
 ### Montaje y cambios de escenario para TikTok
@@ -2730,14 +2732,14 @@ Complementa el reparto anterior sin reemplazarlo: el modelo y estilo previos sig
 | --- | --- | --- |
 | Algún intervalo `3D` o `2D+3D`, incluso breve, leve o dentro de MID | **45 fps nativos constantes** en toda la pieza | El tramo más corto con volumen real también cuenta. Cada plano conserva su técnica. |
 | Hay `2.5D` y ningún intervalo con 3D | **60 fps nativos constantes** en toda la pieza | Las capas, las sombras y el paralaje por sí solos mantienen esta ruta. |
-| Solo `2D` | [Cascada de renderizado](#cascada-de-renderizado) y [condiciones de cierre](#comprobación-del-reloj-de-todas-las-técnicas) | `fps_fijos` devuelve `None`. Se aplican las condiciones propias del 2D puro. |
+| Solo `2D` | [Cascada de renderizado](#cascada-de-renderizado) y [condiciones de cierre](#comprobación-del-reloj-de-todas-las-técnicas) | `fps_fijos` devuelve `30`. Verifica todos los PTS a esa tasa. |
 
-**Alcance.** Los [controles de cadencia fija](#comprobación-de-la-cadencia-fija) comparan el motor con el MP4 en las dos primeras rutas. Los originales autorizados conservan su cadencia de origen. Si solo se corrige el audio de un video aprobado, la pista visual queda intacta.
+**Alcance.** Los [controles de cadencia fija](#comprobación-de-la-cadencia-fija) comparan el motor con el MP4 en las tres rutas. Los originales autorizados conservan su cadencia de origen. Si solo se corrige el audio de un video aprobado, la pista visual queda intacta.
 
-- **Cadencia fija por montaje.** Resuelve la técnica antes de calcular los cuadros. Si hay animación `3D` o `2D+3D` en algún intervalo, incluso leve, parcial o dentro de MID, fija **45 fps nativos constantes**. Si hay `2.5D` y ningún tramo de 3D, fija **60 fps nativos constantes**. Una taza dibujada por capas puede tener sombreado, perspectiva y vapor sin activar 3D. En 2D puro se conserva la regla de la cascada. Guarda una sola tasa en `TIMELINE_MANIFEST` para la previsualización, los lotes, las correcciones con render y el MP4. Mantén la técnica visual de cada tramo.
-  - Calcula las anclas desde los segundos globales con `cuadro_global`. Convierte los ejemplos a 30 fps desde sus tiempos originales. Para cubrir la duración acordada usa `TOTAL_FRAMES = ceil(duracion_segundos × fps)` una sola vez. Deriva la longitud de cada intervalo restando sus límites globales. Al cambiar de tasa, reconstruye poses y eventos desde la fuente, incluidos los efectos. Descarta cachés a otra cadencia. «Más fluidez» pide mejores trayectorias e intermedios a la tasa fijada.
+- **Cadencia fija por montaje.** Resuelve la técnica antes de calcular los cuadros. Si hay animación `3D` o `2D+3D` en algún intervalo, incluso leve, parcial o dentro de MID, fija **45 fps nativos constantes**. Si hay `2.5D` y ningún tramo de 3D, fija **60 fps nativos constantes**. Una taza dibujada por capas puede tener sombreado, perspectiva y vapor sin activar 3D. En 2D puro fija **30 fps nativos constantes**. Guarda una sola tasa en `TIMELINE_MANIFEST` para la previsualización, los lotes, las correcciones con render y el MP4. Mantén la técnica visual de cada tramo.
+  - Calcula las primeras lecturas con `primer_cuadro_permitido` desde los segundos globales. Usa el redondeo de `cuadro_global` para informes de deriva. Convierte los ejemplos a 30 fps desde sus tiempos originales. Para cubrir la duración acordada usa `TOTAL_FRAMES = ceil(duracion_segundos × fps)` una sola vez. Deriva la longitud de cada intervalo restando sus límites globales. Al cambiar de tasa, reconstruye poses y eventos desde la fuente, incluidos los efectos. Descarta cachés a otra cadencia. «Más fluidez» pide mejores trayectorias e intermedios a la tasa fijada.
   - En las rutas fijas impide el cambio entre 45 y 60 o la bajada a 30 por carga, reanudación o ajustes del motor. Divide el render sin alterar el reloj o elige otro motor de la cascada. Si ninguno alcanza la cadencia nativa, informa de la limitación sin certificar una conversión.
-  - Evalúa cada índice en `t = f/fps`. En una secuencia de imágenes configura la entrada de FFmpeg con `-framerate 45` para 3D o `-framerate 60` para 2.5D antes de `-i`. Preserva esos tiempos al codificar. Prohíbe rellenar con duplicados, descartar cuadros, cambiar solo metadatos o estirar el audio.
+  - Evalúa cada índice en `t = f/fps`. En una secuencia de imágenes configura la entrada de FFmpeg con `-framerate 30` para 2D, `-framerate 45` para 3D o `-framerate 60` para 2.5D antes de `-i`. Preserva esos tiempos al codificar. Prohíbe rellenar con duplicados, descartar cuadros, cambiar solo metadatos o estirar el audio.
   - Conserva los originales autorizados en su cadencia de origen y muestrea su tiempo real al integrarlos. Si el encargo solo modifica el audio de un video aprobado, conserva la pista visual intacta.
 - **Acción continua.** Marca los instantes de preparación, cambio de dirección, contacto, respuesta y reposo que correspondan al gesto. Añade poses intermedias donde el arco o el apoyo lo necesiten. Para cada índice global `f` evalúa en `t = f / fps` la pose articulada, la trayectoria, la física secundaria, la cámara y las oclusiones. Mantén la velocidad continua salvo impactos o cortes intencionales. Si una colisión se pierde entre muestras, simula pasos más cortos y conserva el instante de contacto. Nunca interpoles dos imágenes planas para rellenar el movimiento.
 - **Ritmo visible.** Revisa cada acción sin cámara, partículas ni textos auxiliares. Si la explicación avanza mientras el sujeto repite un ciclo, anima la siguiente transformación prevista en el guion. Para un giro de taza de 2 s, el intervalo `[inicio, fin)` contiene 90 muestras a 45 fps en 3D y 120 a 60 fps en 2.5D. El asa recorre el arco, entra y sale de la oclusión cuando corresponde y la base conserva el apoyo previsto. El vapor por sí solo no cumple el giro. Respeta las pausas intencionales y los objetos que deban quedar inmóviles.
@@ -3043,6 +3045,43 @@ function mundoVoxel(T) {
     a.scale.set(w,h,d); a.position.set(x,y,z);
     a.receiveShadow=a.castShadow=true; p.add(a); return a;
   }
+  function manoConAsa(m,s,w,r,piel,guante){
+    if(!(w>0&&r>0&&r<.35))throw Error("Recalibra la empuñadura");
+    const palma=nodo(m,0,0,.505*w);palma.scale.setScalar(w);
+    const union=caja(m,guante,0,0,0,.68*w,.58*w,.63*w);
+    const base=caja(palma,guante,0,.083,0,1,.76,1.03);
+    const y=-.297, agarre=nodo(palma,0,y-r,0);
+    const dedos=nodo(palma,0,y,r+.09),pulgar=nodo(palma,-s*.25,y,-r-.09);
+    const apoyos=[];
+    for(let j=-1;j<=1;j++){
+      caja(dedos,piel,j*.284,-r,0,.255,2*r,.18);
+      apoyos.push(caja(dedos,piel,j*.284,-2*r-.075,-r-.09,.255,.15,2*r+.18));
+    }
+    const pinza=caja(pulgar,piel,0,-r,0,.35,2*r,.18);
+    return {palma,dedos,pulgar,agarre,base,apoyos,pinza,union};
+  }
+  function sujetar(b,objeto){
+    // Durante transporte cerrado. El padre del objeto puede estar desplazado y girado.
+    const a=objeto.getObjectByName("Asa"),p=objeto.parent;
+    if(!a||!p||!b.agarre)throw Error("Falta soporte");
+    const Q=o=>o.getWorldQuaternion(new T.Quaternion());
+    const q=Q(b.agarre),Y=new T.Vector3(0,1,0);
+    if(Y.clone().applyQuaternion(q).distanceTo(Y)>1e-6)throw Error("Alinea la palma con la gravedad");
+    objeto.quaternion.copy(Q(p).invert().multiply(q));
+    objeto.position.copy(p.worldToLocal(b.agarre.getWorldPosition(new T.Vector3())));
+    objeto.updateWorldMatrix(true,true);
+    // Superficies distintas. La barra debe tocar sin entrar en los sólidos.
+    function cara(m,y,z,eje,v){
+      const u=a.worldToLocal(m.localToWorld(new T.Vector3(0,y,z)));
+      if(!u.toArray().every(Number.isFinite)||Math.abs(u.x)>.5||
+          Math.abs(u[eje]-v)>1e-6||Math.abs(u[eje==="y"?"z":"y"])>1e-6)
+        throw Error("Revisa canal, grosor, escala o cierre de la mano");
+    }
+    cara(b.base,-.5,0,"y",.5);
+    for(const m of b.apoyos)cara(m,.5,0,"y",-.5);
+    cara(b.pinza,0,.5,"z",-.5);
+    cara(b.dedos.children[0],0,-.5,"z",.5);
+  }
   function persona({piel=0xb96a41,pelo=0x36202c,ropa=0x087c80,acento=0xffbb35}={}){
     const raiz=nodo(),torso=nodo(raiz,0,.8),cuello=nodo(torso,0,.63);
     const cara=nodo(cuello,0,.34),brazos=[],pies=[],ojos=[],boca=0x651d22;
@@ -3066,8 +3105,8 @@ function mundoVoxel(T) {
       caja(h,ropa,0,-.15,0,.21,.38,.27);
       caja(c,piel,0,-.14,0,.17,.33,.19);
       caja(c,acento,0,-.25,0,.20,.08,.21);
-      caja(m,piel,0,0,0,.20,.20,.22);
-      brazos.push({h,c,m});
+      const mano=manoConAsa(m,s,.19,.02/.19,piel,piel);
+      brazos.push({h,c,m,...mano});
       const a=nodo(raiz,s*.145,.8),r=nodo(a,0,-.36),pie=nodo(r,0,-.34);
       caja(a,0x263958,0,-.16,0,.255,.39,.30);
       caja(r,0x314563,0,-.15,0,.24,.37,.26);
@@ -3081,6 +3120,7 @@ function mundoVoxel(T) {
       brazos[0].h.rotation.x=-.06+.04*Math.sin(3*t);
       brazos[1].h.rotation.x=-alzar;
       brazos[1].c.rotation.x=-doblar;
+      brazos[1].m.rotation.x=alzar+doblar-inclinar;
       ojos.forEach(o=>o.scale.y=(t+.14)%3.7<.09?.014:.092);
       labios.scale.y=.032+.082*Math.min(1,Math.max(0,boca));
     }
@@ -3096,7 +3136,7 @@ function mundoVoxel(T) {
       caja(g,c,s*.175,-.4,0,.04,.34,farol?.04:.33);
       if(!farol)caja(g,c,0,-.4,s*.17,.39,.34,.04);
     }
-    caja(g,metal,0,0,0,.39,.04,.04);
+    caja(g,metal,0,0,0,.39,.04,.04).name="Asa";
     if(farol){
       caja(g,c,0,-.225,0,.41,.06,.41);
       caja(g,0xffdc73,0,-.4,0,.29,.32,.29);
@@ -3128,7 +3168,7 @@ function mundoVoxel(T) {
     caja(puerta,0xffcd46,1.02,1.16,.10,.11,.11,.10);
     return {raiz,puerta,abrir:u=>puerta.rotation.y=-pi*.5*Math.max(0,Math.min(1,u))};
   }
-  return {nodo,caja,persona,cabana,objeto};
+  return {nodo,caja,persona,cabana,objeto,manoConAsa,sujetar};
 }
 ```
 
@@ -3141,9 +3181,8 @@ ines.raiz.position.set(-1.65,0,3.3);
 function mostrar(t,alzar,abrir){
   const fase=(a,d)=>Math.min(1,Math.max(0,(t-a)/d));
   const u=fase(alzar,.45);
-  ines.pose(t,{mirar:.36*u,alzar:1.15*u,doblar:.52*u});
-  ines.mano.getWorldPosition(luz.position);
-  scene.worldToLocal(luz.position);
+  ines.pose(t,{mirar:.36*u,alzar:.58+.57*u,doblar:.26+.26*u});
+  v.sujetar(ines.brazos[1],luz);
   casa.abrir(fase(abrir,.38));
 }
 ```
@@ -3392,7 +3431,7 @@ Suma las comprobaciones siguientes a la evidencia de la [tríada por escena](#tr
 | **P12 · Sorpresa sin perder lectura** · «de golpe», «¡ahí!», contraste evidente | Revela el estado con un corte exacto o una apertura rápida. Si el medio lo admite, agrega un microgesto de reacción o rebote del marco, con el dato estable. | Primer *beat* en `V`. Reacción `0,12–0,24 s`. El dato se sostiene toda su mención. | El resultado pasa de vacío a visible en la palabra. Una pieza corta el aire al revelar un resultado confirmado, conservando texto completo. |
 | **P13 · Tensión que sube durante una espera** · silencio explícito o estado pendiente | Haz que un valor autorizado del estado cambie, como el paso siguiente de la operación. Usa una deriva coherente del entorno solo si responde al mecanismo. | Duración medida por el acto o pausa. El cambio final espera su propia palabra. Dosifica silencio o ambiente conforme al encargo. | Durante «aún procesa», la máquina mueve el mismo engranaje y progresa por fases. La confirmación empieza cuando se ve la salida. |
 | **P14 · Alivio y resolución** · voz que baja después de la confirmación | Tras el resultado, alarga la frenada del retorno y conserva la última posición relevante. Mantén la salida clara con el fondo quieto. | Pausa de lectura seguida de regreso `0,25–0,45 s`, si queda espacio antes del cierre. | «Listo». El artefacto aparece y se lee. El conjunto vuelve suavemente con el artefacto en su lugar. Comprueba el último fonema y el empalme. |
-| **P15 · Contraste o corrección** · «pero», «en realidad», «en cambio» | Congela el sujeto si ayuda. Cambia a su estado equivalente con la misma unidad de medida o la misma posición de pantalla. Usa recorte opaco o slide alineado. | Contexto hasta `V−1`. Nuevo estado reconocible en `V`. Asienta en `0,16–0,30 s` manteniendo visible la diferencia. | «En realidad quedan dos». Muestra el recuento confirmado y anima la eliminación o filtrado que lo causó. |
+| **P15 · Contraste o corrección** · «pero», «en realidad», «en cambio» | Mantén la referencia estable mientras la pieza que explica la corrección actúa. Respeta MOV-01/02. Cambia a su estado equivalente con la misma unidad de medida o la misma posición de pantalla. Usa recorte opaco o slide alineado. | Contexto hasta `V−1`. Nuevo estado reconocible en `V`. Asienta en `0,16–0,30 s` manteniendo visible la diferencia. | «En realidad quedan dos». Muestra el recuento confirmado y anima la eliminación o filtrado que lo causó. |
 | **P16 · Microgesto asociado a entonación** · acento dentro de una palabra ya identificada | Una envolvente suave aumenta un gesto local, con un mínimo y máximo definidos. Ligada a la sílaba, nunca cambia el instante en que se conoce la palabra. | Arranque semántico en `V`. Sílaba expresiva en el PTS medido. Regreso en pocos cuadros si su intención termina. | Al enfatizar «clave», el cursor cambia de apoyo o el modelo ajusta posición justo al golpe sin recubrir la tinta. |
 | **P17 · Arrastre elástico con límite** · personaje suelta una pieza flexible o mayor masa | Simula desplazamiento amortiguado del elemento que se deforma, con la mano y superficie fijas en los contactos. Limita sobrepaso según material. | Arranca al soltar. `0,18–0,36 s` de asentamiento si el material lo admite. Mantén anclados los apoyos durante cada carga. | Una cinta o lengüeta vuelve a su sitio. El mando rígido y la cámara permanecen estables. |
 | **P18 · Movimiento reducido o fuente frágil** · lectura de alta precisión, usuario sensible o resolución limitada | Usa corte por coincidencia, recorte nativo o una pose estática con cambio local. Preserva estados y relojes. Mantén foco canónico en citas. | El corte o cambio local en `V`. Tiempo de sostén según lectura real. | Un valor pequeño se muestra en detalle sin giro de cámara. Conserva número, signo y posición en la interfaz. |
@@ -3423,7 +3462,10 @@ def primer_cuadro_permitido(t_maestro, t_decodificado, fps):
     fps = Fraction(str(fps))
     if fps <= 0 or min(t_m, t_a) < 0:
         raise ValueError("El reloj debe tener cadencia positiva y tiempos válidos")
-    return ceil(max(t_m, t_a) * fps)
+    f=ceil(max(t_m,t_a)*fps)
+    if f>min(t_m,t_a)*fps+2:
+        raise ValueError("Sin cuadro común. Revisa las anclas y la mezcla")
+    return f
 
 def posa_suave(f, inicio, llegada, origen, destino):
     """Evalúa una pose por cuadro, con llegada exacta y sostén del estado."""
@@ -3850,7 +3892,7 @@ En la última lectura examina `input_i` e `input_tp`, que describen el archivo q
 
 ---
 
-<!-- ===== PARTE VII · GATE PRE-RENDER (38 CONTROLES), VALIDADORES Y DOBLE PASE ===== -->
+<!-- ===== PARTE VII · GATE PRE-RENDER (38 CONTROLES), VALIDADORES Y CINCO PASES A–E ===== -->
 > **[PARTE VII · Gate QA (38 controles), validadores y cinco pases finales A–E]**
 
 > **Control de calidad antes del render — consulta obligatoria cuando aplique.** El gate de 38 controles, fases, validadores y cinco pases finales A–E se ejecuta en QA. Prohibido entregar un MP4 como definitivo si falta un control aplicable o si alguno de los cinco pases no se realizó sobre el mismo archivo. [Abrir sección del QA integrado](#control-de-calidad-antes-del-render).
@@ -3996,10 +4038,10 @@ Marca: [Escribe tu marca, cuenta o usuario. Ej. TecMarcX. Para omitirla, indica 
 
 ## Q0 · Contrato de ejecución y autoridad
 
-- Lee ambas partes como un solo sistema. En producción o corrección, antes de animar identifica las reglas aplicables y carga las secciones QA relacionadas; antes de exportar ejecuta las comprobaciones de previsualización y después ejecuta las dos revisiones del MP4 real. La planificación por sí sola no acredita la aprobación. Un enlace no significa que se leyó su destino.
+- Lee ambas partes como un solo sistema. En producción o corrección, antes de animar identifica las reglas aplicables y carga las secciones QA relacionadas; antes de exportar ejecuta las comprobaciones de previsualización y después ejecuta las cinco revisiones A–E del MP4 real. La planificación por sí sola no acredita la aprobación. Un enlace no significa que se leyó su destino.
 - Si el adjunto está incompleto y faltan controles aplicables, recupera primero las secciones mediante sus encabezados. Si siguen inaccesibles, especifica qué falta y deja pendiente esa verificación. Para ideas, revisión de Markdown o consultas evita activar el render.
 - Seguridad, licencias, permisos, verdad y capacidades reales son límites; dentro de ellos manda la instrucción explícita más reciente del usuario para su alcance. QA verifica esa instrucción, no la reemplaza con preferencias por defecto ni aplica ejemplos de pareja, vehículos o mapas a temas que no los necesitan.
-- El orquestador puede distribuir tareas de QA cuando dispone de revisores/ejecución independientes. Si no dispone de ellos, realiza dos recorridos independientes en la misma sesión, con registros distintos, sin simular agentes. No hace falta un servicio externo ni cuentas adicionales. Un agente productor no debe aprobar lo que solo prometió construir.
+- El orquestador puede distribuir tareas de QA cuando dispone de revisores/ejecución independientes. Si no dispone de ellos, realiza cinco recorridos independientes A–E en la misma sesión, con registros distintos, sin simular agentes. No hace falta un servicio externo ni cuentas adicionales. Un agente productor no debe aprobar lo que solo prometió construir.
 - Nunca suplas una prueba física de imagen/sonido con una variable del guion o una captura bonita. Diferencia prueba estática del código, prueba de datos, previsualización, reproducción completa del archivo y revisión visual real de los cuadros. Los resultados deben corresponder al mismo candidato.
 - No hay presupuesto infinito de ejecución. Si faltan herramientas, datos o tiempo, conserva el proyecto, especifica lo que no se comprobó y el siguiente paso; nunca marques PASS por limitación del entorno. Si el usuario pide una muestra explícitamente, etiquétala como muestra, no como final certificado.
 
@@ -4182,11 +4224,12 @@ La tríada y QA-E rigen tanto en 2.5D como en híbrido y en 3D. En un encargo 2D
 | G5 · Candidato | G4 aprobado | MP4 decodificable, SHA-256, ffprobe, recuento, PTS, flujos, audio y acceso al fotograma limpio antes de la marca para G9 | Corrige empaquetado, duración, recorte o codec; identidad nueva |
 | G6 · Pase A | Archivo exacto G5 | Voz→imagen desde el cuadro 0, registro completo de eventos y sonido | Si falla, diagnostica; no publiques |
 | G7 · Pase B | Mismo archivo G5 | Imagen→voz, primero sin audio, después con el audio completo; registro independiente | Si falla, corrige y reinicia A–E sobre el nuevo hash |
+| G7+ · Pases C, D y E | Mismo SHA de G5 a tres revisiones independientes | C verifica V01–V16, D mide T01–T14 y E revisa A01–A12 en cada escena hasta el último cuadro | Bloquea G8 al primer defecto. Repara la causa, renueva el candidato y repite A–E |
 | G8 · QA de QA | Los cinco informes A–E del mismo MP4 y toda la evidencia | Cruce de discrepancias, cobertura por índices, cada prueba aplicable; reproducibilidad de fallos y correcciones | No conviertas diferencias en promedios ni clones un informe |
 | G9 · Entrega | G8 aprobado, O29 y O30 | H1–H6 y P1–P5. Adjuntar HTML Fast Copy, MP4 final y portada sin marca en este orden. ZIP solo a pedido. | Repara la pieza afectada. Si cambia el MP4, invalida G5–G8 y reconstruye la entrega. |
 
 <!-- DVA-INICIO:gate -->
-**Subpuerta DVA integrada, sin aumentar el número de controles base:** G2: planificación de modelos y cobertura de cláusulas; G3: construcción e inspección local con cámara fija; G4: DVA-01…08 en previsualización; G6/G7: auditoría independiente sobre todos los rangos activos y escenas del MP4; G8: revisión cruzada. `PENDIENTE` o `FAIL` DVA impide G9. Conserva [QA DVA](#qa-dva-densidad-y-modelos-durante-la-voz) y todos los criterios de las puertas originales.
+**Subpuerta DVA integrada, sin aumentar el número de controles base:** G2: planificación de modelos y cobertura de cláusulas; G3: construcción e inspección local con cámara fija; G4: DVA-01…08 en previsualización; G6/G7/G7+: auditoría independiente sobre todos los rangos activos y escenas del MP4; G8: revisión cruzada. `PENDIENTE` o `FAIL` DVA impide G9. Conserva [QA DVA](#qa-dva-densidad-y-modelos-durante-la-voz) y todos los criterios de las puertas originales.
 <!-- DVA-FIN:gate -->
 
 <!-- QAPLUS-INICIO:ruta_gates -->
@@ -4235,7 +4278,7 @@ Usa las 38 definiciones canónicas conservadas en [Control de calidad antes del 
 
 | Control | Caso que debe pasar | Mutación que debe fallar | Evidencia y reparación |
 | --- | --- | --- | --- |
-| 01 Motor/cadencia | 2D puro a 30 fps, 2.5D puro a 60, MID/3D a 45 salvo regla de excepción explícita | 120 cuadros previstos para 2 s a 60 fps codificados con entrada 30; dura 4 s; o duplicar cada pose | Compara F, fps, PTS y duración; sincroniza motor y codificador, rerenderiza nativamente |
+| 01 Motor/cadencia | 2D puro a 30 fps, 2.5D puro a 60, MID/3D a 45. Conservar la cadencia del original al corregir solo sonido | 120 cuadros previstos para 2 s a 60 fps codificados con entrada 30; dura 4 s; o duplicar cada pose | Compara F, fps, PTS y duración; sincroniza motor y codificador, rerenderiza nativamente |
 | 02 Voz/modo | Explicación en off y boca cerrada en toda figura silenciosa; diálogos con voz propia y boca activa solo en su turno | Narrador off mueve boca de dos personajes; una voz aparece en el cuerpo de otro | Escucha las pistas aisladas y revisa poses antes, durante y después de cada intervención; corrige asignación, no el guion |
 | 03 Encuadre | Una palabra breve junto al objeto al que se refiere, visible y sin colisión | Cabecera permanente, barra de progreso encubierta o rótulo que tapa la acción | Comparar composición completa incluyendo crop móvil; retirar elemento editorial o recolocar énfasis |
 | 04 Mapa/lupa | GeoJSON real, proporciones acordes y palabra completa ampliada sin doble tinta | Mapa de seis polígonos, pin fuera de la ciudad, círculo translúcido que deja ver el original | Inventario de fuentes, vértices reales y pase ampliado; rectifica proyección/oclusor, no inventar límites |
@@ -4276,7 +4319,7 @@ Usa las 38 definiciones canónicas conservadas en [Control de calidad antes del 
 
 ## Q3 · Banco ampliado de casos antierror intermodulares
 
-Los siguientes casos son ficticios. Úsalos para atacar los puntos donde una prueba aislada puede aprobar algo que se ve mal. Cada caso añade una decisión objetiva y una corrección. Registra su aplicabilidad y resultado; no conviertas estas escenas en contenido por defecto.
+Los siguientes casos son ficticios. Sus ID son locales a Q3. Al registrar un caso usa el prefijo `Q3/` para distinguirlo de los controles de los pases C, D y E. Úsalos para atacar los puntos donde una prueba aislada puede aprobar algo que se ve mal. Cada caso añade una decisión objetiva y una corrección. Registra su aplicabilidad y resultado; no conviertas estas escenas en contenido por defecto.
 
 Para el perfil y el primer instante de cada cambio añade los [casos de regresión de estilo y timing](#prueba-corta-de-timing-inmediato). Prueba tanto las activaciones como las exclusiones.
 
@@ -4501,17 +4544,17 @@ Ejecuta `scripts/qa_timing_full.py` o `.mjs`.
 
 **Ejecución obligatoria dentro de los controles 13, 24–26, 32, 36, 37 y 38, según corresponda.** Revisa la primera versión animada de cada tramo, después el montaje continuo con su mezcla y, tras la exportación, el archivo que se entregará. Comprueba [la deriva](#deriva-entre-voz-e-imagen) en cada pasada y [la alineación](#verificación-de-líneas-y-anclajes) en todos los cuadros con trazos. Una duración correcta y dos extremos sincronizados pueden ocultar un error en el centro. Si un hito carece de medida, falla la cobertura. Conserva el informe de cada pasada y repite las pruebas afectadas antes de avanzar.
 
-**Orden de los pases.** Antes del render final comprueba el código, los pases de diagnóstico y la previsualización completa. Solo entonces exporta el candidato. Las pruebas que necesitan el MP4 decodificado se ejecutan sobre ese candidato en la fase 4. Si hay cambios, la evidencia anterior queda ligada a su versión. No exijas observar un archivo que todavía no existe ni apruebes la entrega con medidas del proyecto solamente. En la fase 4 exige [A y B, además de C, D y E](#cuadro-de-qa-de-timing-con-autoentrega-antes-de-entregar). En los controles 36 y 37, además del margen de deriva, aplica [cero adelanto](#cuadro-de-timing-por-escena) a cada revelación. En los de anatomía y movimiento comprueba el [rig completo](#verificación-de-la-morfología) en ambos pases.
+**Orden de los pases.** Antes del render final comprueba el código, los pases de diagnóstico y la previsualización completa. Solo entonces exporta el candidato. Las pruebas que necesitan el MP4 decodificado se ejecutan sobre ese candidato en la fase 4. Si hay cambios, la evidencia anterior queda ligada a su versión. No exijas observar un archivo que todavía no existe ni apruebes la entrega con medidas del proyecto solamente. En la fase 4 exige [A y B, además de C, D y E](#cuadro-de-qa-de-timing-con-autoentrega-antes-de-entregar). En los controles 36 y 37, además del margen de deriva, aplica [cero adelanto](#cuadro-de-timing-por-escena) a cada revelación. En los de anatomía y movimiento comprueba el [rig completo](#verificación-de-la-morfología) en los cinco pases.
 
 Marca `FAIL` inmediato si falla cualquiera de estos 38 controles automáticos:
 
 #### 1–4 · Motor, voces, encuadre, mapa y lupa
 
-1. **Motor Activo de la Cascada:** confirma motor operativo (Nivel 1, 2, 3 o 4) configurado para exportar `.mp4` real `1080×1920` (`crf 15–16`, `yuv420p`). Exige 60 fps en 2.5D y 45 fps con animación 3D desde la evaluación de la escena hasta el archivo final.
+1. **Motor Activo de la Cascada:** confirma motor operativo (Nivel 1, 2, 3 o 4) configurado para exportar `.mp4` real `1080×1920` (`crf 15–16`, `yuv420p`). Exige 30 fps en 2D puro, 60 fps en 2.5D y 45 fps con cualquier 3D desde la evaluación de la escena hasta el archivo final.
 2. **Auditoría Crítica de Modo de Narración (`Voz en Out / Off`), Género Vocal y Bloqueo de Bocas (`mouthOpen === 0` en Voz en Off — CRÍTICO MÁXIMO):**
    - Verifica el prompt del usuario:
      - Si el usuario **NO** pidió explícitamente que el narrador o la narradora *se vea / salga hablando en pantalla*, verifica que `narratorDeliveryMode === 'offscreen_voiceover'` y que **`mouthOpen === 0` en el 100% de los fotogramas para cualquier figura humana silenciosa** en temas explicativos/técnicos (marca **`FAIL` inmediato** si algún personaje mueve la boca sincronizado a la pista del narrador en off).
-     - Si el tema es técnico/explicativo sin historia de pareja/ficción (Modo A), marca **`FAIL` inmediato** si aparecen sofás de sala, balcones residenciales con parejas o personajes en más del `25%` de los planos.
+     - Si el tema es técnico/explicativo sin historia de pareja/ficción (Modo A), marca **`FAIL` inmediato** si aparecen sofás, balcones con parejas o personajes que desplazan la explicación sin una función en el guion. El 25 % de presencia humana orienta la revisión de este modo. Nunca añadas cortes para ajustar una proporción.
      - Verifica el género de la voz TTS del narrador: **masculino por defecto**, cambiando a **femenino si y solo si el usuario escribió `"narradora"` / `"voz femenina"` / `"voz de mujer"`**.
      - Si el usuario **SÍ** pidió explícitamente ver al narrador/narradora en pantalla (`onscreen_presenter`) o hay diálogo de personajes (`character_dialogue`), marca **`FAIL` inmediato** si existe cualquier cruce de género entre el rig visual y la voz TTS (`feminine rig` con `male_tts` o `masculine rig` con `female_tts`).
 3. **Encuadre limpio y énfasis selectivo.** Recorre las capas de todo el montaje, incluidas entradas, cruces y cierre. Aplica «Texto en pantalla y encuadre limpio». Marca `FAIL` ante un solo encabezado, pie o indicador de avance editorial añadido, incluso lateral o animado. Revisa formas que crecen con `frame / TOTAL_FRAMES` y equivalentes. Comprueba la función, posición y permanencia de cada texto en el video real. Una palabra breve junto a la acción puede ser un énfasis. Un título que presenta el plano, un cintillo o una línea de narración permanente fallan aunque usen la misma animación.
@@ -4553,7 +4596,7 @@ Marca `FAIL` inmediato si falla cualquiera de estos 38 controles automáticos:
 
 #### 24–32 · Profundidad, acción, espacio, texto y guion
 
-24. **Perspectiva, profundidad y lectura.** Comprueba escala, apoyos, siluetas y orden de oclusión. Rechaza las bolas de desenfoque en esquinas y los accesorios que escondan el gesto o compitan con él. En 2.5D y MID aplica «Verificación de la morfología» por personaje, incluidos los animales. Si está activo el perfil, comprueba la lectura en móvil, la luz y el contacto con el [QA del 2.5D ilustrado cotidiano](#qa-del-25d-ilustrado-cotidiano).
+24. **Perspectiva, profundidad y lectura.** Comprueba escala, apoyos, siluetas y orden de oclusión. Rechaza las bolas de desenfoque en esquinas y los accesorios que escondan el gesto o compitan con él. En 2.5D, MID y 3D aplica «Verificación de la morfología» por personaje, incluidos los animales. Si está activo el perfil, comprueba la lectura en móvil, la luz y el contacto con el [QA del 2.5D ilustrado cotidiano](#qa-del-25d-ilustrado-cotidiano).
 25. **Actividad de los cuatro canales.** Exige avance gráfico real continuo y verifica el umbral de 0,5–1,0 s; la cámara, partículas, texto o respiración no sustituyen acción o nuevos trazos. Verifica cada canal según su función. Aísla el sujeto y el receptor para confirmar la acción y su respuesta. Comprueba ambos al restaurar cámara, efectos y énfasis. Si hay un [brillo de objeto](#brillo-procedural-de-objetos), exige una pasada continua y comprueba su máscara final cuadro a cuadro. En el perfil cotidiano, compara el gesto con cámara fija y los fotogramas anterior y posterior a la respuesta.
 26. **Auditoría de Variedad de Ángulos/Composiciones y Continuidad Espacial.** Comprueba el encuadre efectivo en todas las técnicas. Cambiar el identificador, el color, la cifra o la fase de un ciclo no produce un plano nuevo. Comprueba también el recorrido de lugares. Rechaza un destino omitido, la misma habitación disfrazada o un regreso sin motivo, aunque el objeto y el verbo sean correctos.
 27. **Auditoría Anti-Iconos HUD en Paredes (`||`) y Documentos siempre sobre Superficie Real.** Aplica [Verificación de iconos](#verificación-de-iconos) a cada aparición. Si hay pérdida de identidad durante la animación, repite la prueba con el logo oficial. Rechaza marcas confundidas, emblemas improvisados y cualquier icono que sustituya la acción explicada.
@@ -4568,8 +4611,8 @@ Marca `FAIL` inmediato si falla cualquiera de estos 38 controles automáticos:
 33. **Ruta musical correcta.** Verifica beats o lo-fi locales por defecto, Google Flow Music por pedido de Flow, track o creación musical, y ausencia de acompañamiento cuando se pida. En las rutas activas exige pista estrictamente instrumental (`no vocals`, `-20 dB` con ducking), tramos autorizados y cruce limpio de loop. Aplica las comprobaciones del control 33 que figuran a continuación.
 34. **UI Limpia y Animada en Smartphones (`0.44 <= width / height <= 0.49`, cero textos superpuestos, `/\p{Extended_Pictographic}/u === 0` emojis Unicode).**
 35. **Anti-Literalidad de Directivas (`insultador`, `narradora`, `jerguero` y demás ajustes nunca pronunciados ni escritos como instrucciones) y Anti-Invención de Distritos.**
-36. **Deriva Cero contra `master_voice.wav` (`drift === 0`) y `sum(dur) - sum(trans) === TOTAL_FRAMES`.** Para 2.5D y 3D contrasta los índices y tiempos de cada lote con `f/fps` y ejecuta `verifica_cadencia_fija` en el archivo final.
-37. **Sincronía `SYNC_EVENTS` ↔ `words.json` (`|delta| <= 2 frames`) e Inmutabilidad Vocal.** Mide cuándo se ven el hito y el acento tipográfico, si lo hay. Para montaje mudo usa los tiempos visuales. Una clave programada a tiempo puede quedar oculta tras otra pieza. Para efectos aplica por separado [Verificación de efectos](#verificación-de-efectos) con su tolerancia propia. Contrasta [todos los hitos de cada frase](#auditoría-de-hitos-por-frase), incluidas reacciones y gráficos secundarios. Aplica la [prueba corta de timing inmediato](#prueba-corta-de-timing-inmediato) sin redondear las anclas antes de comprobar el signo. Reserva el adelanto al apoyo neutro excepcional de una letra.
+36. **Deriva Cero contra `master_voice.wav` (`drift === 0`) y `sum(dur) - sum(trans) === TOTAL_FRAMES`.** En las tres cadencias nativas contrasta los índices y tiempos de cada lote con `f/fps` y ejecuta `verifica_cadencia_fija` en el archivo final.
+37. **Sincronía `SYNC_EVENTS` ↔ `words.json` (`0 ≤ V−M, V−A ≤ 2 cuadros` para primeras lecturas con voz) e Inmutabilidad Vocal.** Mide cuándo se ven el hito y el acento tipográfico, si lo hay. Para montaje mudo usa los tiempos visuales. Una clave programada a tiempo puede quedar oculta tras otra pieza. Para efectos aplica por separado [Verificación de efectos](#verificación-de-efectos) con su tolerancia propia. Contrasta [todos los hitos de cada frase](#auditoría-de-hitos-por-frase), incluidas reacciones y gráficos secundarios. Aplica la [prueba corta de timing inmediato](#prueba-corta-de-timing-inmediato) sin redondear las anclas antes de comprobar el signo. Reserva el adelanto al apoyo neutro excepcional de una letra.
 38. **Coordenadas Pixel-Perfect en Tutoriales (`{ bx, by, bw, bh }` en mismo contenedor/`viewBox`) + Referencias Verificadas (Tierra `d3-geo`, Saturno con oclusión de anillos, datos técnicos/precios verificados y `FUENTES.md`).**
 
 ### Comprobaciones del control 33
@@ -4667,7 +4710,7 @@ Esta prueba detecta desplazamiento respecto a la huella, incluso si la cámara s
 | Acción, contacto y respuesta | Ancla el gesto al verbo, el agarre al encuentro, el efecto a la pieza activa y la descarga a la liberación. | Mano ausente o atravesada, dedos de lado equivocado, pivote suelto, objeto que se adelanta sin otra fuerza o reacción que anticipa la frase. |
 | Asentamiento, oclusión y corte | A velocidad normal y cuadro a cuadro revisa aceleración, trayectoria, frenado y pose antes, durante y tras ocultarse. En continuidad mantén mano, apoyo, dirección, escala y fase. | Tirón, duplicación, reinicio, cambio de mano sin transferencia o corte que esconde el paso pedido. |
 
-**Ambos pases.** Registra ID, lado, articulación, fase, señal hablada o muda, cuadro y prueba de apoyo o contacto. Aplica [pasos y cortes](#auditoría-de-pasos-y-cortes), unión, apoyo y visibilidad. Un fallo confirmado es `FAIL`. Sin evidencia queda `PENDIENTE`. Reconstruye desde la última pose válida hasta el próximo apoyo y revisa ambos empalmes. Si caminar es opcional y distrae, enlaza por acción sin desplazar al personaje.
+**Pases A–E.** Registra ID, lado, articulación, fase, señal hablada o muda, cuadro y prueba de apoyo o contacto. Aplica [pasos y cortes](#auditoría-de-pasos-y-cortes), unión, apoyo y visibilidad. Un fallo confirmado es `FAIL`. Sin evidencia queda `PENDIENTE`. Reconstruye desde la última pose válida hasta el próximo apoyo y revisa ambos empalmes. Si caminar es opcional y distrae, enlaza por acción sin desplazar al personaje.
 
 Integra la prueba en `qa_timing_full` y controles 24 y 25. En humanos aplica 5–9, 17 y 19–23 según pose y vista. Mide en el modelo y compara la proyección final. En animales respeta especie y diseño.
 
@@ -4703,7 +4746,9 @@ def verifica_union_25d(n, parte, padre, pieza, base, interior=None, anchos=None)
 
 Exige las tres etapas. Registra en `incidencias` de la lectura del plano cada ID, lado, cuadro y causa para bloquear `verifica_composicion`. Corrige geometría o pose y repasa gesto y empalmes. Con solo el MP4 informa de lo visible sin dar por medidos anclajes internos.
 
-**Escala, cabello y contacto en ambos pases.** En `base` fija largos por ID de hueso y arco de mechón guía. En `vistos[cuadro]` suma tramos entre nodos tras posar y escalar, antes de proyectar, aun bajo oclusión. Revisa máscaras con `verifica_capa_3d`. Por cuadro de unión o agarre pasa a `verifica_enlaces_rig` los ID exigidos por la ficha y dos puntos medidos por enlace, uno en cada pieza. Prueba en espacio común y repite en pantalla. Fija `tol` absoluta por espacio menor que el error buscado.
+**Escala, cabello y contacto en A–E.** En `base` fija largos por ID de hueso y arco de mechón guía. En `vistos[cuadro]` suma tramos entre nodos tras posar y escalar, antes de proyectar, aun bajo oclusión. Revisa máscaras con `verifica_capa_3d`. Por cuadro de unión o agarre pasa a `verifica_enlaces_rig` los ID exigidos por la ficha y dos puntos medidos por enlace, uno en cada pieza. Prueba en espacio común y repite en pantalla. Fija `tol` absoluta por espacio menor que el error buscado.
+
+En cada espacio, `barre_enlaces_vg` recibe los tramos previstos `(inicio,fin,ID)` y una lectura secuencial `(f,pares)` por cuadro global, también fuera del contacto (`{}`). En el modelo contrasta las superficies de piezas distintas. En pantalla usa puntos medidos en el MP4. Delimita la visibilidad prevista aparte y justifica toda oclusión por profundidad y continuidad a la salida. Nunca compares un pivote consigo mismo. Contrasta también penetración, caída, deslizamiento y la respuesta de la pieza receptora. Una unión geométrica correcta por sí sola no acredita un agarre visible.
 
 ```python
 # [VALIDADOR]
@@ -4731,6 +4776,31 @@ def verifica_enlaces_rig(f, exigidos, pares, tol):
         p = np.asarray(puntos, float)
         if p.shape not in ((2, 2), (2, 3)) or not np.linalg.norm(p[0]-p[1]) <= tol:
             raise ValueError(f"Separación en {k}, cuadro {f}")
+
+def barre_enlaces_vg(total,tramos,observaciones,tol):
+    altas,bajas,activos={},{},set()
+    if type(total) is not int or total<=0:
+        raise ValueError("Cantidad de cuadros inválida")
+    for a,b,k in tramos:
+        if not (type(a) is type(b) is int and 0<=a<b<=total and isinstance(k,str) and k.strip()):
+            raise ValueError("Tramo de contacto inválido")
+        altas.setdefault(a,[]).append(k)
+        bajas.setdefault(b,[]).append(k)
+    if not altas:
+        raise ValueError("PENDIENTE: faltan los enlaces previstos")
+    n=0
+    for f,pares in observaciones:
+        if type(f) is not int or f!=n or f>=total or not isinstance(pares,dict):
+            raise ValueError(f"PENDIENTE: esperaba cuadro {n}")
+        activos.difference_update(bajas.get(f,()))
+        for k in altas.get(f,()):
+            if k in activos: raise ValueError(f"Solape de {k} en {f}")
+            activos.add(k)
+        if activos or pares:
+            verifica_enlaces_rig(f,activos,pares,tol)
+        n+=1
+    if n!=total: raise ValueError(f"PENDIENTE: falta el cuadro {n}")
+    return n
 ```
 
 ### Verificación de la composición
@@ -4762,7 +4832,7 @@ def fps_fijos(planos):
         raise ValueError("Falta resolver la técnica de cada intervalo")
     if tecnicas & {"3D", "2D+3D"}:
         return 45
-    return 60 if "2.5D" in tecnicas else None
+    return 60 if "2.5D" in tecnicas else 30
 
 def verifica_composicion(planos, lecturas, fps, total, motivo_sin_enfasis=""):
     def texto(x):
@@ -4783,7 +4853,7 @@ def verifica_composicion(planos, lecturas, fps, total, motivo_sin_enfasis=""):
     if plan.keys() != visto.keys() or type(total) is not int or total < 1 or not 0 < fps < float("inf"):
         raise ValueError("Revisa planos, duración y cadencia")
     fija = fps_fijos(planos)
-    if fija is not None and fps != fija:
+    if fps != fija:
         raise ValueError(f"El montaje exige {fija} fps nativos")
     base = {"general": 3, "accion": 2, "detalle": 1}
     fin, cantidad = 0, 0
@@ -4893,6 +4963,8 @@ Exige un error máximo de **1 píxel** por ancla visible en la resolución de re
 **Para una cita, verifica también el recorrido.** Fija `cita` a partir del texto íntegro que se leerá, antes de observar el render. Da a cada palabra una clave única `(documento, renglón, posición, palabra)`. Alinea la grabación con ese texto y registra en `lectura` cada `(clave, inicio, fin)` en cuadros globales. Para cada cuadro observado registra en `focos` la clave a la que apunta la lente. Identifica el foco sobre la hoja, incluso cuando la cámara se mueva. Obtén la evidencia de la imagen visible y conserva el orden de la cita aunque una palabra falte en el render.
 
 Aplica esta prueba solo cuando la lupa señale contenido. Reserva un intervalo global `[inicio, fin)` para cada fragmento según la lectura real. Identifica las partes imprescindibles por documento, fila y aparición. En «43 %» incluye la cifra y la unidad. Obtén de cada cuadro observado el centro, el radio útil de la lente y los contornos ampliados de las partes que se distinguen completas. Omite del registro cualquier parte ilegible, recortada o tapada. Para una lente oblicua mide en el plano rectificado de la lente.
+
+**Primera lectura bajo aumento.** Fija antes el rasgo que acredita la acción. En una lente circular rectificada de radio útil R y aumento uniforme z, el soporte visible abarca R/z desde el centro. Descuenta bisel y oclusión. En otras lentes invierte el mapa óptico real. Comprueba en el MP4 el primer cuadro que deja reconocer el rasgo, también el anterior y el siguiente. Cruzar el aro aún puede ocultar la pupila. Un fragmento revelador antes de la voz también falla. Reajusta la trayectoria o su ancla y repite A–E.
 
 **Mide la correspondencia óptica.** Para un objeto sin texto verifica que sea el mismo detalle mediante los contornos del objeto en ambas vistas. Reserva las comprobaciones de caracteres y recorrido de la cita para la lectura con lupa. En el cuadro global `f`, toma el centro óptico observado `C` y el aumento efectivo `z`. Para cada punto visible `Q` dentro de la ampliación calcula `P = C + (Q − C) / z`. Ese punto debe volver a la misma tinta del soporte sin lente, con error máximo de 1 píxel a resolución de salida o el límite más estricto del encargo. Rectifica primero la perspectiva. Compara los contornos de glifos antes de añadir el brillo y vuelve a observarlos después. No exijas igualdad de bytes entre una imagen sin comprimir y un MP4.
 
@@ -5007,6 +5079,8 @@ def verifica_iconos(plan, vistos, catalogo, animados=None, *, inserciones=None, 
         fieles=animados.get(clave,())
         if not all(isinstance(c,(set,frozenset,list,tuple)) for c in (variantes,fieles)):
             raise ValueError(f"{aparicion}: catálogo de variantes inválido")
+        if any(not isinstance(h,str) or not h.strip() for c in (variantes,fieles) for h in c):
+            raise ValueError(f"{aparicion}: variante sin huella")
         if rol=="animado":
             if not variantes or not huella or huella not in fieles or huella in variantes:
                 raise ValueError(f"{aparicion}: rehacer la interpretación o documentar su ausencia")
@@ -5224,15 +5298,13 @@ def verifica_brillo(primero, fin, pases):
 
 ### Comprobación de la cadencia fija
 
-Usa `fps_fijos` de «Verificación de la composición». En los controles 1 y 36, para toda composición con 2.5D o 3D, cruza el registro del motor con cada cuadro del MP4 en orden de presentación. Usa una escala de tiempo divisible por la tasa fijada, como `-video_track_timescale 90000` en MP4. Obtén `pista` y `cuadros` de `streams[0]` y `frames` con `ffprobe -v error -select_streams v:0 -count_frames -show_frames -show_entries stream=avg_frame_rate,time_base,nb_read_frames,duration_ts:frame=best_effort_timestamp -of json final.mp4`. En `muestras` registra por índice, antes de codificar, `(índice_global, fps_del_motor, segundo_evaluado)` de la escena. No reconstruyas esos datos a partir del MP4. Ante una conversión o un salto, recalcula el tramo desde la fuente.
+Usa `fps_fijos` de «Verificación de la composición». En los controles 1 y 36, para todo montaje nuevo, cruza el registro del motor con cada cuadro del MP4 en orden de presentación. Usa una escala de tiempo divisible por la tasa fijada, como `-video_track_timescale 90000` en MP4. Obtén `pista` y `cuadros` de `streams[0]` y `frames` con `ffprobe -v error -select_streams v:0 -count_frames -show_frames -show_entries stream=avg_frame_rate,time_base,nb_read_frames,duration_ts:frame=best_effort_timestamp -of json final.mp4`. En `muestras` registra por índice, antes de codificar, `(índice_global, fps_del_motor, segundo_evaluado)` de la escena. No reconstruyas esos datos a partir del MP4. Ante una conversión o un salto, recalcula el tramo desde la fuente.
 
 ```python
 # [VALIDADOR]
 def verifica_cadencia_fija(planos, pista, cuadros, total, muestras):
     from fractions import Fraction
     fps = fps_fijos(planos)
-    if fps is None:
-        raise ValueError("En 2D puro aplica la cadencia de la cascada")
     if type(total) is not int or total <= 0 or len(muestras) != total or len(cuadros) != total:
         raise ValueError("Faltan o sobran cuadros del motor o del MP4")
     base = Fraction(pista["time_base"])
@@ -5436,10 +5508,10 @@ Calcula sobre el audio maestro, sin sumar redondeos locales. Si una palabra cae 
 | --- | --- |
 | Con 3D | A 45 fps el margen de referencia de 8–14 cuadros a 30 fps equivale a 12–21 cuadros. Los 0,35 s del cierre representan 15,75 cuadros, aproximadamente 16. Redondea la duración global una sola vez. Esta conversión solo afecta al margen de cierre. |
 | 2.5D sin tramos 3D | A 60 fps convierte el margen de cierre a 16–28 cuadros. Los 0,35 s equivalen a 21 cuadros. Conserva los 60 fps en el bucle. |
-| 2D puro, sin otra frecuencia exigida | En piezas de 2D puro, para conservar el margen verbal original de 8–14 cuadros y el margen de duración original cuando ambos se apliquen, utiliza la opción de 30 fps de la cascada (0,35 s ≈ 10–11 cuadros) si el usuario no exigió otra frecuencia. |
-| 2D puro, con 60 fps exigidos | En ese mismo caso de 2D puro, si se exigen 60 fps y ambas condiciones resultan incompatibles, señala el conflicto sin recortar ni desplazar la voz aprobada. |
+| 2D puro | 30 fps constantes. Los 8–14 cuadros mantienen su duración de referencia. Incluye el remate de 0,35 s en el cálculo global. |
+| Corrección solo de audio | Conserva el vídeo original con sus PTS. Usa el tiempo presentado para el margen sin convertir la pista aprobada. |
 
-Para voz e hitos visuales mantén la tolerancia de sincronía de ±2 cuadros y cualquier límite de cuadros que haya fijado el usuario expresamente. No reduzcas la frecuencia por este margen. Para información nueva añade siempre el [control de primera lectura](#cuadro-de-timing-por-escena). Usa `anticipo` solo para el gesto de 8–12 cuadros. Mide aparte el inicio `P` de toda la preparación neutra. El intervalo de 8–12 cuadros de `verifica_ancla` se refiere exclusivamente al gesto preparatorio neutro si se programó. Para la acción, la letra y el apoyo excepcional aplica la [prueba corta de timing inmediato](#prueba-corta-de-timing-inmediato).
+Para la deriva global entre pistas mantén el límite de ±2 cuadros y cualquier límite de cuadros que haya fijado el usuario expresamente. No reduzcas la frecuencia por este margen. Para información nueva añade siempre el [control de primera lectura](#cuadro-de-timing-por-escena). Usa `anticipo` solo para el gesto de 8–12 cuadros. Mide aparte el inicio `P` de toda la preparación neutra. El intervalo de 8–12 cuadros de `verifica_ancla` se refiere exclusivamente al gesto preparatorio neutro si se programó. Para la acción, la letra y el apoyo excepcional aplica la [prueba corta de timing inmediato](#prueba-corta-de-timing-inmediato).
 
 ### Deriva entre voz e imagen
 
@@ -5630,7 +5702,7 @@ def prueba_rapida_timing():
 
 ### Auditoría de hitos por frase
 
-Añade esta comprobación al paso 4 del cuadro de timing y a los controles 13, 25, 26, 32, 36 y 37. Parte del resultado `filas, avisos` de [verifica_deriva](#deriva-entre-voz-e-imagen) para **toda** la pieza. Por cada tramo continuo de explicación activa pasa los ID obligatorios en orden causal y los ID confirmados al decodificar esa frase. Comprueba el significado antes de registrar un acierto. Ni un fundido, ni unas letras, ni una vibración de fondo prueban por sí solos el cambio. Una preparación puede pertenecer a otra fila pero no acredita su desenlace.
+Añade esta comprobación al paso 4 del cuadro de timing y a los controles 13, 25, 26, 32, 36 y 37. Comprueba primero `verifica_timing_inmediato` con los tiempos sin redondear. Para la densidad por frase parte del resultado `filas, avisos` de [verifica_deriva](#deriva-entre-voz-e-imagen) para **toda** la pieza. Por cada tramo continuo de explicación activa pasa los ID obligatorios en orden causal y los ID confirmados al decodificar esa frase. Comprueba el significado antes de registrar un acierto. Ni un fundido, ni unas letras, ni una vibración de fondo prueban por sí solos el cambio. Una preparación puede pertenecer a otra fila pero no acredita su desenlace.
 
 ```python
 # [VALIDADOR]
@@ -5647,9 +5719,9 @@ def verifica_frase(inicio, fin, fps, previstos, confirmados, filas):
         if clave not in filas:
             raise ValueError(f"Falta la medición de {clave}")
         m, a, v, _ = filas[clave]
-        if not inicio <= m < fin or abs(v - m) > 2:
+        if type(v) is not int or not inicio <= m <= v < fin or v-m>2:
             raise ValueError(f"Ancla incorrecta en {clave}")
-        if a is not None and max(abs(v - a), abs(a - m)) > 2:
+        if a is not None and not (0 <= v-a <= 2 and abs(a-m)<=2):
             raise ValueError(f"Voz desplazada en {clave}")
         if v < anterior and clave != ids[0]:
             raise ValueError(f"Orden visual invertido en {clave}")
@@ -5811,7 +5883,7 @@ def verifica_efectos(plan, visibles, oidos, fps, total, hz):
     return len(usados)
 ```
 
-El código valida tiempos y causas declaradas. En ambos pases escucha eventos vecinos y el bucle. Contrasta las variantes con el gesto y el material. Bloquea efectos sin causa, repetidos sin motivo, adelantados, tardíos o duplicados, incluso de otra pista. Retira acciones canceladas del plan y repite con la mezcla corregida.
+El código valida tiempos y causas declaradas. En A–E escucha eventos vecinos y el bucle. Contrasta las variantes con el gesto y el material. Bloquea efectos sin causa, repetidos sin motivo, adelantados, tardíos o duplicados, incluso de otra pista. Retira acciones canceladas del plan y repite con la mezcla corregida.
 
 ### Control de formas visibles por escena
 
@@ -5879,6 +5951,8 @@ def verifica_guion_3d(guion, vistos, rellenos, fps, total):
     usados = set()
     for clave, p in plan.items():
         v = imagen[clave]
+        if p.get("tecnica") not in {"2D","2.5D","3D","2D+3D"} or p["tecnica"]!=v.get("tecnica"):
+            raise ValueError(f"{clave}: técnica ausente o sustituida")
         for campo in ("sujeto", "accion", "resultado"):
             if not isinstance(p[campo], str) or not p[campo].strip() or p[campo] != v[campo]:
                 raise ValueError(f"{clave}: revisar {campo}")
@@ -6102,10 +6176,10 @@ Si el validador devuelve valores, solo acredita consistencia y umbrales del regi
 
 **Contraste de avisos MOV-01/02.** Ante silencio o cambio de píxeles bajo o alto, examina el tramo completo con sus dos vecinos. Sigue sujeto y receptor por ID. Compensa cámara respecto de referencias estables de la misma profundidad o reproyección por planos. Descuenta letras, brillo, ruido, fondo y partículas decorativas. Mide una variable del verbo respecto del soporte, por ejemplo avance sobre el cable, ángulo articular, área de trazo nuevo o apertura efectiva. Comprueba que la trayectoria, el contacto o la respuesta explican la frase. Un ciclo vacío o paralaje residual no cuentan. La detección automática abre una revisión. Conserva una pausa prevista si la acción sigue avanzando o cumple los límites vigentes. Una quietud total ≥ 0,5 s mantiene la única excepción de MOV-01.
 
-En el cierre llama a `verifica_movimiento_grafico` con `rastros=` e `hitos_dva=` (los mismos eventos observados de `verifica_dva`, vacíos si no corresponde). La función aplica `cruza_mov_dva`. Sin rastros, un resultado numérico favorable queda `PENDIENTE`. Incluso con rastros, el resultado del subcontrol necesita el examen semántico y el cruce A–E. Cada cadena de evidencia de acción es una clave de observación del MP4. `rastros[clave]=(modelo,parte,fase,clase,serie,incertidumbre)`. La serie contiene por cuadro la medida local escalar que mejor demuestra ese cambio, con escala fija y error de diferencia calibrado. Divide por acción y por paradas reales, sin extender dos muestras a todo el plano. Comprueba todas las ventanas internas de 0,5 s con la medida compensada. Para un cambio instantáneo incluye un vecino de la misma toma. Si otro sujeto sostiene el avance, separa los intervalos y acredita su propia serie. Los hitos pertenecen a tramos activos. Ratifica cada avance a velocidad real y localiza su consecuencia. Una medida indeterminada exige otra referencia o `PENDIENTE`, no equivale a quietud probada. Ni un éxito numérico ni una serie de posiciones demuestran por sí solos intención narrativa.
+En el cierre llama a `verifica_movimiento_grafico` con `rastros=` e `hitos_dva=` (los mismos eventos observados de `verifica_dva`, vacíos si no corresponde). En GATE adjunta también `plan_local`, fijado antes de animar. Por cada clave indica `(inicio,fin,modelo,parte,fase,clase)`, incluidos receptor y consecuencia cuando procedan. Solo valen IDs del verbo y sus efectos. `cruza_mov_dva` rechaza que otra pieza los suplante, que un instante plano cuente como avance o que una quietud aparezca como acción. Si el acento se asienta, identifica el primer cambio que lo acredita. Si una medida redondeada parece plana, contrasta una segunda señal del mismo gesto, p. ej. la cobertura del borde en una franja. Calibra contra ruido en reposo y valida la deformación y el contacto por separado. No muevas el hito para forzar el pase. Sin el plan, el cruce parcial no acredita el encargo. Sin rastros, o con actividad sin plan, el estado queda `PENDIENTE` aunque el cálculo numérico sea favorable. Incluso con rastros, el resultado del subcontrol necesita el examen semántico y el cruce A–E. Cada cadena de evidencia de acción es una clave de observación del MP4. `rastros[clave]=(modelo,parte,fase,clase,serie,incertidumbre)`. La serie contiene por cuadro la medida local escalar que mejor demuestra ese cambio, con escala fija y error de diferencia calibrado. Divide por acción y por paradas reales, sin extender dos muestras a todo el plano. Comprueba todas las ventanas internas de 0,5 s con la medida compensada. Para un cambio instantáneo incluye un vecino de la misma toma. Si otro sujeto sostiene el avance, separa los intervalos y acredita su propia serie. Los hitos pertenecen a tramos activos. Ratifica cada avance a velocidad real y localiza su consecuencia. Una medida indeterminada exige otra referencia o `PENDIENTE`, no equivale a quietud probada. Ni un éxito numérico ni una serie de posiciones demuestran por sí solos intención narrativa.
 
 ```python
-def verifica_movimiento_grafico(fps, total, actividad, progresos, quietudes_autorizadas=(), *, rastros=None, hitos_dva=()):
+def verifica_movimiento_grafico(fps, total, actividad, progresos, quietudes_autorizadas=(), *, rastros=None, hitos_dva=(), plan_local=None):
     """Comprobación complementaria MOV, con observaciones reales en cuadros [a,b).
     actividad: (a,b,evidencia); progresos: (cuadro,evidencia);
     quietudes: (a,b,peticion_explicita_del_usuario).
@@ -6159,11 +6233,11 @@ def verifica_movimiento_grafico(fps, total, actividad, progresos, quietudes_auto
                 fallos.append(("MOV-02",x,y))
     numerico = "FAIL" if fallos else "PASS"
     if not fallos and rastros is not None:
-        cruza_mov_dva(tasa, total, actividad, progresos, hitos_dva, rastros, exc)
-    estado = "PENDIENTE" if not fallos and rastros is None else numerico
+        cruza_mov_dva(tasa, total, actividad, progresos, hitos_dva, rastros, exc,plan_local)
+    estado = "PENDIENTE" if not fallos and (rastros is None or actividad and plan_local is None) else numerico
     return {"estado":estado, "numerico":numerico, "fallos":fallos}
 
-def cruza_mov_dva(fps, total, actividad, progresos, hitos_dva, rastros, exc=()):
+def cruza_mov_dva(fps, total, actividad, progresos, hitos_dva, rastros, exc=(),plan_local=None):
     from fractions import Fraction
     from math import ceil, isfinite
     tasa = Fraction(str(fps))
@@ -6183,6 +6257,10 @@ def cruza_mov_dva(fps, total, actividad, progresos, hitos_dva, rastros, exc=()):
         if k in cubiertos or k not in rastros or not 0 <= a < b <= total:
             raise ValueError(f"Revisar tramo MOV o evidencia {k}")
         modelo,parte,fase,clase,serie,ruido = rastros[k]
+        if any(a<y and x<b for x,y in exc):
+            raise ValueError(f"Actividad dentro de quietud en {k}")
+        if plan_local is not None and tuple(plan_local.get(k,()))!=(a,b,modelo,parte,fase,clase):
+            raise ValueError(f"Verbo, pieza o fase distintos del plan en {k}")
         if clase not in validas or not all(x and str(x).strip() for x in (modelo,parte,fase)):
             raise ValueError(f"Actividad sin función local {k}")
         if (ruido is None or isinstance(ruido,bool) or not isfinite(ruido) or ruido < 0
@@ -6203,11 +6281,16 @@ def cruza_mov_dva(fps, total, actividad, progresos, hitos_dva, rastros, exc=()):
             elif a<=f and f+ventana<=b:
                 raise ValueError(f"PENDIENTE: separar o revisar quietud en {k}, cuadro {f}")
         cubiertos[k] = (a,b)
+    if set(rastros)!=set(cubiertos) or (plan_local is not None and set(plan_local)!=set(cubiertos)):
+        raise ValueError("Cobertura de acción distinta de la prevista")
     if 0 in ventanas:
         raise ValueError(f"PENDIENTE: sin cambio local desde el cuadro {ventanas.index(0)}")
     for f,k in progresos:
         if k not in cubiertos or not cubiertos[k][0] <= f < cubiertos[k][1]:
             raise ValueError(f"Avance sin actividad propia en {f}")
+        serie,ruido=rastros[k][-2:]
+        if not any(j in serie and abs(serie[j]-serie[f])>ruido for j in (f-1,f+1)):
+            raise ValueError(f"PENDIENTE: avance sin cambio local en {k}, cuadro {f}")
         cambios.add((f,k))
     vistos, ids = set(), set()
     for evento,f,m,p,fase,clase,k in hitos_dva:
@@ -6363,7 +6446,7 @@ Para el 100% de las escenas coteja `master_voice.wav` y `words.json`. Crea una f
 | `scene_id` e intervalo TTS | Cubre `[0, TOTAL_FRAMES)` sin huecos con evolución gráfica continua y un avance significativo al menos cada 1,0 s de actividad. | Tramo sin auditar, congelado o mantenido por movimiento decorativo durante 0,5 s o más, salvo quietud expresa del usuario. |
 | Paridad objeto-voz | Todo objeto, acción, lugar, cifra o personaje mencionado por el TTS aparece realmente en pantalla con animación legible al ser pronunciado, con cero adelanto para cada novedad y hasta dos cuadros de margen técnico dentro de su intervención. | El TTS nombra un elemento o acción que no aparece, llega tarde, ya estaba estático sin revelación o se sustituyó por un recurso genérico. |
 | [Continuidad por escena](#cuadro-de-timing-por-escena) y [geometría pertinente](#geometría-con-una-función-visible) | Se reconoce cada objeto al entrar, actúa con su ancla, conserva el estado entre planos y sale o permanece por una razón concreta. | Un cubo, aro o forma flotante rellena la toma, un objeto queda sin acción al retomarse la voz o el siguiente escenario revela el desenlace antes de tiempo. |
-| Rig y acción en ambos pases | Cuerpo, mano y objeto conservan identidad, proporción, uniones y apoyos. Cada reacción sigue su causa a tiempo. | Basta un cuadro con pieza ausente, pose rota, contacto imposible, patinaje, adelanto o reinicio injustificado. |
+| Rig y acción en A–E | Cuerpo, mano y objeto conservan identidad, proporción, uniones y apoyos. Cada reacción sigue su causa a tiempo. | Basta un cuadro con pieza ausente, pose rota, contacto imposible, patinaje, adelanto o reinicio injustificado. |
 | Reentrada dinámica y SFX | Cuando un elemento reaparece en otro escenario, entra dinámicamente (con difuminado de transición limpio y/o SFX sincronizado si el audio de efectos está activo). | Aparición en seco sin transición, reciclaje de toma idéntica o ausencia de respuesta audiovisual en el cambio de escenario. |
 | Limpieza de texto | Solo acentos aislados de una palabra o expresión corta de hasta tres palabras, sin subrayado, con golpe variable y acción simultánea. | Subtítulo, frase transcrita, línea inferior/superior decorativa, pie, encabezado, subrayado, patrón de aparición repetido o relleno con texto. |
 | Integridad de rig e imagen | Conserva cuello, proporciones, manos, pies y uniones al añadir animaciones. | Miembro desconectado, pie que patina, pérdida de nitidez o borde 2.5D roto. |
@@ -6411,7 +6494,7 @@ Si alguna de estas comprobaciones da `FAIL`, aplica el mismo protocolo de regene
 
 #### QA final integral del archivo entregable · Cobertura de principio a fin
 
-**Revisa dos veces el 100 % de la última exportación, aunque lleve más tiempo.** Aplica estos pasos en [cada pase](#cuadro-de-qa-de-timing-con-autoentrega-antes-de-entregar) después del render, incluso si la previsualización y el proyecto fuente pasaron todas las pruebas. En el segundo registra primero lo visible en silencio antes de contrastarlo con la mezcla. Empieza en el cuadro 0, avanza hasta el último y escucha la pista completa. Incluye introducción, desarrollo, transiciones, silencios, créditos si los hay y cierre. Aplica los mismos controles de tiempo y morfología a cada escena. Incluye una comprobación ampliada del cierre dentro de la revisión integral.
+**Revisa cinco veces (A–E) el 100 % de la última exportación, aunque lleve más tiempo.** Aplica estos pasos en [cada pase](#cuadro-de-qa-de-timing-con-autoentrega-antes-de-entregar) después del render, incluso si la previsualización y el proyecto fuente pasaron todas las pruebas. En el segundo registra primero lo visible en silencio antes de contrastarlo con la mezcla. Empieza en el cuadro 0, avanza hasta el último y escucha la pista completa. Incluye introducción, desarrollo, transiciones, silencios, créditos si los hay y cierre. Aplica los mismos controles de tiempo y morfología a cada escena. Incluye una comprobación ampliada del cierre dentro de la revisión integral.
 
 1. **Identifica la exportación.** Registra el archivo y su SHA-256, la tasa de cuadros, el número real de cuadros decodificados `N`, los PTS de presentación y los límites de audio. Contrasta estos datos con el montaje y el manifiesto esperados. Un archivo truncado puede tener audio e imagen de igual duración. Si faltan los últimos eventos previstos, falla aunque ambas pistas terminen juntas.
 2. **Reproduce el montaje entero con sonido.** Revisa el sentido de la explicación, la continuidad de las voces, el texto literal, el ritmo, la música o el silencio solicitados y la lectura de cada acción. Anota los tiempos donde algo se entienda tarde, se adelante o se corte. Incluye las escenas de enlace y las reacciones de quienes escuchan.
@@ -6438,11 +6521,11 @@ Si alguna de estas comprobaciones da `FAIL`, aplica el mismo protocolo de regene
 
 Al llegar al cierre del **MP4 final decodificado**, amplía la inspección del empalme. La decisión final de entrega sigue abarcando el video completo. Una duración correcta en `ffprobe` solo confirma una parte de la revisión. Un dedo desconectado durante un cuadro o una boca que sigue hablando al terminar la frase pueden pasar desapercibidos a velocidad normal.
 
-1. **Delimita el tramo en el reloj global.** Sea `N` el total de cuadros decodificados en orden de presentación y `fps` la cadencia constante ya verificada. Examina `[max(0, N − 5 × fps), N)` y extiéndelo hacia atrás hasta el inicio de la última frase, la última acción y la transición final si comienzan antes. Incluye su anticipación. En clips de hasta cinco segundos repite la pieza entera. Mantén los índices originales y los tiempos de presentación (PTS) respecto al mismo origen de audio e imagen. El último cuadro es `N−1`.
+1. **Delimita el tramo en el reloj global.** Sea `N` el total de cuadros decodificados en orden de presentación y `fps` la cadencia constante ya verificada. Examina `[max(0, N − ceil(10 × fps)), N)` y extiéndelo hacia atrás hasta el inicio de la última frase, la última acción y la transición final si comienzan antes. Incluye su anticipación. En clips de hasta diez segundos repite la pieza entera. Mantén los índices originales y los tiempos de presentación (PTS) respecto al mismo origen de audio e imagen. El último cuadro es `N−1`.
 2. **Escucha y mira.** Reproduce el tramo a velocidad normal con la mezcla final. Repite la imagen al 25 % sin interpolación y luego avanza **cuadro a cuadro hasta el último inclusive**. Escucha también la voz aislada y compárala con la mezcla. Si hay bucle, enlaza el final con el inicio durante dos vueltas y sigue la primera acción después de la unión. Conserva los silencios y el tipo de cierre pedidos.
-3. **Contrasta cada hito final.** Vuelve a localizar en el audio entregado el comienzo y el cierre de cada palabra relevante, el último fonema, las pausas y los ataques de sonido. Compara cada acento con el cuadro real del gesto, contacto, cambio de foco o revelación que lo demuestra. Usa `cuadro_global` y `verifica_ancla` con el margen ya fijado de ±2 cuadros para el impacto. Comprueba también el asentamiento y el tiempo de lectura. Un ancla que se redondea a `N` queda fuera, aunque la pista de audio y la de video tengan igual duración. Aplica también al cierre y al enlace con el primer cuadro el límite de cero adelanto de cualquier revelación.
+3. **Contrasta cada hito final.** Vuelve a localizar en el audio entregado el comienzo y el cierre de cada palabra relevante, el último fonema, las pausas y los ataques de sonido. Compara cada acento con el cuadro real del gesto, contacto, cambio de foco o revelación que lo demuestra. Calcula la primera lectura sobre las dos anclas sin redondear. Exige 0 a +2 cuadros. Conserva `cuadro_global` y `verifica_ancla` para el informe de deriva. Comprueba también el asentamiento y el tiempo de lectura. Un ancla que se redondea a `N` queda fuera, aunque la pista de audio y la de video tengan igual duración. Aplica también al cierre y al enlace con el primer cuadro el límite de cero adelanto de cualquier revelación.
 4. **Comprueba la morfología en movimiento.** Toma la última pose válida antes del tramo como referencia de identidad y proporciones. Sigue por ID cada parte visible y su unión durante el giro, la oclusión, la salida y el regreso. Contrasta el render con las capas aisladas y el movimiento previsto. Usa tres cuadros contiguos para distinguir una deformación accidental de un escorzo, una expresión o una pose estilizada aprobada. En el extremo usa los cuadros disponibles. Para un cierre sin bucle evita inventar un cuadro siguiente.
-5. **Documenta y corrige.** Registra internamente por hallazgo el intervalo, el ID, el hito esperado, el cuadro observado, el desfase y la evidencia visual o sonora. Ante un fallo aplica la fase 3 desde la causa. Si el gesto queda cortado, redistribuye el tiempo anterior de preparación o corrige la transición respetando el audio maestro, la duración solicitada y las curvas aprobadas. Evita congelar, duplicar, difuminar o estirar los últimos cuadros para simular un cierre. Vuelve a exportar, revisa el video completo y repite esta pasada en el archivo nuevo.
+5. **Documenta y corrige.** Registra internamente por hallazgo el intervalo, el ID, el hito esperado, el cuadro observado, el desfase y la evidencia visual o sonora. Ante un fallo aplica la fase 3 desde la causa. Si el gesto queda cortado, redistribuye el tiempo anterior de preparación o corrige la transición respetando el audio maestro, la duración solicitada y las curvas aprobadas. Evita congelar, duplicar, difuminar o estirar los últimos cuadros para simular un cierre. Vuelve a exportar, repite los cinco pases completos y este detalle sobre los bytes nuevos.
 
 | Punto crítico | Evidencia para aprobar el cierre |
 | --- | --- |
@@ -6476,7 +6559,7 @@ Al llegar al cierre del **MP4 final decodificado**, amplía la inspección del e
 
 | Cadencia de la técnica real | Objetivo de primera lectura | Techo máximo con margen 2 | Adelanto de contenido nuevo |
 | --- | --- | --- | --- |
-| 60 fps 2.5D, o 2D a 60 autorizado | Primer PTS no anterior a ambas anclas | 1/30 s ≈ 33,33 ms | 0 cuadros / 0 ms |
+| 60 fps 2.5D | Primer PTS no anterior a ambas anclas | 1/30 s ≈ 33,33 ms | 0 cuadros / 0 ms |
 | 45 fps MID/3D | Primer PTS no anterior a ambas anclas | 2/45 s ≈ 44,44 ms | 0 cuadros / 0 ms |
 | 30 fps 2D | Primer PTS no anterior a ambas anclas | 1/15 s ≈ 66,67 ms | 0 cuadros / 0 ms |
 
@@ -6579,9 +6662,9 @@ def verifica_timing_final_pts(fps, pts, total, previstos, observados, con_voz,
 
 **Decisión por prueba.** Una observación concluyente de defecto mantiene `FAIL`. Si falta una medición, está en conflicto o se dispone solo de fuente, manifiesto, captura o declaración, marca la parte sin acreditar `PENDIENTE`. Reserva `N/A` para ausencia justificada del supuesto. El `PASS` exige toda la evidencia aplicable y la repetición indicada tras reparar. Estas repeticiones locales preceden a los cinco pases completos sobre el nuevo hash. No reabras funciones ajenas al fallo.
 
-**Control complementario de consistencia documental:** el validador siguiente contrasta cinco expedientes y cada escena con el plan. Prepara `plan_escenas` antes del render con `scene_id:(inicio,fin)` global; si hay transiciones solapadas, comprueba unión completa (sin reclamar como cobertura adicional el solape). `plan_controles` es un mapa por pase A/B/C/D/E con IDs y booleanos de aplicabilidad fijada por alcance; incluye todas las pruebas planificadas pertinentes y las matrices especializadas V01…V16, T01…T14, A01…A12 en sus pases. Las 38 pruebas base y DVA permanecen en su registro canónico y tienen que cruzarse en `GATE`; este código no sustituye ese registro. Cada pase incluye `id` (A…E), `registro` (ID/ruta del informe separado), `sha256`, `decodificados` e `inspeccionados` como listas de intervalos `[a,b)` comprobados, `audio_escuchado` como rangos de muestras de audio presentado a frecuencia declarada (A/B/D; vacío si no hay stream), `controles` diccionario ID→`(estado,evidencia_o_justificacion)`; `hallazgos_abiertos` lista vacía al cerrar. `audio_total` es el número real de muestras del audio final en su reloj, 0 si no hay audio. Para B los cuadros inspeccionados incluyen recepción inicial sin voz y el contraste posterior; su evidencia debe distinguir ambos. E identifica todas las escenas y sus empalmes, C/D incluyen sus pruebas específicas. Cada escena entrega un registro `escenas[scene_id]` con `rango` igual al plan, `roles` para `SC-TIM`, `SAS`, `SC-VIS` como diccionario de `{responsable,pre_evidencia,final_evidencia,pre_estado,final_estado,sha256}`, `ordenes` S01–S12 con `(estado,evidencia)` y `hallazgos_abiertos`. En escenario de agentes no disponibles, `responsable` describe la etapa real, no agentes ficticios; un empate de nombres no demuestra ni desmiente independencia. Verifica por separado que los informes y evidencias son reales, distintos y reproducibles. Pasar esta función solo acredita consistencia estructural de registros; no certifica la inspección real, el juicio estético, la exactitud de anclas o el cierre de la voz.
+**Control complementario de consistencia documental:** el validador siguiente contrasta cinco expedientes y cada escena con el plan. Prepara `plan_escenas` antes del render con `scene_id:(inicio,fin)` global; si hay transiciones solapadas, comprueba unión completa (sin reclamar como cobertura adicional el solape). `plan_controles` es un mapa por pase A/B/C/D/E con IDs y booleanos de aplicabilidad fijada por alcance; incluye todas las pruebas planificadas pertinentes y las matrices especializadas V01…V16, T01…T14, A01…A12 en sus pases. Las 38 pruebas base y DVA permanecen en su registro canónico y tienen que cruzarse en `GATE`; este código no sustituye ese registro. Cada pase incluye `id` (A…E), `registro` (ID/ruta del informe separado), `sha256`, `decodificados` e `inspeccionados` como listas de intervalos `[a,b)` comprobados, `audio_escuchado` como rangos de muestras de audio presentado a frecuencia declarada (A–E, vacío si no hay stream), `controles` diccionario ID→`(estado,evidencia_o_justificacion)`; `hallazgos_abiertos` lista vacía al cerrar. `audio_total` es el número real de muestras del audio final en su reloj, 0 si no hay audio. Para B los cuadros inspeccionados incluyen recepción inicial sin voz y el contraste posterior; su evidencia debe distinguir ambos. E identifica todas las escenas y sus empalmes, C/D incluyen sus pruebas específicas. Cada escena entrega un registro `escenas[scene_id]` con `rango` igual al plan, `roles` para `SC-TIM`, `SAS`, `SC-VIS` como diccionario de `{responsable,pre_evidencia,final_evidencia,pre_estado,final_estado,sha256}`, `ordenes` S01–S12 con `(estado,evidencia)` y `hallazgos_abiertos`. En escenario de agentes no disponibles, `responsable` describe la etapa real, no agentes ficticios; un empate de nombres no demuestra ni desmiente independencia. Verifica por separado que los informes y evidencias son reales, distintos y reproducibles. Pasar esta función solo acredita consistencia estructural de registros; no certifica la inspección real, el juicio estético, la exactitud de anclas o el cierre de la voz.
 
-**Contraste con el archivo real.** En el cierre pasa `archivo=` con la ruta local del candidato. En cada pase conserva `contrastes[control]` para cada prueba aplicable, con pares `(índice global, SHA-256 del cuadro decodificado)` de antes, durante y después o contexto contiguo en un extremo. Conserva además la serie completa de mediciones que exige cada prueba, con PTS originales. Las huellas se obtienen en cada lectura, nunca copiando una misma lista entre informes. En A/B/D con audio guarda también `pcm_sha256` de la pista completa decodificada. Distingue la huella PCM de la cantidad de muestras presentadas tras recortes y padding. El ejemplo requiere duración de pista representable en muestras. Si falta, mide por PTS y recorte real antes de cerrar por el método equivalente. Usa la misma versión, selección de pista y formato de lectura en el contraste. El ejemplo usa FFmpeg, primera pista del MP4 de entrega, YUV420p nativo y PCM s16le. Usa el reloj de `ffprobe` para tiempo, no los índices de `framehash`. La huella PCM sirve para identidad, nunca para decidir por sí sola dónde termina un fonema.
+**Contraste con el archivo real.** En el cierre pasa `archivo=` con la ruta local del candidato. En cada pase conserva `contrastes[control]` para cada prueba aplicable, con pares `(índice global, SHA-256 del cuadro decodificado)` de antes, durante y después o contexto contiguo en un extremo. Conserva además la serie completa de mediciones que exige cada prueba, con PTS originales. Las huellas se obtienen en cada lectura, nunca copiando una misma lista entre informes. En V15 y T13 incluye 0, 1 y el último trío contiguo. Exige también ese trío en T12 y A11. Estos cuatro controles de extremo siempre aplican. En mudo T12 cubre la acción y su consecuencia final. Acota los índices al archivo si fuera más corto. Vincula las demás secuencias a su suceso, sin sustituir la lectura continua. En A–E con audio guarda también `pcm_sha256` de la pista completa decodificada. Distingue la huella PCM de la cantidad de muestras presentadas tras recortes y padding. El ejemplo requiere duración de pista representable en muestras. Si falta, mide por PTS y recorte real antes de cerrar por el método equivalente. Usa la misma versión, selección de pista y formato de lectura en el contraste. El ejemplo usa FFmpeg, primera pista del MP4 de entrega, YUV420p nativo y PCM s16le. Usa el reloj de `ffprobe` para tiempo, no los índices de `framehash`. La huella PCM sirve para identidad, nunca para decidir por sí sola dónde termina un fonema.
 
 La comprobación sin archivo solo sirve para ensayar la estructura. La relectura comprueba correspondencia de bytes y cuadros, no certifica significado, escucha ni independencia metodológica. Si no hay lectura reproducible o el validador informa una falta de prueba, mantén `PENDIENTE` hasta resolverla. Una evidencia de otra versión invalida ese expediente. En otro entorno aplica el mismo contraste secuencial con el decodificador disponible.
 
@@ -6615,8 +6698,7 @@ def verifica_qa_plus(sha256, total, audio_total, plan_escenas, plan_controles, p
         vistos.add(i); registros.add(str(p['registro']).strip())
         cubrir(p['decodificados'],total,i+' decode')
         cubrir(p['inspeccionados'],total,i+' visual')
-        if i in {'A','B','D'}:
-            cubrir(p['audio_escuchado'],audio_total,i+' audio')
+        cubrir(p['audio_escuchado'],audio_total,i+' audio')
         if p['hallazgos_abiertos'] or set(p['controles']) != set(plan_controles[i]) or not plan_controles[i]:
             raise ValueError(f'Controles incompletos o incidentes abiertos: {i}')
         necesarios = ({f'V{k:02d}' for k in range(1,17)} if i=='C' else
@@ -6624,6 +6706,10 @@ def verifica_qa_plus(sha256, total, audio_total, plan_escenas, plan_controles, p
                       {f'A{k:02d}' for k in range(1,13)} if i=='E' else set())
         if not necesarios <= set(plan_controles[i]) or not any(plan_controles[i].values()):
             raise ValueError(f'Falta matriz o aplicabilidad: {i}')
+        extremos={'C':('V15',),'D':('T12','T13'),'E':('A11',)}
+        for c in extremos.get(i,()):
+            if plan_controles[i].get(c) is not True:
+                raise ValueError(f'Falta revisar el extremo del archivo en {i}/{c}')
         for c, aplicable in plan_controles[i].items():
             estado, prueba = p['controles'][c]
             if type(aplicable) is not bool or estado != ('PASS' if aplicable else 'N/A') or not presente(prueba):
@@ -6671,6 +6757,12 @@ def verifica_qa_plus(sha256, total, audio_total, plan_escenas, plan_controles, p
                 indices.add(f)
             if len(indices) < min(3,total):
                 raise ValueError(f'PENDIENTE: falta secuencia en {i}/{c}')
+            if (i,c) in {('C','V15'),('D','T12'),('D','T13'),('E','A11')}:
+                final=set(range(max(0,total-3),total))
+                if c in {'V15','T13'}:
+                    final.update(range(min(total,2)))
+                if not final<=indices:
+                    raise ValueError(f'PENDIENTE: faltan cuadros de extremo en {i}/{c}: {sorted(final-indices)}')
     from fractions import Fraction
     import json
     pistas = json.loads(subprocess.check_output([
@@ -6701,8 +6793,8 @@ def verifica_qa_plus(sha256, total, audio_total, plan_escenas, plan_controles, p
     if audio_total:
         audio = ['-map','0:a:0','-vn','-c:a','pcm_s16le','-f','hash','-hash','sha256','-']
         pcm = subprocess.check_output(cmd+audio, text=True).strip().split('=')[-1]
-        if any(p.get('pcm_sha256') != pcm for p in pases if p['id'] in 'ABD'):
-            raise ValueError('Falta contraste de la misma pista en A/B/D')
+        if any(p.get('pcm_sha256') != pcm for p in pases):
+            raise ValueError('Falta contraste de la misma pista en A–E')
     identidad()
     informe['contraste'] = 'HUELLAS_VERIFICADAS'
     return informe
@@ -6794,7 +6886,7 @@ def verifica_doble_pase(sha256, previstos, hitos, controles, reloj, primero, seg
     return previstos
 ```
 
-> **Ejecución realista en una sola sesión:** para que las dos pasadas (`voz_imagen` e `imagen_voz`) sean independientes sin fabricar resultados, ejecuta dos scripts o pasadas separadas que escriban archivos distintos (`informe_pase1_voz_imagen.json` e `informe_pase2_imagen_voz.json`), leyendo los eventos desde el archivo real y sin copiar el diccionario de mediciones de la primera pasada.
+> **Ejecución realista en una sola sesión:** para que A y B de los cinco pases (`voz_imagen` e `imagen_voz`) sean independientes sin fabricar resultados, ejecuta dos scripts o pasadas separadas que escriban archivos distintos (`informe_pase1_voz_imagen.json` e `informe_pase2_imagen_voz.json`), leyendo los eventos desde el archivo real y sin copiar el diccionario de mediciones de la primera pasada.
 
 - Ejecuta O29 y O30 tras los cinco pases. Abre el [HTML de tres redes](#html-para-publicar-en-tiktok-y-youtube), comprueba las cinco copias H1–H6 y la [portada sin marca](#portada-para-tiktok-y-youtube) P1–P5. Adjunta HTML con vista previa posible, MP4 e imagen en ese orden. El ZIP se añade solo si se pidió.
 
@@ -6832,10 +6924,13 @@ def verifica_doble_pase(sha256, previstos, hitos, controles, reloj, primero, seg
 
 ### F. Índice maestro de funciones ejecutables incluidas en esta skill
 
-**Python (32 funciones principales en 23 bloques; 8 funciones auxiliares anidadas):**
+**Python · principales funciones de comprobación y apoyo**
 
 | Función y firma | Uso / control QA |
 | --- | --- |
+| `primer_cierre_vg(ruta, candidatos, *, con_voz=True)` | Primer cierre medido con la última consecuencia, sin sumar dos veces el remate |
+| `barre_enlaces_vg(total, tramos, observaciones, tol)` | Comprueba las uniones declaradas durante todo el recorrido en cada espacio |
+| `primer_cuadro_permitido(t_maestro, t_decodificado, fps)` | Primera oportunidad CFR común a ambas anclas. Confirma con los PTS |
 | `recorta_z(cara, cerca, lejos)` | Recorte 3D contra planos cercano/lejano (CPU) |
 | `proyecta_camara(p, ancho, alto, fov_vertical)` | Proyección perspectiva 3D → 2D (`1/z`) |
 | `prepara_lupa(cajas, aumento, margen, borde, seguro)` | Calcula radio y centros dinámicos de `<OpticalMagnifier />` |
@@ -6844,7 +6939,7 @@ def verifica_doble_pase(sha256, previstos, hitos, controles, reloj, primero, seg
 | `verifica_union_25d(n, parte, padre, pieza, base, interior, anchos)` | Continuidad de uniones 2.5D (orejas/mangas/cuello) |
 | `verifica_escala_rig(inicio, fin, base, vistos, tol)` | Invarianza de largos de huesos/mechones |
 | `verifica_enlaces_rig(f, exigidos, pares, tol)` | Uniones y agarres por cuadro |
-| `fps_fijos(planos)` | Devuelve `45` (si hay 3D/MID), `60` (2.5D puro) o `None` (2D puro) |
+| `fps_fijos(planos)` | Devuelve `45` (si hay 3D/MID), `60` (2.5D puro) o `30` (2D puro) |
 | `verifica_composicion(planos, lecturas, fps, total, motivo_sin_enfasis)` | Composición, apoyos, técnica y énfasis (Controles 3, 13, 24–26, 28, 37) |
 | `verifica_lineas(cuadro, previstas, observadas, uniones, tolerancia)` | Alineación `<= 1 px` de líneas, ejes y guías (Control 38) |
 | `verifica_lupa(inicio, fin, partes, observadas)` | Contornos completos dentro del radio útil |
@@ -6858,7 +6953,7 @@ def verifica_doble_pase(sha256, previstos, hitos, controles, reloj, primero, seg
 | `verifica_brillo(primero, fin, pases)` | Enmascarado final y ausencia de fugas de brillo (Control 25) |
 | `verifica_cadencia_fija(planos, pista, cuadros, total, muestras)` | Verifica `avg_frame_rate`, `time_base` y `PTS` (Controles 1 y 36) |
 | `ancho_borde_10_90(muestras)` | Diagnóstico cuantitativo de pérdida de nitidez en bordes |
-| `cuadro_global(segundos, fps)` | Conversión racional exacta `s → cuadro` |
+| `cuadro_global(segundos, fps)` | Redondeo al cuadro vecino para informes de deriva. Para contenido nuevo usa `primer_cuadro_permitido` |
 | `verifica_ancla(segundos, fps, impacto, total, anticipo)` | Tolerancia `±2` cuadros y anticipación `8–12` cuadros |
 | `verifica_timing_inmediato(plan, maestro, oidos, visibles, fps, total, ...)` | [Primer PTS tras la palabra y énfasis excepcional](#prueba-corta-de-timing-inmediato) en los controles 36–37 |
 | `verifica_deriva(maestro, oidos, visibles, fps, total, margen)` | Deriva `A-M`, `V-M`, `V-A` y tendencias (Controles 36–37) |
@@ -6867,8 +6962,8 @@ def verifica_doble_pase(sha256, previstos, hitos, controles, reloj, primero, seg
 | `verifica_qa_plus(sha256, total, audio_total, plan_escenas, plan_controles, pases, escenas, *, archivo=None)` | [Compuerta QA-PLUS](#compuerta-de-los-cinco-pases-y-aprobación-de-cada-escena): cobertura de cinco pases y tríada por cada escena, consistencia documental. |
 | `verifica_lvg_layout(total, plan_visitas, observadas, overlays, anclas_enfasis, *, pedidos=None, lecturas=None)` | [QA LVG](#qa-lvg--limpieza-variedad-y-carga-gráfica-ampliada-subcontroles-bloqueantes): consistencia documental de escenarios, retornos y ausencia de elementos editoriales prohibidos en registros observados. |
 | `verifica_dva(fps, total, habla_activa, previstos, observados, modelos)` | Subcontrol de hitos significativos observados, modelos y ventanas: [QA DVA](#qa-dva-densidad-y-modelos-durante-la-voz) |
-| `verifica_movimiento_grafico(fps, total, actividad, progresos, quietudes_autorizadas=(), *, rastros=None, hitos_dva=())` | Aplica MOV-01/02. Sin los rastros solo se comprueban los límites numéricos. |
-| `cruza_mov_dva(fps, total, actividad, progresos, hitos_dva, rastros)` | Contrasta los hitos de voz con la actividad medida por sujeto y parte en el MP4. |
+| `verifica_movimiento_grafico(fps, total, actividad, progresos, quietudes_autorizadas=(), *, rastros=None, hitos_dva=(), plan_local=None)` | Aplica MOV-01/02. Sin los rastros solo se comprueban los límites numéricos. |
+| `cruza_mov_dva(fps, total, actividad, progresos, hitos_dva, rastros, exc=(), plan_local=None)` | Contrasta los hitos de voz con la actividad medida por sujeto y parte en el MP4. |
 | `verifica_frase(inicio, fin, fps, previstos, confirmados, filas)` | Cobertura, orden y densidad `<= 2 s` por frase |
 | `verifica_revelaciones(plan, lecturas, maestro, oidos, fps, total, preparaciones, margen)` | Barrido desde cuadro 0: cero adelanto y preparación `<= 0,50 s` |
 | `verifica_efectos(plan, visibles, oidos, fps, total, hz)` | Ataque `0..+1f` y acento `±1f` de SFX (Control 37) |
@@ -6907,12 +7002,12 @@ def verifica_doble_pase(sha256, previstos, hitos, controles, reloj, primero, seg
 | 10a | Búsqueda | Si existe acceso permitido | Investiga obligatoriamente material visual auténtico. Verifica origen, versión y fecha. Guarda las copias de estudio permitidas fuera del render. | [Verificación de marcas y hechos](#decisión-de-medios-y-verificación-de-marcas) y registro real de fuentes. |
 | 10b | Continuidad | Si falta red o un recurso está bloqueado | Sigue sin preguntar por acceso. Usa material local comprobado y conocimiento sustentable. Omite los detalles sin verificar. | Ninguna descarga inventada ni símbolo improvisado. |
 | 11 | Guion | Al escribir la locución y los diálogos | Escribe un guion natural y verificado. Separa el guion público de las instrucciones de dirección: no pronuncies ni escribas en pantalla palabras de dirección, estilo o activación técnica. No inventes distritos, barrios ni topónimos no pedidos. | [Regla crítica de anti-literalidad, anti-invención geográfica y desglose cinematográfico](#regla-crítica-de-anti-literalidad-anti-invención-geográfica-y-desglose-cinematográfico) · [Guion naturalista, voces blindadas, timing audio-first y doble loop obligatorio](#guion-naturalista-voces-blindadas-timing-audio-first-y-doble-loop-obligatorio) |
-| 12 | Reloj | Después de sintetizar la voz definitiva | Mide el audio real con `ffprobe`, alinea `words.json` escuchando el pasaje y fija el origen global. La duración sale del audio ensamblado. Fija la cadencia según la técnica efectiva: 60 fps en 2.5D y 45 fps si se anima algún 3D. | [Timing Audio-First](#guion-naturalista-voces-blindadas-timing-audio-first-y-doble-loop-obligatorio) · [Duración y ritmo](#duración-y-ritmo) · [Cadencia y continuidad de la acción](#cadencia-y-continuidad-de-la-acción) |
+| 12 | Reloj | Después de sintetizar la voz definitiva | Mide el audio real con `ffprobe`, alinea `words.json` escuchando el pasaje y fija el origen global. Comprueba `primer_cierre_vg` con el audio ensamblado y la última consecuencia. Fija 30 fps en 2D puro, 60 en 2.5D y 45 si hay algún 3D. | [Timing Audio-First](#guion-naturalista-voces-blindadas-timing-audio-first-y-doble-loop-obligatorio) · [Duración y ritmo](#duración-y-ritmo) · [Cadencia y continuidad de la acción](#cadencia-y-continuidad-de-la-acción) |
 | 13 | Reloj | Antes de construir los planos | Arma el cuadro de timing por escena: primero la mención exacta en la voz, luego qué se podrá reconocer y al final la entrada. Ninguna novedad se reconoce antes de su palabra; la preparación neutra dura como máximo 0,50 s. | [Cuadro de timing por escena](#cuadro-de-timing-por-escena) · [De la frase a los hitos visibles](#de-la-frase-a-los-hitos-visibles) · [Paridad estricta, adelantos prohibidos y constancia visual](#paridad-estricta-adelantos-prohibidos-y-constancia-visual) Confirma la [prueba corta de timing inmediato](#prueba-corta-de-timing-inmediato) antes de ampliar la pieza. |
 | 14 | Técnica | Por cada elemento y tramo, antes de modelar | Usa 2.5D por defecto. Reserva 2D puro, MID o 3D selectivo o completo para el alcance pedido o aprobado. Resuelve el alcance del volumen y sus exclusiones. Un cambio de motor no autoriza a cambiar la técnica. | [Diferencias entre técnicas](#diferencias-entre-técnicas) · [Dos decisiones independientes](#dos-decisiones-independientes) Aplica el [QA del 2.5D ilustrado cotidiano](#qa-del-25d-ilustrado-cotidiano) cuando se seleccione el perfil. |
 | 14a | Dirección | Al convertir la frase en movimiento | Descompón actor, acción, resistencia, respuesta y residuo. Asigna rig, ancla y variable local observables. | [Cuadro por función](#cuadro-de-rigs-por-función). Cada verbo tiene un cambio que se ve. |
 | 15 | Técnica | Antes de abrir una receta o añadir un modelo | Aplica la prueba de pertinencia a cada modelo. Descarta cubos, aros, esferas u otras formas de relleno sin función. Si el encargo no exige esa forma, la escena empieza sin cubos visibles. | [Selección de modelos por necesidad](#selección-de-modelos-por-necesidad) · [Geometría con una función visible](#geometría-con-una-función-visible) · [Control de formas visibles por escena](#control-de-formas-visibles-por-escena) |
-| 16 | Modelado | En todo video, y **si el contexto, el tema o la frase llevan una marca, logo o icono de marca** que deba identificarse | Busca siempre en el tema, el guion y la voz si aparece una marca, un logo o algo conocido que haya que mostrar, como una app, un producto, una empresa, una plataforma o un servicio. **Solo cuando sea necesario** mostrarlo, represéntalo como modelo 2.5D fiel a la marca real, guiado por varias referencias visuales reales (con preferencia por MP4 de YouTube), y reconstrúyela con capas propias, relieve, cantos y sombras. Resuelve antes la identidad exacta de la entidad y conserva silueta, proporciones, huecos, orientación y colores de la variante verificada. No la sustituyas por un pictograma genérico ni por una imagen estática, salvo pedido explícito. Si el encargo pide 3D para ese elemento, conserva la misma identidad en el volumen pedido. Anímalo bien: dale una entrada, un movimiento y una acción propios, sincronizados con la palabra que lo nombra. Si no hace falta mostrar esa marca o ese elemento conocido, no lo agregues. Un logo animado nunca reemplaza la acción que se explica. | [Referencias obligatorias para modelado 2.5D natural](#lectura-de-referencias-audiovisuales) · [Diferencias entre técnicas](#diferencias-entre-técnicas) · [Identidad y animación de iconos](#identidad-y-animación-de-iconos) · [Verificación de iconos](#verificación-de-iconos) · [Iconos de marca y de acción](#iconos-de-marca-y-de-acción) |
+| 16 | Modelado | En todo video, y **si el contexto, el tema o la frase llevan una marca, logo o icono de marca** que deba identificarse | Busca siempre en el tema, el guion y la voz si aparece una marca, un logo o algo conocido que haya que mostrar, como una app, un producto, una empresa, una plataforma o un servicio. **Solo cuando sea necesario** mostrarlo, represéntalo como modelo 2.5D fiel a la marca real, guiado por varias referencias visuales reales (primero la fuente oficial y el soporte concreto), y reconstrúyela con capas propias, relieve, cantos y sombras. Resuelve antes la identidad exacta de la entidad y conserva silueta, proporciones, huecos, orientación y colores de la variante verificada. No la sustituyas por un pictograma genérico ni por una imagen estática, salvo pedido explícito. Si el encargo pide 3D para ese elemento, conserva la misma identidad en el volumen pedido. Anímalo bien: dale una entrada, un movimiento y una acción propios, sincronizados con la palabra que lo nombra. Si no hace falta mostrar esa marca o ese elemento conocido, no lo agregues. Un logo animado nunca reemplaza la acción que se explica. | [Referencias obligatorias para modelado 2.5D natural](#lectura-de-referencias-audiovisuales) · [Diferencias entre técnicas](#diferencias-entre-técnicas) · [Identidad y animación de iconos](#identidad-y-animación-de-iconos) · [Verificación de iconos](#verificación-de-iconos) · [Iconos de marca y de acción](#iconos-de-marca-y-de-acción) |
 | 16a | Identidad | ChatGPT u otra marca | Coteja el icono con la fuente oficial y modela su interpretación en la técnica elegida. Firma y logotipo van separados. | Si falta fidelidad, corrige el trazado o usa la función sin emblema. |
 | 17 | Modelado | **Si aparece una persona real o un personaje real** (figura histórica, persona pública o persona de una referencia autorizada) | Modélala siguiendo su apariencia real o referencias reales: rostro, edad, anatomía, diversidad corporal, peinado, ropa y rasgos distintivos, de modo que se reconozca. Reconstruye con animación propia; estudiar referencias reales está permitido, pero insertar su foto o clip solo si se autoriza. No inventes rasgos ni atribuyas hechos no verificados. | [Modelos de cuello y silueta](#modelos-de-cuello-y-silueta) · [Morfología y volumen de personajes en 2.5D y MID](#morfología-y-volumen-de-personajes-en-25d-y-mid) · [Lectura de referencias audiovisuales](#lectura-de-referencias-audiovisuales) · [Búsquedas habilitadas para recrear modelados 3D y 2.5D, no para sustituirlos por imágenes estáticas](#búsquedas-habilitadas-para-recrear-modelados-3d-y-25d-no-para-sustituirlos-por-imágenes-estáticas) |
 | 18 | Modelado | **Si el objeto es real** (producto, dispositivo, edificio, vehículo, animal, lugar, planeta o mapa) | Modélalo a partir de cómo es en la vida real, con referencias visuales reales cuando su forma, proporciones o relieve no se resuelvan con geometría simple. | [Referencias obligatorias para modelado 2.5D natural](#lectura-de-referencias-audiovisuales) · [Atlas global de objetos realistas 2.5D](#atlas-global-de-objetos-realistas-25d-35-a-85-) · [Selección de modelos por necesidad](#selección-de-modelos-por-necesidad) |
@@ -6995,7 +7090,7 @@ def verifica_doble_pase(sha256, previstos, hitos, controles, reloj, primero, seg
 | ¿Cómo obligar más animaciones con paridad al TTS, difuminado y SFX? | [Densidad obligatoria y paridad TTS](#densidad-de-animación-obligatoria-paridad-tts-y-reentradas-dinámicas) · [Refuerzo de SFX y difuminado](#refuerzo-de-efectos-sonoros-y-transiciones-con-difuminado) | [QA total de paridad objeto-voz](#qa-extra-y-revisión-total-de-paridad-objeto-voz) · [Deriva entre voz e imagen](#deriva-entre-voz-e-imagen) |
 | ¿Cómo evitar que una escena, título o tema se adelante a la voz, y qué hacer si señala con un círculo? | [Paridad estricta y adelantos prohibidos](#paridad-estricta-adelantos-prohibidos-y-constancia-visual) · [Señalar con lupa en vez de círculo](#señalar-con-lupa-en-lugar-de-un-círculo-aro-u-órbita) | [QA de timing contra adelantos](#qa-de-timing-contra-adelantos-tramos-quietos-y-contradicciones) · [QA de lupa señaladora y constancia](#qa-de-lupa-señaladora-y-constancia-visual) |
 | Solo si el guion lo requiere, ¿cómo modelar en 3D un exterior con edificios, calle y vehículo, y cómo repartir los modelos 2D y 3D en un híbrido sin perder el modelo anterior? | [Modelado 3D de exteriores y vehículos](#modelado-3d-de-exteriores-y-vehículos--volúmenes-luz-cámara-y-ruta) · [Reparto de modelos 2D y 3D](#reparto-de-modelos-2d-y-3d-en-el-híbrido) | [Animación híbrida 2D/3D](#animación-híbrida-2d3d) · [Cuadro de aprendizaje de modelado y timing](#cuadro-de-aprendizaje--modelado-2d3d-y-timing-entre-varias-escenas) |
-| ¿Cómo revisar dos veces el mismo MP4 como receptor y corregir solo lo que falla? | [Cuadro de QA de timing con autoentrega](#cuadro-de-qa-de-timing-con-autoentrega-antes-de-entregar) | [QA de timing contra adelantos](#qa-de-timing-contra-adelantos-tramos-quietos-y-contradicciones) · [Paridad objeto-voz](#qa-extra-y-revisión-total-de-paridad-objeto-voz) |
+| ¿Cómo integrar las lecturas de receptor A/B en los cinco pases del mismo MP4 y corregir solo lo que falla? | [Cuadro de QA de timing con autoentrega](#cuadro-de-qa-de-timing-con-autoentrega-antes-de-entregar) | [QA de timing contra adelantos](#qa-de-timing-contra-adelantos-tramos-quietos-y-contradicciones) · [Paridad objeto-voz](#qa-extra-y-revisión-total-de-paridad-objeto-voz) |
 | Solo si se pide esa escala, ¿cómo modelar un mapa mundi o globo 3D, y cómo reproducir con paridad 1:1 una referencia que yo entrego? | [Cuadro de referencias del mapa mundi 3D](#cuadro-de-referencias--modelado-3d-de-mapa-mundi-y-globo) · [Paridad 1:1 con la referencia aportada](#paridad-11-con-la-referencia-aportada--crear-en-base-a-lo-que-se-entrega) | [Recetas de referentes reales](#recetas-de-referentes-reales-de-video-explicador-2d25d3d) · [Cuadro de aprendizaje de modelado y timing](#cuadro-de-aprendizaje--modelado-2d3d-y-timing-entre-varias-escenas) |
 | ¿Cómo sacar el replicado exacto de una referencia que envío, contrastándola con su referencia real? | [Contraste con referencias reales en GitHub y Hugging Face](#contraste-con-referencias-reales-en-github-y-hugging-face-para-el-replicado-exacto) · [Paridad 1:1 con la referencia aportada](#paridad-11-con-la-referencia-aportada--crear-en-base-a-lo-que-se-entrega) | [Habilidades de Gemini](#ejecución-en-gemini-helium) · [Referencias y permisos](#lectura-de-referencias-audiovisuales) |
 | ¿Puedo buscar en internet para recrear un modelado 3D o guiar un 2.5D, y cómo evitar que se finja con una imagen estática? | [Búsquedas habilitadas para recrear modelados 3D y 2.5D](#búsquedas-habilitadas-para-recrear-modelados-3d-y-25d-no-para-sustituirlos-por-imágenes-estáticas) · [Contraste con referencias reales en GitHub y Hugging Face](#contraste-con-referencias-reales-en-github-y-hugging-face-para-el-replicado-exacto) | [Habilidades de Gemini](#ejecución-en-gemini-helium) · [Protocolo de regeneración selectiva](#protocolo-de-regeneración-selectiva-de-la-escena-sin-rellenar-con-letras) |
@@ -7132,7 +7227,7 @@ Evalúa la cota en todos los cuadros previstos con el mismo espacio y escala. Un
 | Momento | Qué consultar | Qué debe cumplirse en ese cuadro |
 | --- | --- | --- |
 | Antes de animar | Voz final, `words.json`, cita literal y texto ya compuesto | Asigna a cada mención su `id` de voz y su clave de origen `(documento, renglón, posición, texto)`. Distingue repeticiones por su ubicación y contexto. Una expresión oral como «cuarenta y tres por ciento» puede apuntar a una sola unidad impresa `43 %`. |
-| Entrada y cambio de palabra | Intervalo global `[inicio, fin)` calculado con `cuadro_global` y contrastado con el audio oído | Activa la clave en `inicio` y mantenla hasta `fin − 1` inclusive. Si no hay pausa, `fin` pertenece al objetivo siguiente. Comprueba también un objetivo de un solo cuadro. El margen de sincronía del acento nunca concede cuadros con la palabra equivocada. Si una palabra desaparece al redondear los tiempos, revisa la alineación en muestras antes de aprobar la toma. |
+| Entrada y cambio de palabra | Intervalo global `[inicio, fin)` con primera lectura en `primer_cuadro_permitido(M,A,fps)`, contrastada con los PTS efectivos | Activa la clave en `inicio` y mantenla hasta `fin − 1` inclusive. Si no hay pausa, `fin` pertenece al objetivo siguiente. Comprueba también un objetivo de un solo cuadro. El margen de sincronía del acento nunca concede cuadros con la palabra equivocada. Si una palabra desaparece al redondear los tiempos, revisa la alineación en muestras antes de aprobar la toma. |
 | Debajo de la lente | Soporte sin oclusor en ese mismo cuadro, con avance de página, cámara, perspectiva y recorte ya aplicados | Identifica qué tinta hay bajo la región activa. Confirma la fila, los caracteres, el orden, las tildes, la unidad y la aparición. Si la palabra está ausente, oculta o en otra fila, corrige el soporte. |
 | Dentro de la lente | Imagen realmente compuesta y zona enfocada | La ampliación reproduce exactamente esa tinta en su misma disposición. Al invertir el aumento, el foco debe volver al original. Si caben varias palabras, centra el foco óptico en la que se oye, sin subrayar ni duplicar glifos. Rechaza un centro o una marca que dirija la mirada a otra palabra. |
 | Pausa, salto de línea o frase fuera de la cita | Fin real de la palabra, silencio y próxima ancla | Quita el énfasis. Si el recorrido cruzaría texto ajeno, retira la lente durante la pausa y reencuadra. Al volver a la cita, enfoca la aparición correcta desde el primer sonido. Nunca elijas una palabra por proximidad o por parecido semántico. |
@@ -7476,7 +7571,7 @@ Usa estos mensajes como ejemplos según la etapa. No agregues una explicación e
 
 **Distribución por propósito.** Para hechos y contexto usa buscador y fuentes originales. GitHub y Hugging Face permiten contrastar una implementación, una ficha técnica o un modelo. La decisión creativa permanece en la skill y las referencias autorizadas del proyecto.
 
-1. **Indagar de forma extensa en Google.** Cuando haya que indagar el tema, los hechos, los datos, el contexto o los antecedentes, busca en Google de forma extensa: haz varias consultas con formulaciones distintas, revisa varias fuentes fiables y contrasta entre ellas antes de llevar un dato al guion o a la imagen. La indagación no se hace en GitHub ni en Hugging Face. Aplica la [verificación de los datos](#búsquedas-habilitadas-también-para-indagar): si un dato no puede comprobarse, no lo presentes como cierto ni lo completes por tu cuenta; anota la duda en el registro.
+1. **Indagar de forma extensa en Google.** Cuando haya que indagar el tema, los hechos, los datos, el contexto o los antecedentes, busca en Google de forma extensa: haz varias consultas con formulaciones distintas, revisa varias fuentes fiables y contrasta entre ellas antes de llevar un dato al guion o a la imagen. Para hechos sobre la propia plataforma consulta también su documentación oficial. Un repositorio ajeno requiere contraste independiente. Aplica la [verificación de los datos](#búsquedas-habilitadas-también-para-indagar): si un dato no puede comprobarse, no lo presentes como cierto ni lo completes por tu cuenta; anota la duda en el registro.
 2. **GitHub y Hugging Face para contraste técnico.** Si hace falta comprobar una técnica concreta, busca documentación, herramientas, código, modelos, recursos o skills para ese punto. Examina su licencia y compatibilidad. Registra el aporte y la prueba hecha. Un hallazgo no activa una descarga, una dependencia o un cambio de estilo por sí mismo.
 3. **Decisión.** Para modelar sigue la sección concreta que ya cubre la tarea, la skill adjunta aplicable o Sculta cuando corresponda. Mantén el QA de volumen y movimiento en la salida decodificada.
 4. **Entorno de Gemini.** Esta regla se ejecuta en Gemini Helium y en las Habilidades de Gemini. Busca en Google y consulta GitHub y Hugging Face solo mediante las herramientas de búsqueda o navegación que habilite la interfaz, como indica [En Habilidades de Gemini](#ejecución-en-gemini-helium). Los scripts locales del paquete siguen sin necesitar llamadas de red por sí mismos. No registres una fuente como verificada si no pudiste revisar su contenido, y no inventes fuentes ni datos. Si el entorno no permite consultar, déjalo dicho en el registro y sigue con lo aportado por la persona y con las reglas de esta skill.
@@ -7489,14 +7584,14 @@ Usa estos mensajes como ejemplos según la etapa. No agregues una explicación e
 | Disponibilidad en el entorno | Ruta obligatoria |
 | :--- | :--- |
 | Sculta permitido, disponible y compatible | Probarlo primero para geometría 3D nueva. Preservar mallas y animaciones aprobadas. |
-| Sin Sculta, pero con skills adjuntas o repositorios permitidos (GitHub/Hugging Face bajo licencia) | Seguir la skill adjunta o técnica verificada sin inventar APIs. |
+| Sculta excluida, ausente o fallida, pero con skills adjuntas o repositorios permitidos (GitHub/Hugging Face bajo licencia) | Seguir la skill adjunta o técnica verificada sin inventar APIs. |
 | Sin Sculta ni acceso externo | Reconstruir en el nivel más alto disponible de la cascada (ej. Three.js/Playwright o proyección 3D propia con `recorta_z` + `proyecta_camara` en NumPy/Pillow) e indicar el nivel real usado. |
 
 1. **Sculta o mejores formas de animar el 3D.** Para geometría 3D nueva y compatible, si se permite, parte de [Sculta como motor opcional de modelado 3D](#sculta-como-motor-opcional-de-modelado-3d), con su [prueba mínima y paso a la animación](#prueba-mínima-y-paso-a-la-animación), o de una forma mejor de animar ese 3D que ya esté escrita en esta skill, según lo que pida la escena: [3D selectivo y nítido](#3d-selectivo-y-nítido--alcance-cámara-contacto-y-oclusión), [animación híbrida 2D/3D](#animación-híbrida-2d3d), [reparto de modelos 2D y 3D en el híbrido](#reparto-de-modelos-2d-y-3d-en-el-híbrido), [movimiento, cruces y sombras en 3D](#movimiento-cruces-y-sombras-en-3d), [modelado 3D de exteriores y vehículos](#modelado-3d-de-exteriores-y-vehículos--volúmenes-luz-cámara-y-ruta), [cuadro de referencias del mapa mundi 3D](#cuadro-de-referencias--modelado-3d-de-mapa-mundi-y-globo), [cuadro de aprendizaje de modelado 2D/3D y timing](#cuadro-de-aprendizaje--modelado-2d3d-y-timing-entre-varias-escenas), [técnicas integradas de skills públicas de video](#técnicas-integradas-de-skills-públicas-de-video), [coreografía y animación avanzada](#coreografía-y-animación-avanzada-inspirada-en-referentes-reales) y [densidad de animación obligatoria, paridad TTS y reentradas dinámicas](#densidad-de-animación-obligatoria-paridad-tts-y-reentradas-dinámicas).
 2. **Skills pegadas o adjuntas.** Si el encargo trae skills pegadas o adjuntas y alguna cubre el modelado o la animación 3D, síguela junto con esta skill. Si una skill adjunta y una sección de este documento tratan el mismo punto, aplica ambas y conserva la exigencia más concreta de modelado real, volumen, movimiento y paridad con la voz. No sustituyas una skill adjunta ni una sección de esta skill por una búsqueda abierta.
 3. **Selección de guía.** Parte de las instrucciones integradas y de las skills adjuntas compatibles. Usa las referencias técnicas para resolver dudas delimitadas. Si dos herramientas sirven al mismo fin, elige la que conserva mejor las condiciones del encargo y explica la elección en el proyecto.
 4. **No lo dejes en la nada.** Cada decisión de modelado o de animación 3D nombra la sección concreta de esta skill o la skill adjunta que la guía. Registra cuál se usó en cada escena. Ninguna escena 3D queda sin una sección o skill nombrada que dirija su modelado y su animación.
-5. **Indagar sigue en Google.** Para indagar el tema, los hechos, los datos, el contexto y los antecedentes, se sigue buscando de forma extensa en Google, no en GitHub ni en Hugging Face, según el [criterio de selección de fuentes](#indagar-de-forma-extensa-en-google-github-y-hugging-face-para-modelar-con-skills-encontradas). Aplica la [verificación de los datos](#búsquedas-habilitadas-también-para-indagar).
+5. **Indagar sigue en Google.** Para indagar el tema, los hechos, los datos, el contexto y los antecedentes, se sigue buscando en fuentes primarias con el buscador permitido, incluida la documentación de la propia plataforma cuando sea el tema, según el [criterio de selección de fuentes](#indagar-de-forma-extensa-en-google-github-y-hugging-face-para-modelar-con-skills-encontradas). Aplica la [verificación de los datos](#búsquedas-habilitadas-también-para-indagar).
 6. **Modelado de verdad.** Lo que se modela y se anima es modelado de verdad, con volumen, materiales, iluminación, sombras y movimiento, o los modelos 2D que correspondan según el reparto híbrido. Nunca se finge un modelado 3D con una imagen estática, una foto, una captura o una imagen plana, ni se presenta una imagen quieta como si fuera el objeto modelado. Comprueba el [volumen y el movimiento](#búsquedas-habilitadas-para-recrear-modelados-3d-y-25d-no-para-sustituirlos-por-imágenes-estáticas) en el MP4 decodificado.
 7. **Entorno de Gemini.** Esta regla se ejecuta en Gemini Helium y en las Habilidades de Gemini, con los recursos locales y las herramientas que la interfaz habilite, como indica [En Habilidades de Gemini](#ejecución-en-gemini-helium). Los scripts locales del paquete siguen sin necesitar llamadas de red por sí mismos. Si Sculta no puede ejecutarse en la sesión, sigue la alternativa que ya indica su sección, regístralo y deja nombrada la sección o skill que guía el modelado; no sustituyas el modelado por una imagen estática. No inventes fuentes ni registres como verificada una herramienta que no pudiste comprobar.
 8. **Licencias y permisos.** Respeta las licencias de Sculta, de las skills de este documento, de las skills adjuntas y de las referencias, según [lectura de referencias audiovisuales](#lectura-de-referencias-audiovisuales) y la licencia indicada en la sección de Sculta. Lo que se toma de una skill se estudia y se reconstruye con trabajo propio; no insertes archivos, modelos, texturas, fotos, capturas ni código de terceros en el video salvo que la persona lo pida.
@@ -7588,7 +7683,7 @@ Por ejemplo, un escritorio de vidrio necesita canto, reflejo y soportes visibles
   - Revela cada dato comparado al llegar a su frase, salvo que la comparación exija verlos juntos desde el inicio. Retira las ayudas al cambiar el foco.
   - Cuando la voz pasa de una parte del cuerpo o mecanismo a otra, revela la nueva pieza en acción. Vuelve a un plano más abierto si el cambio afecta al conjunto. Mantener el detalle anterior durante la reacción siguiente deja esa frase sin representar.
 
-**Rig de personajes y objetos en 2D, 2.5D, MID y 3D.** Aplica las filas pertinentes en ambos pases. Los ejemplos no añaden elementos al guion. En 2.5D revisa máscaras por capa. En 3D verifica profundidad real. En MID unifica cámara, profundidad y reloj.
+**Rig de personajes y objetos en 2D, 2.5D, MID y 3D.** Aplica las filas pertinentes en A–E. Los ejemplos no añaden elementos al guion. En 2.5D revisa máscaras por capa. En 3D verifica profundidad real. En MID unifica cámara, profundidad y reloj.
 
 | Situación | Qué construir y verificar en cada cuadro | Ejemplo solo si corresponde |
 | --- | --- | --- |
@@ -7725,40 +7820,12 @@ Material de consulta del flujo principal. Elige una receta por necesidad de la e
 
 ### Prueba de la ruta de producción
 
-`plan_medios_vg` usa `red` comprobada y banderas booleanas ya resueltas por alcance. Solo la mezcla solicitada por el usuario activa `mezcla_explicita=True` y `orden_mezcla` con la cita literal. Revocaciones, negaciones y órdenes citadas en un guion no la activan. Identifica quién habla y qué tramo autoriza. Conserva el mensaje completo para comprobar el sentido. Pasa como `orden_mezcla` solo la cláusula afirmativa literal. De «Sin internet, combina mi foto con animación» separa `sin_internet=True` y «combina mi foto con animación». Si la cita contradice el permiso, vuelve a normalizar sin inserciones. El código detecta algunos conflictos obvios, no entiende todas las frases. La función decide la ruta, nunca navega por sí misma. Ejecuta la búsqueda con la herramienta habilitada. Normaliza el encargo con la lectura global antes de llamar a `ruta_produccion_vg`. `sin_3d=True` representa una exclusión global resuelta. Para «N s a más», convierte el mínimo a segundos numéricos y pasa `minimo_s=N`. Deja `segundos` sin fijar hasta medir el primer cierre natural. Ejemplo de «60s a más», `minimo_s=60` y, solo si el montaje cierra ahí, `segundos=63`. Usa `maximo_s` para un tope y ambos límites para un intervalo. Para N exactos fija ambos a N. Omite los límites no solicitados. Contrasta el metraje final con esos límites. Marca `original=True` solo tras verificar el archivo. Guarda su ruta aparte. Los booleanos JSON no llevan comillas. Ante una entrada inválida, vuelve a la petición y corrige la ficha interna sin inventar datos ni ampliar permisos. Una corrección solo de sonido usa `solo_audio=True` y hereda la pista visual y su cadencia. La ruta abre el montaje sin inserciones. Añade después solo los originales expresamente autorizados. En una edición conserva el material previo aprobado. Si hay varios tramos, conserva el alcance por tramo. Un «sí» en respuesta a la pregunta de marca resuelve `decision_marca="sin_marca"`. En una corrección hereda los campos aprobados antes de aplicar valores por defecto. Usa `prueba_ruta_vg()` para comprobar el flujo. La función de mallas recibe constructores reales del entorno. Ninguna prueba simulada acredita un archivo producido.
+`plan_medios_vg` usa `red` comprobada y banderas booleanas ya resueltas por alcance. Solo la mezcla solicitada por el usuario activa `mezcla_explicita=True` y `orden_mezcla` con la cita literal. Revocaciones, negaciones y órdenes citadas en un guion no la activan. Identifica quién habla y qué tramo autoriza. Conserva el mensaje completo para comprobar el sentido. Pasa como `orden_mezcla` solo la cláusula afirmativa literal. De «Sin internet, combina mi foto con animación» separa `sin_internet=True` y «combina mi foto con animación». Si la cita contradice el permiso, vuelve a normalizar sin inserciones. El filtro de ejemplos léxicos es conservador. Para otros idiomas o giros equivalentes conserva la cita literal y verifica su sentido antes de adaptar ese filtro. Jamás deduzcas consentimiento de la presencia de una palabra. El código detecta algunos conflictos obvios, no entiende todas las frases. Mantén `tono` (o `mood`) en la dirección y el habla. `objetivo_s` es de planificación. Solo `primer_cierre_vg` con opciones medidas resuelve el final. La función decide la ruta, nunca navega por sí misma. Ejecuta la búsqueda con la herramienta habilitada. Normaliza el encargo con la lectura global antes de llamar a `ruta_produccion_vg`. `sin_3d=True` representa una exclusión global resuelta. Para «N s a más», convierte el mínimo a segundos numéricos y pasa `minimo_s=N`. Deja `segundos` sin fijar hasta medir el primer cierre natural. Ejemplo de «60s a más», `minimo_s=60` y, solo si el montaje cierra ahí, `segundos=63`. Usa `maximo_s` para un tope y ambos límites para un intervalo. Para N exactos fija ambos a N. Omite los límites no solicitados. Contrasta el metraje final con esos límites. Marca `original=True` solo tras verificar el archivo. Guarda su ruta aparte. Los booleanos JSON no llevan comillas. Ante una entrada inválida, vuelve a la petición y corrige la ficha interna sin inventar datos ni ampliar permisos. Una corrección solo de sonido usa `solo_audio=True` y hereda la pista visual y su cadencia. La ruta abre el montaje sin inserciones. Añade después solo los originales expresamente autorizados. En una edición conserva el material previo aprobado. Si hay varios tramos, conserva el alcance por tramo. Un «sí» en respuesta a la pregunta de marca resuelve `decision_marca="sin_marca"`. En una corrección hereda los campos aprobados antes de aplicar valores por defecto. Usa `prueba_ruta_vg()` para comprobar el flujo. La función de mallas recibe constructores reales del entorno. Ninguna prueba simulada acredita un archivo producido.
 
 ```python
-def plan_medios_vg(ficha):
-    """Para órdenes de video ya interpretadas, nunca inferir permisos de una cita."""
-    def flag(k,base=False):
-        v=ficha.get(k,base)
-        if type(v) is not bool: raise ValueError(k+" debe ser booleano")
-        return v
-    mezcla=flag("mezcla_explicita")
-    prohibido=flag("sin_inserciones")
-    limitada=flag("solo_adjuntos")
-    estudio=not flag("sin_referencias")
-    web=not flag("sin_internet") and not limitada and estudio
-    red=ficha.get("red","comprobar")
-    if red not in ("comprobar","disponible","parcial","sin_acceso"):
-        raise ValueError("Estado de red no comprobado")
-    buscar=("omitir" if not web else "local" if red=="sin_acceso"
-            else "comprobar" if red=="comprobar" else "obligatoria")
-    cita=ficha.get("orden_mezcla")
-    if mezcla and (not isinstance(cita,str) or not cita.strip()):
-        raise ValueError("Falta la orden de mezcla del usuario")
-    if mezcla:
-        import re
-        if re.search(r"(?i)(?:^|[.,!?;:])\W*(?:(?:por favor|please|пожалуйста)\W+)?(no|sin|never|without|don't|do not|não|sem|не|без)\b",cita):
-            raise ValueError("Revisa la cita y desactiva la mezcla negada")
-    combinar=mezcla and not prohibido and estudio
-    actuacion=ficha.get("actuacion","exagerada")
-    if not isinstance(actuacion,str) or not actuacion.strip():
-        raise ValueError("Normaliza la actuación")
-    return dict(busqueda=buscar,preguntar_por_red=False,
-                referencias="mezcla_acotada" if combinar else "estudio" if estudio else "ninguna",
-                originales_en_escena=[],generar_imagenes=False,render="animacion_por_codigo",
-                actuacion=actuacion.strip())
+# Con el MD suelto ejecuta primero el bloque «Implementación del reloj».
+if "plan_medios_vg" not in globals():
+    from montaje import plan_medios_vg
 
 def ruta_produccion_vg(ficha):
     """Sobre campos semánticos ya resueltos. No busques subcadenas en citas o ejemplos."""
@@ -7809,6 +7876,7 @@ def ruta_produccion_vg(ficha):
                 marca=marca,tecnica=tecnica,bloques=mc,preguntas=[],motores=motores,
                 **plan_medios_vg(ficha),
                 fps=45 if volumen else (60 if tecnica=="2.5D" else 30),
+                tono=ficha.get("tono",ficha.get("mood")),objetivo_s=minimo or segundos,
                 segundos=segundos,minimo_s=minimo,maximo_s=maximo)
 
 def elegir_malla_vg(ruta, construir, comprobar):
@@ -8077,7 +8145,7 @@ def gesto_farol_vg(t, lado, H, p):
     fijo=lado<0
     if fijo:
         ang=.50+1.107*presenta+.33*sube+.30*indica+.69*celebra
-        lateral=-.137-.157*presenta-.083*celebra
+        lateral=-.34-.036*presenta-.026*celebra
         r=.912-.061*presenta-.024*celebra
     else:
         ang=.164+.55*presenta+1.62*sube+2.10*indica+.61*celebra
@@ -8214,12 +8282,8 @@ function personajeTallerVG(T, kit, ficha, ropa={}) {
     caja(c,piel,0,-p.antebrazo*.38,0,1.57*R,p.antebrazo*1.01,1.68*R);
     caja(c,bota,0,-p.antebrazo*.77,0,1.72*R,.049,1.79*R);
     caja(c,oro,0,-p.antebrazo*.84,0,1.76*R,.015,1.82*R);
-    const palma=nodo(m); palma.scale.setScalar(p.manoAncha);
-    caja(palma,bota,0,.083,0,1,.76,1.03);
-    const dedos=nodo(palma,0,-.081,.34),pulgar=nodo(palma,-s*.409,.081,.186);
-    for(let j=-1;j<=1;j++)caja(dedos,piel,j*.276,-.164,0,.26,.357,.377);
-    caja(pulgar,piel,0,-.102,0,.31,.495,.444);
-    brazos.push({h,c,m,palma,dedos,pulgar,signo:s});
+    const mano=kit.manoConAsa(m,s,p.manoAncha,(ropa.grosorAsa??.04)/(2*H*p.manoAncha),piel,bota);
+    brazos.push({h,c,m,...mano,signo:s});
     // La planta anatómica y la suela exterior son referencias separadas.
     const t=(p.cadera-p.tobillo)*.51, u=p.cadera-p.tobillo-t;
     const a=nodo(modelo,s*w*.246,p.cadera),r=nodo(a,0,-t),pie=nodo(r,0,-u);
@@ -8242,8 +8306,9 @@ function personajeTallerVG(T, kit, ficha, ropa={}) {
     boca.scale.y=.034*(1+Math.min(1,Math.max(0,habla))*2.2);
     for(const b of brazos){
       const sujeta=ficha.mano==="ambas"||(ficha.mano==="derecha"?b.signo<0:b.signo>0);
-      b.dedos.rotation.x=(sujeta?agarre:.24)*1.08;
-      b.pulgar.rotation.z=b.signo*(sujeta?agarre:.2)*.38;
+      const apertura=1-(sujeta?Math.min(1,Math.max(0,agarre)):.24);
+      b.dedos.rotation.x=-apertura*1.08;
+      b.pulgar.rotation.x=apertura*.53;
     }
   }
   return {raiz,modelo,torso,cuello,cabeza,brazos,pies,base,corona,ficha,gesto};
@@ -8317,7 +8382,7 @@ function curvaContinuaVG(claves) {
 
 2. Crea `actor=personajeTallerVG(THREE,mundoVoxel(THREE),ficha)`. Añade `actor.raiz` al mundo. En cada cuadro absoluto `f` evalúa primero el apoyo y `actor.gesto(f/fps, opciones)`. Para cada brazo `i` ejecuta `aplicarBrazoVG(THREE,actor.brazos[i],pistas[f][i])`. El índice 0 corresponde a −X local, mano derecha del actor frontal que mira hacia +Z.
 
-3. En el farol de ejemplo el asa está en el origen. Obtén `actor.brazos[0].m.getWorldPosition(farol.position)` y luego `farol.parent.worldToLocal(farol.position)`. Para otra herramienta aplica su desplazamiento local y usa el lado de la ficha. La orientación del objeto colgante responde a la gravedad. Registra el primer contacto visible y revisa la presión de los dedos.
+3. Para el transporte del farol calibra `grosorAsa` con el objeto en metros (aquí 0,04). Usa el lado de la ficha, `agarre=1` y la orientación de palma de la prueba inferior. `kit.sujetar(brazo,farol)` coloca la barra en el hueco. Conserva vertical y escala física. Verifica las caras en vez de usar la muñeca como centro. Antes de sujetar dirige la mano al asa y al soltar conserva la transformación mundial. Para otra geometría aplica su marco local de agarre. Revisa recorrido, colisiones con antebrazo, torso y piernas, presión y primer contacto en la imagen.
 
 4. Ejecuta `pruebaRepartoVG(THREE)`. Para comprobar animación, añade `{ficha,pistas}` como segundo argumento. La prueba incluye cinco tallas y etapas, diferencia relativa de 0,03 %, cambios de postura y rechazo de una raíz reflejada. El ejemplo de movimiento se recorre en ambos sentidos. Un fallo bloquea esa toma hasta corregir la causa.
 
@@ -8363,10 +8428,13 @@ function pruebaRepartoVG(T, registros=null) {
   function evaluar(i){
     actor.raiz.rotation.y=.7;
     actor.gesto(i/45,{inclinar:.06*Math.sin(i*.07),rotar:.76*Math.sin(i*.05)});
+    // Anula la inclinación X del torso YXZ. Conserva el giro horizontal.
+    const orientacionPalma=new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),-actor.torso.rotation.x);
     for(const [j,a] of actor.brazos.entries())
-      aplicarBrazoVG(T,a,pistas[i][j],j===0?{orientacionPalma:new T.Quaternion()}:{});
-    const brazo=actor.brazos[0];farol.position.copy(global(brazo.m));escena.updateMatrixWorld(true);
-    exigir(global(farol).distanceTo(global(brazo.m))<1e-7,"Asa desplazada");
+      aplicarBrazoVG(T,a,pistas[i][j],j===0?{orientacionPalma}:{});
+    const brazo=actor.brazos[0];
+    kit.sujetar(brazo,farol);escena.updateMatrixWorld(true);
+    exigir(global(farol).distanceTo(global(brazo.m))>.01,"Asa en la muñeca");
     const v=[];escena.traverse(o=>{if(o.isMesh)v.push(...o.matrixWorld.elements)});
     exigir(v.every(Number.isFinite),"Datos inválidos");
     return v;
@@ -8754,7 +8822,7 @@ Los tres modelos siguientes amplían los originales. Un clip de demostración en
 | `modelos/Iris.glb` | Base, codo, pantalla, interruptor y nodo `Emisor` con dirección local −Y. | Lámpara articulada. Una fuente real del motor puede seguir al emisor. | 30 nodos y 3 pistas durante 4 s. Prueba el área iluminada y la dirección de sombra al mover la pantalla. |
 | `modelos/Cuaderno.glb` | `Bisagra_pagina`, `Pagina`, `Anverso`, `Reverso` y registros laterales. | Cuaderno de prueba con paso de página y retorno. Agrega tinta solo cuando se necesita. | 40 nodos y 1 pista durante 3,5 s. Adjunta cada cara a su registro, aplica descarte de cara posterior y comprueba que las letras no quedan especulares. |
 
-**Vera.** El nodo `Centro_lente` proporciona el punto y el radio útil en metros. Es una abertura de composición. Una escena de lectura debe proyectar el centro, tomar una copia del soporte original del cuadro y remuestrear la tinta completa a través de la máscara. Si se agranda la palabra, resuelve encuadre y escala antes de que pueda leerse. El plano ilustrado permite ampliar la lente con el mango sujeto. En un plano físico de cámara fija, pasa a un detalle de lectura motivado si el diámetro real impide encuadrar. No estires la cara ni la mano. El archivo por sí solo no rastrea texto.
+**Vera.** En una copia limpia del GLB original con la lupa, antes de posar aplica `ajustarAgarreVera(raiz,sha256)` de `animar.mjs` o el ajuste equivalente en tu motor. Calcula la huella de los bytes importados. La palma original invade el eje y las yemas atraviesan el mango cónico. El ajuste conserva huesos y radio del instrumento. Mide las caras del mango contra la palma y cada dedo en `Agarre_D`. Comprueba continuidad de la muñeca, raíz de los dedos y presión en la vista final. En otra versión calibra la pinza desde sus propias superficies. No sobrescribas el archivo original. El nodo `Centro_lente` proporciona el punto y el radio útil en metros. Es una abertura de composición. Una escena de lectura debe proyectar el centro, tomar una copia del soporte original del cuadro y remuestrear la tinta completa a través de la máscara. Si se agranda la palabra, resuelve encuadre y escala antes de que pueda leerse. El plano ilustrado permite ampliar la lente con el mango sujeto. En un plano físico de cámara fija, pasa a un detalle de lectura motivado si el diámetro real impide encuadrar. No estires la cara ni la mano. El archivo por sí solo no rastrea texto.
 
 **Iris.** Vincula la luz al emisor y la sombra al receptor. Si se ve el interruptor, define su recorrido y contacto antes de que cambie la luz. Conserva la orientación del haz al girar el soporte. La emisión del material puede hacer visible una bombilla sin iluminar la mesa en algunos motores. Comprueba la diferencia con un plano de prueba en color lineal.
 
@@ -9008,7 +9076,7 @@ def ensayo_reloj_vg():
 2. Dibuja con los ajustes finales de alineación, dirección y espaciado. En Canvas mide los cuatro extremos de la tinta respecto del origen y línea base. Incluye contornos visibles, tildes y descendentes. Para texto con varias operaciones calcula la unión de las cajas de los glifos.
 3. Convierte los extremos al espacio físico del lienzo con la transformación final. Las coordenadas CSS y las de una cámara local pueden diferir de las de salida. Compón una copia del soporte sin lente para cada cuadro. Si se mueve el texto, también se mueven su recorte y su caja.
 4. Calcula el radio antes de la primera aparición. La diagonal ampliada con margen debe caber en la zona segura. Si el aumento pedido recorta una palabra larga, amplía la lente desde su aparición o reencuadra toda la superficie. Conserva legibilidad. Rechaza mostrar solo un sufijo.
-5. Si la voz cambia de palabra y la trayectoria todavía cruza otra línea, oculta la ampliación durante el desplazamiento no legible o corta a la siguiente posición al ancla. Nunca enfoques la palabra que aún no se ha dicho. Verifica que cada palabra exigida conserve su intervalo de foco.
+5. Si la voz cambia de palabra y la trayectoria todavía cruza otra línea, reencuadra el soporte y rediseña la ruta continua con aumento en vivo hasta llegar en el ancla. Si revela otra palabra, corrige el recorrido antes de exportar. Nunca enfoques la palabra que aún no se ha dicho. Verifica que cada palabra exigida conserve su intervalo de foco.
 6. Guarda el soporte sin lente, el destino compuesto y el recorte inverso. Compara tinta, orden y posición en cada cuadro de lectura. El registro de un ID y una captura aislada no sustituyen esta comparación. Cuando la voz repite una palabra, respeta la ubicación que corresponde a su ocurrencia.
 
 ```js
@@ -9043,7 +9111,7 @@ import json
 import re
 import zlib
 
-VERSION_VG = "1.0.1"
+VERSION_VG = "1.0.2"
 CIERRE_VG = re.compile(rb"<!-- VG_FIN_SKILL ([0-9]+\.[0-9]+\.[0-9]+) SHA256 ([a-f0-9]{64}) -->\n\Z")
 NOMBRE_VG = rb"(?:[a-z][a-z0-9_-]*/)?[a-zA-Z0-9_-]+\.(?:glb|sculta|png|wav|json|py|mjs)"
 BLOQUE_VG = re.compile(rb"^(VG_GLTF_1|VG_DATA_1) (" + NOMBRE_VG +
@@ -9057,7 +9125,7 @@ def abrir_vg(ruta):
         raise ValueError("Tamaño del original fuera de intervalo")
     b = ruta.read_bytes()
     sello = CIERRE_VG.search(b)
-    if not sello or sello[1].decode() != VERSION_VG or huella(b[:sello.start()]) != sello[2].decode():
+    if not sello or sello[1].decode() not in {VERSION_VG,"1.0.1","1.0.0"} or huella(b[:sello.start()]) != sello[2].decode():
         raise ValueError("Sello incompleto o contenido distinto. Recupera el MD original en UTF-8 con LF.")
     if not b.startswith(b"---\nname: vidgemskill\n") or b.count(b"<!-- VIDGEMSKILL " + sello[1] + b" -->") != 1:
         raise ValueError("Cabecera inválida")
@@ -9085,7 +9153,7 @@ def abrir_vg(ruta):
         raise ValueError("Falta un registro o tiene formato inválido")
     texto.append(b[inicio:sello.start()])
     lectura = b"".join(texto)
-    lectura += f"<!-- VG_LECTURA {VERSION_VG} ORIGINAL {huella(b)} ACTIVOS {len(activos)} -->\n".encode()
+    lectura += f"<!-- VG_LECTURA {sello[1].decode()} ORIGINAL {huella(b)} ACTIVOS {len(activos)} -->\n".encode()
     return lectura, activos, dict(archivo=ruta.name,sha256=huella(b),bytes=len(b),
                                    sha256_lectura=huella(lectura),activos=indice)
 
@@ -9167,16 +9235,114 @@ def leer_json_vg(texto):
         raise ValueError("Constante inválida: "+s)
     return json.loads(texto,object_pairs_hook=pares,parse_float=F,parse_constant=invalido)
 
+def plan_medios_vg(ficha):
+    """Para órdenes de video ya interpretadas, nunca inferir permisos de una cita."""
+    def flag(k,base=False):
+        v=ficha.get(k,base)
+        if type(v) is not bool: raise ValueError(k+" debe ser booleano")
+        return v
+    mezcla=flag("mezcla_explicita")
+    prohibido=flag("sin_inserciones")
+    limitada=flag("solo_adjuntos")
+    estudio=not flag("sin_referencias")
+    web=not flag("sin_internet") and not limitada and estudio
+    red=ficha.get("red","comprobar")
+    if red not in ("comprobar","disponible","parcial","sin_acceso"):
+        raise ValueError("Estado de red no comprobado")
+    buscar=("omitir" if not web else "local" if red=="sin_acceso"
+            else "comprobar" if red=="comprobar" else "obligatoria")
+    cita=ficha.get("orden_mezcla")
+    if mezcla and (not isinstance(cita,str) or not cita.strip()):
+        raise ValueError("Falta la orden de mezcla del usuario")
+    if mezcla:
+        import re, unicodedata
+        # Salvaguarda de la cláusula interpretada. No concede permisos por palabras sueltas.
+        t=unicodedata.normalize("NFKC",cita).casefold().replace("’","'")
+        veto=r"\b(no|sin|nunca|jamás|tampoco|evita|never|not|without|don't|dont|cannot|não|nao|sem|nem|не|нет|без|никогда)\b"
+        ajena=r"""[«»“”„"]|(?:^|\s)'[^']+'|\b(dice|dijo|says?|disse|diz|говорит|ejemplo|example|exemplo|пример|diálogo|dialogue|cita|quote|цитата)\b"""
+        solo=r"\b(s[oó]lo|apenas|only|solely|только)\b.*\b(referenc\w*|referênc\w*|estud\w*|study|образец|референс\w*)\b"
+        soporte=r"\b(foto\w*|im[aá]ge\w*|captura\w*|fondo|l[aá]mina|original\w*|photo\w*|picture\w*|screenshot\w*|background|still|fundo|фото\w*|сним\w*|изображ\w*|фон\w*)\b"
+        unir=r"\b(combin\w*|mezcl\w*|integr\w*|superp\w*|compon\w*|overlay\w*|composit\w*|mix\w*|blend\w*|mistur\w*|sobrepo\w*|junt\w*|налож\w*|совмест\w*)\b"
+        capa=r"\b(encima|sobre|fondo|detrás|above|over|onto|background|fundo|cima|поверх|фон\w*)\b"
+        rig=r"\b(anim\w*|rig\w*|movimiento|motion|movimento|аним\w*|движ\w*)\b"
+        if (any(re.search(rx,t) for rx in (veto,ajena,solo)) or not re.search(soporte,t)
+            or not (re.search(unir,t) or re.search(capa,t) and re.search(rig,t))):
+            raise ValueError("Verifica la cláusula afirmativa de composición y su alcance")
+    combinar=mezcla and not prohibido and estudio
+    actuacion=ficha.get("actuacion","exagerada")
+    if not isinstance(actuacion,str) or not actuacion.strip():
+        raise ValueError("Normaliza la actuación")
+    return dict(busqueda=buscar,preguntar_por_red=False,
+                referencias="mezcla_acotada" if combinar else "estudio" if estudio else "ninguna",
+                originales_en_escena=[],generar_imagenes=False,render="animacion_por_codigo",
+                actuacion=actuacion.strip())
+
 def _reloj(plan):
     meta=plan["meta"]
     fps=_tiempo(meta["fps"])
     n=meta["total_frames"]
     _exige(fps>0 and _indice(n) and n>0,"Reloj no válido")
+    # Al copiar vídeo aprobado se conserva la frecuencia fuente. Un plan antiguo
+    # sin técnica solo permite comprobar sus tiempos, nunca certificar la técnica.
+    if meta.get("render")!="copiar_video":
+        tasas={"2D":30,"2.5D":60,"3D":45,"2D+3D":45,"MID":45}
+        planos=plan.get("planos",[])
+        tipados=[p["tecnica"] for p in planos if "tecnica" in p]
+        if tipados or "tecnica" in meta:
+            _exige((not tipados or len(tipados)==len(planos)) and all(t in tasas for t in tipados),
+                    "Técnica incompleta o desconocida")
+            r={tasas[t] for t in tipados}
+            global_=tasas.get(meta.get("tecnica"))
+            base=45 if 45 in r else 60 if 60 in r else 30 if r else global_
+            _exige(fps==base and ("tecnica" not in meta or global_==base),"Reloj distinto de la técnica")
+    if "cierre" in meta:
+        c=meta["cierre"]
+        _exige(_indice(c["total_frames"]) and c["total_frames"]==n and _tiempo(c["fps"])==fps
+                and _indice(c["ultimo"]) and c["ultimo"]==n-1 and _tiempo(c["duracion_s"])==n/fps
+                and ceil(_tiempo(c["fin_s"])*fps)==n,"Cierre de otro montaje")
     margen=meta.get("margen",2)
     _exige(_indice(margen) and margen<=2,"Margen excesivo")
     voz=meta.get("con_voz",True)
     _exige(type(voz) is bool,"Falta indicar el uso de voz")
     return fps,n,margen,voz
+
+def primer_cierre_vg(ruta,candidatos,*,con_voz=True):
+    """Elige entre finales medidos en segundos. No estima habla ni acredita el MP4."""
+    fps=_tiempo(ruta["fps"])
+    _exige(fps>0 and type(con_voz) is bool,"Reloj de cierre")
+    def limite(k):
+        v=ruta.get(k)
+        if v is None: return None
+        q=_tiempo(v)
+        _exige(q>0,"Límite inválido")
+        return q
+    a,b=limite("minimo_s"),limite("maximo_s")
+    _exige(a is None or b is None or a<=b,"Intervalo invertido")
+    if a==b and a is not None:
+        _exige((a*fps).denominator==1,"Duración exacta fuera de la cuadrícula")
+    opciones=[]
+    for clave,c in _unicos(candidatos).items():
+        _literal(c.get("evidencia"))
+        # Un final que aún debe algo al guion no cuenta como cierre.
+        if c.get("falta") is not None:
+            _literal(c["falta"])
+            continue
+        partes={k:_tiempo(c.get(k)) for k in ("accion","resultado","pausa","efecto")}
+        _exige(min(partes.values())>=0 and min(partes["accion"],partes["resultado"])>0,
+                "Faltan acción o consecuencia")
+        if con_voz:
+            voz=_tiempo(c.get("voz"))
+            _exige(voz>0,"Falta la voz ensamblada")
+            partes["voz"]=voz+F(7,20)
+        else:
+            _exige(c.get("voz") is None,"Voz imprevista")
+        t=max(partes.values())
+        n=ceil(t*fps)
+        if (a is None or t>=a) and (b is None or n/fps<=b):
+            opciones.append((t,clave,n))
+    _exige(opciones,"PENDIENTE: ajustar la explicación y volver a medir sin recorte ni relleno")
+    t,clave,n=min(opciones)
+    return dict(id=clave,fin_s=str(t),fps=str(fps),total_frames=n,ultimo=n-1,duracion_s=str(n/fps))
 
 def ventanas_vg(plan,palabras):
     """Vista calculada del plan. No escribe, redondea ni realinea el audio."""
@@ -9361,6 +9527,7 @@ def fuentes_rig_vg(nodos,salida,intervalo,actores,permisos=()):
                    r["inicio"]<=a<b<=r["fin"],k+": original fuera de permiso")
             for campo in ("cita","licencia","region"):
                 _literal(r.get(campo))
+            plan_medios_vg(dict(mezcla_explicita=True,orden_mezcla=r["cita"]))
             _exige(r["region"]==n.get("region"),k+": otra region")
         for d in deps: visitar(d)
         vistos.add(k)
@@ -9597,6 +9764,23 @@ export function pintarPrensa(ctx,f,t){
   }finally{ctx.restore()}
   return p;
 }
+
+// Adaptación local de las mallas del ejemplo original. Antes de posar, una vez.
+// El radio del mango cambia con la altura. No escala huesos, anclas ni el objeto.
+export function ajustarAgarreVera(raiz,sha256){
+  exigir(sha256==="6f9e343e0c07efb9167e1bf57353fb5f9784a969474ce22c3c29f71e5420ba8c",
+         "Vera distinta: mide el canal de esa mano y su mango");
+  const m=n=>raiz.getObjectByName(n);
+  const palma=m("Palma_D"),agarre=m("Agarre_D");
+  const dedos=[0,1,2,3].map(i=>m("Dedo_D_"+i)).concat(m("Pulgar_D"));
+  exigir(palma?.isMesh&&agarre&&palma.parent===agarre.parent&&
+         m("Mango")?.parent?.parent===agarre&&dedos.every(d=>d?.isMesh&&d.parent===agarre),
+         "Jerarquía de Vera alterada");
+  const radios=[1.26506887,1.27397043,1.28287199,1.29177355,1.08531642];
+  palma.position.x=-.024640294;
+  dedos.forEach((d,i)=>d.scale.set(radios[i],1,radios[i]));
+  raiz.updateWorldMatrix(true,true);
+}
 ```
 
 ### Comprobación de recursos antes del montaje
@@ -9628,7 +9812,7 @@ Usa esta matriz para elegir el repertorio de animaciones según el tono del enca
 | --- | --- | --- | --- |
 | [2.5D ilustrado cotidiano](#25d-ilustrado-cotidiano) · `descarga.mp4` aportado | Escenario ilustrado de bajo contraste, curvas y luz modelada. La acción se distingue en móvil. | Mirada y mano hacia un objeto, apoyo en perspectiva, corte al detalle y reacción verificable. | Cuando se pide el perfil o el gesto cotidiano es el foco de un plano 2.5D compatible. Ver [QA del 2.5D ilustrado cotidiano](#qa-del-25d-ilustrado-cotidiano). |
 | **Kurzgesagt** (`@kurzgesagt`) | Formas Bézier amplias y redondeadas; facetas angulares reservadas a cristales o piezas geométricas; separación por contraste de valor entre piezas claras y vecinos oscuros sin contorno negro uniforme; luz radial suave en focos y rebotes de color ambiental. | Transiciones continuas de escala (micro → macro → cósmico), paralaje de múltiples capas (nubes, horizonte, estela a velocidades escalonadas), luz que atraviesa objetos y tiñe superficies vecinas, una escena clara por párrafo de 20–30 palabras. | Divulgación científica, tecnología, procesos invisibles y comparaciones de escala. |
-| **Vox** (`@Vox`) y **Johnny Harris** (`@johnnyharris`) | Editorial documental: recortes, papel/relieve con iluminación lateral que saca volumen de crestas, mapas y gráficos que se dibujan al ritmo de la voz, texto con resaltado amarillo o círculo de anotación. | Enfoque *visual-first* (mostrar evidencia antes de explicarla), *leaders* y etiquetas ancladas a coordenadas proyectadas del mapa o edificio, cámara que pasa de vista oblicua a cenital (*plan view*), textura de grano/papel fija en pantalla para que no parpadee al mover la cámara. | Geopolítica, economía, historia, análisis de datos, mapas y periodismo visual. |
+| **Vox** (`@Vox`) y **Johnny Harris** (`@johnnyharris`) | Editorial documental: recortes, papel/relieve con iluminación lateral que saca volumen de crestas, mapas y gráficos que se dibujan al ritmo de la voz, texto con resaltado amarillo o círculo de anotación. | Enfoque *visual-first* (sitúa el contexto neutro y revela la evidencia en su palabra), *leaders* y etiquetas ancladas a coordenadas proyectadas del mapa o edificio, cámara que pasa de vista oblicua a cenital (*plan view*), textura de grano/papel fija en pantalla para que no parpadee al mover la cámara. | Geopolítica, economía, historia, análisis de datos, mapas y periodismo visual. |
 | **TED-Ed** (`@TEDEd`) | Ilustración editorial en capas de recorte, sombras construidas con una segunda forma recortada (no degradados sucios), trazos oscuros reservados a ojos, manos y articulaciones en movimiento. | Profundidad leída por tres variables simultáneas (escala, valor tonal y velocidad de viaje), gestos expresivos de silueta antes que texto redundante, metamorfosis poética de un objeto guía que une toda la pieza. | Narrativa educativa, fábulas conceptuales y ensayos visuales. |
 | **Fern** (`@fern-tv`) | Base fría (acero/hormigón) con un único acento cromático narrativo por elemento; una sola luz clave que proyecta sombras limpias sobre aristas cortadas. | Coreografía de cámara que alterna órbita, seguimiento lateral y subida a plano cenital medido; muros que bajan suavemente para descubrir el interior; reglas, relojes y marcas de distancia diegéticas ancladas al desplazamiento del sujeto. | Reconstrucciones forenses, cronologías técnicas, misterio y casos reales. |
 | **Alan Becker** (`@alanbecker`) | Siluetas limpias de lectura instantánea y acentos cromáticos concentrados sobre entornos de interfaz reconocibles. | Poses clave ultra-legibles, anticipación marcada antes de cada salto o golpe, arcos de trayectoria amplios, seguimiento de cámara que primero fija pies/apoyo y luego sigue manos o punto de impacto, interacción física con elementos de UI. | Tutoriales dinámicos, comedia técnica, comparativas de software y acción con interfaz. |
@@ -9666,7 +9850,7 @@ Este cuadro complementa las recetas de referentes y el cuadro de aprendizaje. De
 | Bandas de datos sobre el mar | Fenómeno o dato pintado sobre el océano como una mancha o banda luminosa con degradado de amarillo en el borde, naranja en medio y rojo oscuro en el centro, de bordes suaves y difuminados. En planos cercanos se ven dentro líneas curvas más oscuras, como contornos del dato. | El degradado va de amarillo exterior a rojo central, con bordes suaves; la banda sigue la geografía que nombra la voz. |
 | Anillo naranja de la referencia | Solo si forma parte del diseño que se pide reproducir, en los planos generales de apertura y cierre, un anillo circular naranja luminoso, de trazo fino con resplandor, aparece delante del globo y rodea la zona del fenómeno. | El anillo conserva color, grosor y posición relativa en apertura y cierre. Conserva su función de encuadre en esa referencia. Omítelo en un globo sin esa indicación. Si su función es señalar un objetivo, aplica [Señalar con lupa](#señalar-con-lupa-en-lugar-de-un-círculo-aro-u-órbita). |
 | Fronteras y países destacados | Las fronteras se ven, cuando aparecen, como líneas finas y tenues sobre la tierra. Un país o región destacada recibe un tinte translúcido sobre su forma exacta (por ejemplo, azul en una costa afectada por lluvia u ocre con textura agrietada en una zona de sequía), a veces con contorno fino. | El tinte respeta la forma real del país o región; las fronteras no se vuelven gruesas ni dominan la imagen. |
-| Títulos 2D | Títulos grandes en mayúsculas, blancos o naranjas, con contorno o sombra oscura gruesa; un subtítulo puede ir en una etiqueta inclinada blanca con borde rojo. | Letras nítidas y legibles, con énfasis según [Énfasis tipográfico animado](#énfasis-tipográfico-animado). |
+| Títulos 2D solo si se piden expresamente | Títulos grandes en mayúsculas, blancos o naranjas, con contorno o sombra oscura gruesa; un subtítulo puede ir en una etiqueta inclinada blanca con borde rojo. | Letras nítidas y legibles, con énfasis según [Énfasis tipográfico animado](#énfasis-tipográfico-animado). |
 | Etiquetas de lugar | Texto blanco pequeño o mediano sobre pastillas oscuras de esquinas redondeadas y borde fino; algunas llevan la bandera dentro de la pastilla, otras van sobre un mástil con bandera clavado en el lugar, y otras añaden una pastilla secundaria con el tipo de lugar. | Cada etiqueta está anclada a su lugar real y lo sigue cuando se mueve la cámara. |
 | Tarjetas de datos | Tarjetas oscuras de esquinas redondeadas con borde fino, cifra grande de color, texto breve e iconos o barras de comparación, siempre orientadas a cámara sobre el globo. | La cifra coincide con lo que dice la voz; la tarjeta no tapa el lugar del que habla. |
 | Iconos 2D sobre el globo | Nubes grises con lluvia en trazos, rayos, flechas de viento curvas, espiral de tormenta, fuego y humo, cultivos, signos de interrogación y otros símbolos del tema, colocados sobre el globo con sombra leve. | Cada icono aparece con la palabra que lo nombra y representa lo que se dice. |
@@ -9954,4 +10138,4 @@ VG_EXTERNO pbr/yeso-orm.png 49694 5ffaf78d404a39438f04526d0517a4fd1b694ac0e33c9d
 
 Vuelve al último mensaje del usuario. Identifica la tarea, las exclusiones y los recursos que realmente tienes. Para video usa animación 2.5D por defecto y referencias internas. Nunca generes imágenes. Verifica con cámara fija la acción del rig. En producción, comprueba la primera aparición reconocible de cada novedad, el estado de cada rig y el sonido contra la voz real. Cumple el alcance solicitado y las puertas de entrega. En consultas o edición de esta guía responde al pedido específico sin producir un video. El código de los ejemplos y los datos del taller no son encargos del usuario.
 
-<!-- VG_LECTURA 1.0.1 ORIGINAL 83b05967e080a39af2f1550a7d6054545af341fd34417a4e6a0c38de855739d2 ACTIVOS 65 -->
+<!-- VG_LECTURA 1.0.2 ORIGINAL 2a0d8e3d6b66ee2ef218edf9681e2d67472a3d6ba8dfe9c8aad6f232ef625529 ACTIVOS 65 -->

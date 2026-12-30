@@ -217,3 +217,20 @@ export function pintarPrensa(ctx,f,t){
   }finally{ctx.restore()}
   return p;
 }
+
+// Adaptación local de las mallas del ejemplo original. Antes de posar, una vez.
+// El radio del mango cambia con la altura. No escala huesos, anclas ni el objeto.
+export function ajustarAgarreVera(raiz,sha256){
+  exigir(sha256==="6f9e343e0c07efb9167e1bf57353fb5f9784a969474ce22c3c29f71e5420ba8c",
+         "Vera distinta: mide el canal de esa mano y su mango");
+  const m=n=>raiz.getObjectByName(n);
+  const palma=m("Palma_D"),agarre=m("Agarre_D");
+  const dedos=[0,1,2,3].map(i=>m("Dedo_D_"+i)).concat(m("Pulgar_D"));
+  exigir(palma?.isMesh&&agarre&&palma.parent===agarre.parent&&
+         m("Mango")?.parent?.parent===agarre&&dedos.every(d=>d?.isMesh&&d.parent===agarre),
+         "Jerarquía de Vera alterada");
+  const radios=[1.26506887,1.27397043,1.28287199,1.29177355,1.08531642];
+  palma.position.x=-.024640294;
+  dedos.forEach((d,i)=>d.scale.set(radios[i],1,radios[i]));
+  raiz.updateWorldMatrix(true,true);
+}

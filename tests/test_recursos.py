@@ -32,7 +32,7 @@ class Recursos(unittest.TestCase):
             self.assertIn((ASSETS / modulo).read_bytes().strip(), self.texto)
         self.assertNotIn(b"\nVG_DATA_1 ", self.texto)
         self.assertNotIn(b"\nVG_GLTF_1 ", self.texto)
-        self.assertIn(b"VG_LECTURA 1.0.1 ORIGINAL " + self.indice["sha256"].encode(), self.texto)
+        self.assertIn(b"VG_LECTURA 1.0.2 ORIGINAL " + self.indice["sha256"].encode(), self.texto)
 
     def test_recuperacion_sin_sobrescribir(self):
         with TemporaryDirectory() as temp:
@@ -62,7 +62,7 @@ class Recursos(unittest.TestCase):
             cuerpo, cola = original.rsplit(b"<!-- VG_FIN_SKILL ", 1)
             modificado = cuerpo.replace(b"VG_DATA_1 modelos/Vera.glb ", b"VG_DATA_1 ../Vera.glb ", 1)
             self.assertNotEqual(cuerpo, modificado)
-            muestra.write_bytes(modificado + b"<!-- VG_FIN_SKILL 1.0.1 SHA256 " +
+            muestra.write_bytes(modificado + b"<!-- VG_FIN_SKILL 1.0.2 SHA256 " +
                                 huella(modificado).encode() + b" -->\n")
             with self.assertRaises(ValueError):
                 abrir_vg(muestra)

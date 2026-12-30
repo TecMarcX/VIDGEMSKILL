@@ -56,7 +56,7 @@ class RelojRig(unittest.TestCase):
         p = dict(id="A",inicio=0,fin=120,lectura=[1,119],escala="detalle",tecnica="2.5D",
                  foco="mordaza",apoyos=["goma"],respuesta="compresión",
                  enfasis={"h":["palabra","presión","1.205"]})
-        g = dict(id="B",inicio=0,fin=120,sujeto="prensa",accion="aprieta",
+        g = dict(id="B",inicio=0,fin=120,tecnica="2.5D",sujeto="prensa",accion="aprieta",
                  resultado="goma comprimida",segundo="1.205")
         for f in (72,73,75):
             v = dict(p,incidencias=[],enfasis={"h":["palabra","presión",64,f,89,90]})
@@ -97,7 +97,9 @@ class Movimiento(unittest.TestCase):
             def verificar(medida):
                 rastros = {k:("prensa","mordaza","carga","accion_local",
                                {f:medida(f) for f in range(a,b)},0) for a,b,k in intervalos}
-                return verifica_movimiento_grafico(fps,2*w,intervalos,cambios,rastros=rastros)
+                plan = {k:(a,b,*rastros[k][:4]) for a,b,k in intervalos}
+                return verifica_movimiento_grafico(fps,2*w,intervalos,cambios,
+                                                    rastros=rastros,plan_local=plan)
             self.assertEqual(verificar(lambda f: f)["estado"],"PASS")
             with self.assertRaises(ValueError):
                 verificar(lambda f: 0 if f==0 else 2 if f==2*w-1 else 1)

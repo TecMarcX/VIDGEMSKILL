@@ -27,7 +27,8 @@ for title in ("Referencia mínima para recorte", "Prueba de borde", "Comprobaci�
 
 class SkillLayout(unittest.TestCase):
     # Original source SHA-256: cafd1d31d516be1e1881a4c96701c38a455290afdc71dba69beb6384cb80b9ca.
-    # Los pilares y controles originales siguen intactos. Las 53 decisiones reflejan la política 1.0.1.
+    # 1.0.2 mantiene los 13 pilares y las 53 decisiones. Se revisaron solo los controles 1, 2, 24, 36 y 37.
+    # Huella anterior de los 38 controles en 1.0.1: eaaa453e97ac3cfefdd40c3daa6e108b648c31101155fad05c425b7d39a7795e
     def check_section(self, lines, expected):
         self.assertEqual(hashlib.sha256("\n".join(lines).encode()).hexdigest(), expected)
 
@@ -42,7 +43,7 @@ class SkillLayout(unittest.TestCase):
             (13, "Tu prioridad absoluta se sostiene", "## Cascada de renderizado",
              "a9f487a812a75832a792c68d1c76549d5402db7dda52f9430fe304eeb792ac55"),
             (38, "Marca `FAIL` inmediato si falla cualquiera", "### Comprobaciones del control 33",
-             "eaaa453e97ac3cfefdd40c3daa6e108b648c31101155fad05c425b7d39a7795e"),
+             "678346eab9f4287595d190da31ef7efeeeb4dee4a5e8664959d15c4b38a55416"),
         ):
             with self.subTest(count=count):
                 section = SKILL.split(start, 1)[1].split(end, 1)[0]
@@ -252,9 +253,9 @@ class Animation(unittest.TestCase):
         locations = helpers["verifica_escenarios_3d"]
         units = ["ajusta la bicicleta", "la prueba"]
         plan = [
-            dict(id="a", sujeto="mecánica", accion="ajusta", resultado="cadena tensa",
+            dict(id="a", sujeto="mecánica", tecnica="2D", accion="ajusta", resultado="cadena tensa",
                  inicio=0, fin=30, segundo=0.5, origen=units[0], lugar="taller"),
-            dict(id="b", sujeto="mecánica", accion="pedalea", resultado="bici en marcha",
+            dict(id="b", sujeto="mecánica", tecnica="2D", accion="pedalea", resultado="bici en marcha",
                  inicio=30, fin=60, segundo=1.5, origen=units[1], lugar="pista", despues_de=["a"]),
         ]
         seen = [dict(p, hito=h, prueba=[h - 5, h, h + 5]) for p, h in zip(plan, (15, 45))]

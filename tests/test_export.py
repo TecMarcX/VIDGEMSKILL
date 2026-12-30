@@ -93,7 +93,7 @@ class Coverage(unittest.TestCase):
                 coverage(**{**self.args, **overrides})
 
     def test_timing_boundaries(self):
-        for fps in (45, 60):
+        for fps in (30, 45, 60):
             n = 90 * fps
             self.assertEqual(EXAMPLES["cuadro_global"](90, fps), n)
             for f in (0, 2 * fps, n // 2, n - 2, n - 1):
@@ -156,7 +156,7 @@ def inspect(file, fps, times):
         "-show_entries", "stream=avg_frame_rate,time_base,nb_read_frames,duration_ts:"
         "frame=best_effort_timestamp", "-of", "json", file]))
     n = LENGTH * fps
-    planes = [{"tecnica": "3D" if fps == 45 else "2.5D"}]
+    planes = [{"tecnica": {30:"2D", 45:"3D", 60:"2.5D"}[fps]}]
     total = EXAMPLES["verifica_cadencia_fija"](planes, data["streams"][0], data["frames"], n, times)
     raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", file, "-map", "0:v:0",
                                    "-fps_mode", "passthrough", "-pix_fmt", "gray", "-f", "rawvideo", "-"])
@@ -209,14 +209,14 @@ def inspect(file, fps, times):
     result = dict(sha256=sha, previstos=n, decodificados=total, tramos=segments,
                   hitos=[beat * fps for beat in BEATS], controles=controls,
                   audio=review(sha, f"{len(audio)} samples", clicks),
-                  cierre=review(sha, f"{n - 5 * fps}..{n - 1}", [f for f in gaps if f >= n - 5 * fps]))
+                  cierre=review(sha, f"{max(0, n - 10 * fps)}..{n - 1}", [f for f in gaps if f >= max(0, n - 10 * fps)]))
     return result, gaps, off, clicks
 
 
 @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "Requires FFmpeg and ffprobe")
 class EncodedMedia(unittest.TestCase):
     def test_detect_repair_and_recheck_whole_export(self):
-        for fps in (45, 60):
+        for fps in (30, 45, 60):
             with self.subTest(fps=fps), TemporaryDirectory() as tmp:
                 folder = Path(tmp)
                 n = LENGTH * fps
@@ -239,4 +239,70 @@ class EncodedMedia(unittest.TestCase):
     def arguments(folder, fps, damaged):
         path, times = encode(folder, fps, damaged)
         return path, fps, times
+
+
+    def test_qa_plus_exige_extremos_y_la_misma_pista(self):
+        """Ensayo de integridad. Las filas simuladas no certifican calidad artística."""
+        seccion = SOURCE.split("#### Compuerta de los cinco pases y aprobación de cada escena", 1)[1]
+        programa = re.search(r"^```python\n(.*?)^```$", seccion, re.M | re.S).group(1)
+        ns = {}
+        exec(compile(programa, "QA-PLUS", "exec"), ns)
+        verificar = ns["verifica_qa_plus"]
+        with TemporaryDirectory() as tmp:
+            ruta, _ = encode(Path(tmp), 30, False)
+            sha = hashlib.sha256(ruta.read_bytes()).hexdigest()
+            n = LENGTH*30
+            muestras = HZ*LENGTH
+            ff = ["ffmpeg", "-v", "error", "-xerror", "-nostdin", "-i", ruta]
+            datos = subprocess.check_output(ff+["-an", "-map", "0:v:0", "-pix_fmt", "yuv420p",
+                  "-fps_mode", "passthrough", "-f", "framehash", "-hash", "sha256", "-"], text=True)
+            h = [s.rsplit(",",1)[1].strip() for s in datos.splitlines() if s and not s.startswith("#")]
+            self.assertEqual(len(h), n)
+            pcm = subprocess.check_output(ff+["-vn", "-map", "0:a:0", "-c:a", "pcm_s16le",
+                   "-f", "hash", "-hash", "sha256", "-"], text=True).strip().split("=")[-1]
+            plan = {"A":{"reloj":True}, "B":{"señal":True}}
+            for letra, prefijo, cuenta, aplica in [
+                ("C", "V", 16, {"V15"}), ("D", "T", 14, {"T12","T13"}), ("E", "A", 12, {"A11"})]:
+                nombres = [f"{prefijo}{j:02d}" for j in range(1, cuenta+1)]
+                plan[letra] = {c:c in aplica for c in nombres}
+            ejemplo = "Ensayo sintético del contrato de datos"
+            rangos = {"pieza": (0,n)}
+            escena = dict(rango=(0,n), hallazgos_abiertos=[],
+                           ordenes={f"S{j:02d}":("PASS", ejemplo) for j in range(1,13)},
+                           roles={k:dict(sha256=sha, responsable="simulación " + k,
+                                    pre_estado="PASS", final_estado="PASS",
+                                    pre_evidencia=ejemplo, final_evidencia=ejemplo)
+                                  for k in ("SC-TIM","SAS","SC-VIS")})
+            pases = []
+            for i, controles in plan.items():
+                pases.append(dict(id=i, sha256=sha, registro=ejemplo+i, pcm_sha256=pcm,
+                                  decodificados=[(0,n)], inspeccionados=[(0,n)],
+                                  audio_escuchado=[(0,muestras)], hallazgos_abiertos=[],
+                                  controles={k:("PASS" if ok else "N/A", ejemplo) for k,ok in controles.items()},
+                                  contrastes={k:[(j,h[j]) for j in (0,1,2,n-3,n-2,n-1)]
+                                              for k,ok in controles.items() if ok}))
+            def probar(filas, archivo=ruta):
+                return verificar(sha,n,muestras,rangos,plan,filas,{"pieza":escena},archivo=archivo)
+            self.assertEqual(probar(pases, None)["contraste"], "PENDIENTE")
+            self.assertEqual(probar(pases)["contraste"], "HUELLAS_VERIFICADAS")
+            for i in range(5):
+                for cambio in (dict(audio_escuchado=[(0,muestras-1)]),
+                               dict(inspeccionados=[(0,n-1)]), dict(pcm_sha256="0"*64)):
+                    malos = deepcopy(pases)
+                    malos[i].update(cambio)
+                    with self.assertRaises(ValueError):
+                        probar(malos)
+            for i, control in ((2,"V15"), (3,"T12"), (3,"T13"), (4,"A11")):
+                for indice in [-1,-2,-3] + ([0,1] if control in {"V15","T13"} else []):
+                    malos = deepcopy(pases)
+                    malos[i]["contrastes"][control].pop(indice)
+                    with self.assertRaisesRegex(ValueError, "extremo"):
+                        probar(malos)
+            # Hacer coincidir entre sí cinco registros adulterados sigue fallando ante el MP4.
+            malos = deepcopy(pases)
+            for pase in malos:
+                for secuencia in pase["contrastes"].values():
+                    secuencia[-1] = (n-1, "f"*64)
+            with self.assertRaisesRegex(ValueError, "discrepancia"):
+                probar(malos)
 

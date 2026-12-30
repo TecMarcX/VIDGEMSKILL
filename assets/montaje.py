@@ -47,16 +47,114 @@ def leer_json_vg(texto):
         raise ValueError("Constante inválida: "+s)
     return json.loads(texto,object_pairs_hook=pares,parse_float=F,parse_constant=invalido)
 
+def plan_medios_vg(ficha):
+    """Para órdenes de video ya interpretadas, nunca inferir permisos de una cita."""
+    def flag(k,base=False):
+        v=ficha.get(k,base)
+        if type(v) is not bool: raise ValueError(k+" debe ser booleano")
+        return v
+    mezcla=flag("mezcla_explicita")
+    prohibido=flag("sin_inserciones")
+    limitada=flag("solo_adjuntos")
+    estudio=not flag("sin_referencias")
+    web=not flag("sin_internet") and not limitada and estudio
+    red=ficha.get("red","comprobar")
+    if red not in ("comprobar","disponible","parcial","sin_acceso"):
+        raise ValueError("Estado de red no comprobado")
+    buscar=("omitir" if not web else "local" if red=="sin_acceso"
+            else "comprobar" if red=="comprobar" else "obligatoria")
+    cita=ficha.get("orden_mezcla")
+    if mezcla and (not isinstance(cita,str) or not cita.strip()):
+        raise ValueError("Falta la orden de mezcla del usuario")
+    if mezcla:
+        import re, unicodedata
+        # Salvaguarda de la cláusula interpretada. No concede permisos por palabras sueltas.
+        t=unicodedata.normalize("NFKC",cita).casefold().replace("’","'")
+        veto=r"\b(no|sin|nunca|jamás|tampoco|evita|never|not|without|don't|dont|cannot|não|nao|sem|nem|не|нет|без|никогда)\b"
+        ajena=r"""[«»“”„"]|(?:^|\s)'[^']+'|\b(dice|dijo|says?|disse|diz|говорит|ejemplo|example|exemplo|пример|diálogo|dialogue|cita|quote|цитата)\b"""
+        solo=r"\b(s[oó]lo|apenas|only|solely|только)\b.*\b(referenc\w*|referênc\w*|estud\w*|study|образец|референс\w*)\b"
+        soporte=r"\b(foto\w*|im[aá]ge\w*|captura\w*|fondo|l[aá]mina|original\w*|photo\w*|picture\w*|screenshot\w*|background|still|fundo|фото\w*|сним\w*|изображ\w*|фон\w*)\b"
+        unir=r"\b(combin\w*|mezcl\w*|integr\w*|superp\w*|compon\w*|overlay\w*|composit\w*|mix\w*|blend\w*|mistur\w*|sobrepo\w*|junt\w*|налож\w*|совмест\w*)\b"
+        capa=r"\b(encima|sobre|fondo|detrás|above|over|onto|background|fundo|cima|поверх|фон\w*)\b"
+        rig=r"\b(anim\w*|rig\w*|movimiento|motion|movimento|аним\w*|движ\w*)\b"
+        if (any(re.search(rx,t) for rx in (veto,ajena,solo)) or not re.search(soporte,t)
+            or not (re.search(unir,t) or re.search(capa,t) and re.search(rig,t))):
+            raise ValueError("Verifica la cláusula afirmativa de composición y su alcance")
+    combinar=mezcla and not prohibido and estudio
+    actuacion=ficha.get("actuacion","exagerada")
+    if not isinstance(actuacion,str) or not actuacion.strip():
+        raise ValueError("Normaliza la actuación")
+    return dict(busqueda=buscar,preguntar_por_red=False,
+                referencias="mezcla_acotada" if combinar else "estudio" if estudio else "ninguna",
+                originales_en_escena=[],generar_imagenes=False,render="animacion_por_codigo",
+                actuacion=actuacion.strip())
+
 def _reloj(plan):
     meta=plan["meta"]
     fps=_tiempo(meta["fps"])
     n=meta["total_frames"]
     _exige(fps>0 and _indice(n) and n>0,"Reloj no válido")
+    # Al copiar vídeo aprobado se conserva la frecuencia fuente. Un plan antiguo
+    # sin técnica solo permite comprobar sus tiempos, nunca certificar la técnica.
+    if meta.get("render")!="copiar_video":
+        tasas={"2D":30,"2.5D":60,"3D":45,"2D+3D":45,"MID":45}
+        planos=plan.get("planos",[])
+        tipados=[p["tecnica"] for p in planos if "tecnica" in p]
+        if tipados or "tecnica" in meta:
+            _exige((not tipados or len(tipados)==len(planos)) and all(t in tasas for t in tipados),
+                    "Técnica incompleta o desconocida")
+            r={tasas[t] for t in tipados}
+            global_=tasas.get(meta.get("tecnica"))
+            base=45 if 45 in r else 60 if 60 in r else 30 if r else global_
+            _exige(fps==base and ("tecnica" not in meta or global_==base),"Reloj distinto de la técnica")
+    if "cierre" in meta:
+        c=meta["cierre"]
+        _exige(_indice(c["total_frames"]) and c["total_frames"]==n and _tiempo(c["fps"])==fps
+                and _indice(c["ultimo"]) and c["ultimo"]==n-1 and _tiempo(c["duracion_s"])==n/fps
+                and ceil(_tiempo(c["fin_s"])*fps)==n,"Cierre de otro montaje")
     margen=meta.get("margen",2)
     _exige(_indice(margen) and margen<=2,"Margen excesivo")
     voz=meta.get("con_voz",True)
     _exige(type(voz) is bool,"Falta indicar el uso de voz")
     return fps,n,margen,voz
+
+def primer_cierre_vg(ruta,candidatos,*,con_voz=True):
+    """Elige entre finales medidos en segundos. No estima habla ni acredita el MP4."""
+    fps=_tiempo(ruta["fps"])
+    _exige(fps>0 and type(con_voz) is bool,"Reloj de cierre")
+    def limite(k):
+        v=ruta.get(k)
+        if v is None: return None
+        q=_tiempo(v)
+        _exige(q>0,"Límite inválido")
+        return q
+    a,b=limite("minimo_s"),limite("maximo_s")
+    _exige(a is None or b is None or a<=b,"Intervalo invertido")
+    if a==b and a is not None:
+        _exige((a*fps).denominator==1,"Duración exacta fuera de la cuadrícula")
+    opciones=[]
+    for clave,c in _unicos(candidatos).items():
+        _literal(c.get("evidencia"))
+        # Un final que aún debe algo al guion no cuenta como cierre.
+        if c.get("falta") is not None:
+            _literal(c["falta"])
+            continue
+        partes={k:_tiempo(c.get(k)) for k in ("accion","resultado","pausa","efecto")}
+        _exige(min(partes.values())>=0 and min(partes["accion"],partes["resultado"])>0,
+                "Faltan acción o consecuencia")
+        if con_voz:
+            voz=_tiempo(c.get("voz"))
+            _exige(voz>0,"Falta la voz ensamblada")
+            partes["voz"]=voz+F(7,20)
+        else:
+            _exige(c.get("voz") is None,"Voz imprevista")
+        t=max(partes.values())
+        n=ceil(t*fps)
+        if (a is None or t>=a) and (b is None or n/fps<=b):
+            opciones.append((t,clave,n))
+    _exige(opciones,"PENDIENTE: ajustar la explicación y volver a medir sin recorte ni relleno")
+    t,clave,n=min(opciones)
+    return dict(id=clave,fin_s=str(t),fps=str(fps),total_frames=n,ultimo=n-1,duracion_s=str(n/fps))
 
 def ventanas_vg(plan,palabras):
     """Vista calculada del plan. No escribe, redondea ni realinea el audio."""
@@ -241,6 +339,7 @@ def fuentes_rig_vg(nodos,salida,intervalo,actores,permisos=()):
                    r["inicio"]<=a<b<=r["fin"],k+": original fuera de permiso")
             for campo in ("cita","licencia","region"):
                 _literal(r.get(campo))
+            plan_medios_vg(dict(mezcla_explicita=True,orden_mezcla=r["cita"]))
             _exige(r["region"]==n.get("region"),k+": otra region")
         for d in deps: visitar(d)
         vistos.add(k)

@@ -28,7 +28,7 @@ class Lectura(unittest.TestCase):
         sitios = [VISTA.index(p) for p in partes]
         self.assertEqual(sorted(sitios), sitios)
         sha = hashlib.sha256(MD).hexdigest()
-        self.assertTrue(VISTA.endswith(f"<!-- VG_LECTURA 1.0.1 ORIGINAL {sha} ACTIVOS 65 -->\n"))
+        self.assertTrue(VISTA.endswith(f"<!-- VG_LECTURA 1.0.2 ORIGINAL {sha} ACTIVOS 65 -->\n"))
 
     def test_el_texto_conserva_todo_el_contenido_operativo(self):
         pos = 0
