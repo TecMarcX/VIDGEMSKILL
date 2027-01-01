@@ -45,7 +45,7 @@ class RelojRig(unittest.TestCase):
                 m = {"x":t}
                 self.assertEqual(barrido(fps,t,f)[0]["x"][2], f)
                 self.assertEqual(verifica_timing_inmediato({"x":{}},m,m,{"x":f},fps,120)[0]["x"]["ideal"],f)
-                for malo in (f-1,f+2):
+                for malo in (f-1,f+1,f+2):
                     with self.subTest(fps=fps, t=t, f=malo):
                         with self.assertRaises(ValueError):
                             barrido(fps,t,malo)
@@ -58,7 +58,7 @@ class RelojRig(unittest.TestCase):
                  enfasis={"h":["palabra","presión","1.205"]})
         g = dict(id="B",inicio=0,fin=120,tecnica="2.5D",sujeto="prensa",accion="aprieta",
                  resultado="goma comprimida",segundo="1.205")
-        for f in (72,73,75):
+        for f in (72,73,74,75):
             v = dict(p,incidencias=[],enfasis={"h":["palabra","presión",64,f,89,90]})
             observado = dict(g,hito=f,prueba=[59,f,91])
             if f == 73:

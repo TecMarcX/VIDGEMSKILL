@@ -1,4 +1,28 @@
-# Pruebas de VIDGEMSKILL y VIDGEM PRO 1.1.0
+# Pruebas de VIDGEMSKILL 1.1.2
+
+## Timing de la voz y el primer gesto
+
+El [cuadro de obligaciones](VIDGEMSKILL.md#cuadro-de-obligaciones-y-timing) exige el primer cuadro disponible desde el sonido, compatible con el maestro. En el control anterior `verifica_timing_final_pts` aceptaba una espera de un cuadro si seguía dentro de dos intervalos. El cierre de montaje ya era más estricto en ese caso. Ahora ambos rechazan la espera. También bloquean una mezcla adelantada que haya cruzado un cuadro antes del maestro.
+
+Se volvieron a decodificar dos MP4 locales de calibración. Se cotejaron los 396 PTS, los fotogramas YUV420p y las pistas PCM con las huellas de los ensayos originales. Se midieron las ventanas de voz en el maestro y la mezcla a 48 kHz. Para la prensa se observaron las mordazas y la banda de goma. Para la lupa se siguió el aro y se inspeccionó la entrada del centro de la pupila. La tabla usa índices desde cero. Un retraso de un cuadro equivale aquí a perder una presentación completa después de la primera disponible.
+
+| Clip | Hito | Cuadro exigido | Cuadro observado | Resultado de timing |
+| --- | --- | ---: | ---: | --- |
+| Prensa · 60 fps | Cierra | 8 | 8 | Coincide |
+| Prensa · 60 fps | Aprieta | 57 | 57 | Coincide |
+| Prensa · 60 fps | Suelta | 117 | 118 | Un cuadro tarde |
+| Vera · 45 fps | Sube | 23 | 23 | Coincide |
+| Vera · 45 fps | Mira | 66 | 67 | Un cuadro tarde |
+| Vera · 45 fps | Baja | 130 | 131 | Un cuadro tarde |
+
+Los clips se conservaron sin cambios. Estas seis observaciones verifican la regla y se reproducen como datos en `tests/test_timing_112.py`. El resto de las comprobaciones incluye señales mudas, audio editado, PTS cuantizados, números de muestra, lectura visible, apoyo tipográfico y el primer y último cuadro. El ensayo de JavaScript comprueba el giro y el inicio de la devolución al soltar. La ejecución en Gemini y la revisión de una producción nueva quedan fuera de esta comprobación.
+
+## Distribución de la guía 1.1.2
+
+El original ocupa 7.497.443 bytes y la vista de lectura 1.525.623 bytes. Hay 204 tablas, 147 bloques de código y 890 enlaces internos. Se conservan los 67 registros de recursos sin cambiar sus bytes. Los instaladores conservan la guía de fábrica 1.1.0. Se comprueban por separado su huella y la correspondencia entre la guía 1.1.2, su lectura, índice y paquete.
+
+## Historial de VIDGEMSKILL y VIDGEM PRO 1.1.0
+
 
 Se ejecutaron **111 pruebas de Python**, los ensayos de dibujo en Node y las pruebas de interfaz en Chromium. La lectura de Helium y Neon es una simulación mediante casos de entrada. No se enviaron guiones a Gemini. Los tiempos de locución de los ejemplos se sustituyen por los del audio de cada producción.
 

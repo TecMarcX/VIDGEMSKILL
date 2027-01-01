@@ -53,7 +53,7 @@ class Vinetas(unittest.TestCase):
             self.mov["progresos"].append((f,r))
             identidad=(sujeto,recibe,verbo,"accion_local")
             self.mov["plan_local"][r]=(f,f+30,*identidad)
-            self.mov["rastros"][r]=(*identidad,{j:j-f for j in range(f,f+30)},0)
+            self.mov["rastros"][r]=(*identidad,{j:j-f+1 for j in range(max(0,f-1),f+30)},0)
             self.mov["hitos_dva"].append((h,f,*identidad,r))
 
     def verificar(self):
@@ -82,6 +82,23 @@ class Vinetas(unittest.TestCase):
     def test_toma_muerta_disfrazada_de_movimiento(self):
         self.mov["rastros"]["r2"][-2].update({j:5 for j in range(60,90)})
         with self.assertRaisesRegex(ValueError,"movimiento sin resolver"):
+            self.verificar()
+
+    def test_el_siguiente_cuadro_no_prueba_el_gesto(self):
+        serie=self.mov["rastros"]["r1"][-2]
+        self.assertEqual(serie[29],0)
+        self.assertEqual(serie[30],1)
+        serie[30]=serie[29]
+        with self.assertRaisesRegex(ValueError,"avance sin cambio local"):
+            self.verificar()
+        del serie[29]
+        with self.assertRaisesRegex(ValueError,"PENDIENTE"):
+            self.verificar()
+
+    def test_cruza_la_lectura_del_verbo_con_dva(self):
+        self.mov["progresos"].append((31,"r1"))
+        self.mov["hitos_dva"][1]=("h1",31,*self.mov["rastros"]["r1"][:4],"r1")
+        with self.assertRaisesRegex(ValueError,"DVA distinto"):
             self.verificar()
 
     def test_efecto_sin_grafico(self):

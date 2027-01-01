@@ -1,9 +1,14 @@
 // Los tiempos de esta función son enteros con la misma unidad y el mismo origen.
 // Por ejemplo, ticks a 720000 Hz representan 30/45/60 fps y 48000 muestras/s.
-export function hitoVG(pts, maestro, oido, desde=0, hasta=pts.length) {
+export function hitoVG(pts, maestro, oido, desde=0, hasta=pts.length, pasoTicks=null) {
   if (![maestro,oido,desde,hasta].every(Number.isSafeInteger) ||
       desde<0 || desde>=hasta || hasta>pts.length) throw Error('Intervalo del hito')
-  const instante=Math.max(maestro,oido)
+  // En CFR exacto se puede deducir el paso. Si los PTS están cuantizados, pasa el nominal.
+  const paso=pasoTicks ?? (pts.length>1 ? pts[1]-pts[0] : null)
+  if (paso!==null && (!Number.isSafeInteger(paso) || paso<=0 ||
+      Math.abs(maestro-oido)>paso)) throw Error('Realinear la mezcla con el maestro')
+  if (paso===null && maestro!==oido) throw Error('Falta el intervalo en ticks')
+  const instante=oido
   let i=0, j=pts.length
   while(i<j) {
     const m=Math.floor((i+j)/2)
@@ -12,6 +17,9 @@ export function hitoVG(pts, maestro, oido, desde=0, hasta=pts.length) {
     else j=m
   }
   if(i<desde || i>=hasta) throw Error('Reencuadrar el hito')
+  if (pts[i]<maestro) throw Error('La voz cruzó un cuadro antes del maestro')
+  if (paso!==null && pts[i]-Math.min(maestro,oido)>2*paso)
+    throw Error('Presentación fuera del margen')
   return i
 }
 
@@ -31,7 +39,8 @@ export function empujeVG(f,{pre,T,apertura,soltar,fin,recorrido,umbral,peso=1}) 
   const acercar=faseVG(f,pre,T)
   const abrir=faseVG(f,T,apertura)
   const cerrar=faseVG(f,soltar,fin)
-  const avance=f<T ? 0 : (umbral+(recorrido-umbral)*abrir)*(1-cerrar)
+  const avance=f<T ? 0 : f<soltar ? umbral+(recorrido-umbral)*abrir
+                                  : (recorrido-umbral)*(1-cerrar)
   const carga=acercar*(1-cerrar)
   const holgura=1-abrir
   return {avance,carga,esfuerzo:carga*(1+holgura)*peso,contacto:f>=T&&f<soltar}

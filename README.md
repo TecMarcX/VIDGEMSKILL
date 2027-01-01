@@ -1,19 +1,19 @@
-# VIDGEMSKILL 1.1.0 y VIDGEM PRO
+# VIDGEMSKILL 1.1.2 y VIDGEM PRO
 
 **De una frase a una escena que se entiende al verla.** Creé VIDGEMSKILL para dirigir videos verticales con un asistente que pueda ejecutar código y renderizar. La comparto para que cualquiera pueda usarla, adaptarla y aprender de ella. Si prefieres preparar el encargo desde una app, VIDGEM PRO organiza los perfiles, los prompts, las escenas y el historial.
 
-[Descargar la guía y las aplicaciones](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v1.1.1) · [Guía de Windows](WINDOWS.md) · [Modelos y sonidos](assets/README.md) · [Cambios y pruebas](CAMBIOS.md)
+[Versiones y aplicaciones](https://github.com/TecMarcX/VIDGEMSKILL/releases) · [Guía de Windows](WINDOWS.md) · [Modelos y sonidos](assets/README.md) · [Cambios y pruebas](CAMBIOS.md)
 
 | Elige tu punto de partida | Qué contiene |
 | --- | --- |
-| [**VIDGEMSKILL.md**](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.1/VIDGEMSKILL.md) | El archivo completo de **7.487.207 bytes**. Incluye instrucciones, código, ejemplos y 67 recursos que pueden extraerse sin conexión. |
+| [**VIDGEMSKILL.md**](VIDGEMSKILL.md) | El archivo completo de **7.497.443 bytes**. Incluye instrucciones, código, ejemplos y 67 recursos que pueden extraerse sin conexión. |
 | [**Android 1.1.1**](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.1/VIDGEM-PRO-1.1.1.apk) | APK firmado para Android 10 o posterior. Guarda el MD y la lectura juntos en `Descargas/VIDGEMSKILL`. |
 | [**Windows 1.1.0 x64**](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.1/VIDGEM-PRO-1.1.0-Windows-x64.exe) | Aplicación portátil en Rust para Windows 10 y 11. Arrastra el archivo al chat de tu perfil. |
-| [**Paquete de recursos**](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.1/VIDGEMSKILL-v1.1.0-Activos.zip) | El mismo MD, la vista de lectura, los modelos, las texturas, los efectos de sonido, las fuentes del taller y las utilidades. |
+| [**Paquete de recursos**](assets/VIDGEMSKILL-v1.1.2-Activos.zip) | El mismo MD, la vista de lectura, los modelos, las texturas, los efectos de sonido, las fuentes del taller y las utilidades. |
 
 Los cuatro archivos son gratuitos. La skill se puede usar sin instalar las aplicaciones. Gemini y los demás servicios externos tienen sus propias condiciones, límites y posibles costes.
 
-**Si falla «Actualizar MD» en Android 1.1.0, instala la 1.1.1 encima de la anterior.** Abre la app y vuelve a tocar **Actualizar MD**. Android 1.1.1 y Windows 1.1.0 incluyen la misma guía 1.1.0 y admiten hasta **10.000.000 de bytes**. Si usas la beta 1.0.0, actualiza la aplicación primero porque su lector admite hasta 5 MB.
+**Si falla «Actualizar MD» en Android 1.1.0, instala la 1.1.1 encima de la anterior.** Abre la app y vuelve a tocar **Actualizar MD**. Android 1.1.1 y Windows 1.1.0 incluyen de fábrica la guía 1.1.0. La guía 1.1.2 se distribuye por separado. Ambos lectores admiten hasta **10.000.000 de bytes**. Si usas la beta 1.0.0, actualiza la aplicación primero porque su lector admite hasta 5 MB.
 
 ## Cómo funciona la dirección de animación
 
@@ -25,7 +25,7 @@ Una idea nueva recibe una **viñeta animada en 2.5D**. En «un agente que puede 
 
 | Decisión | Qué cambia |
 | --- | --- |
-| **Timing obligatorio** | En la exportación, la primera lectura cae en el primer cuadro compatible con la señal prevista y la que realmente se oye. Se revisan el inicio, los enlaces, la deriva y el desenlace completo. |
+| **Timing obligatorio** | El [cuadro de obligaciones](VIDGEMSKILL.md#cuadro-de-obligaciones-y-timing) dirige cada gesto desde la palabra que se oye. A 60 fps, si «gira» empieza a 1,205 s con la mezcla alineada, el 72 permanece quieto y el 73 ya gira. Arrancar en el 74 falla. |
 | **Nivel alto por defecto** | Se encadenan sujeto, mecanismo y reacción. Puedes pedir bajo, medio, alto o máximo. El nivel cambia la riqueza de las acciones y los encuadres y conserva el reloj de la voz. |
 | **40 viñetas y 32 moods** | Elige la acción, el cambio que provoca y el gesto que encaja con la voz. Combina tonos como curiosidad y alivio sin acelerar la locución. |
 | **Control de zonas muertas** | El montaje contrasta lo dicho con lo que se ve. Detecta una idea omitida, una acción que se estanca o un hueco de un cuadro y pide rehacer el tramo. |

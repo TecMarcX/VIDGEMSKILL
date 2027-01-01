@@ -251,13 +251,16 @@ class LecturasSimuladas(unittest.TestCase):
 
 class Evidencia(unittest.TestCase):
     def test_lupa_primera_lectura_en_vez_de_cruce_geometrico(self):
-        def verifica(maestro, oido, f):
+        def verifica(maestro, oido, f, **opciones):
             return verifica_timing_inmediato({"mira": {}}, {"mira": maestro},
-                                             {"mira": oido}, {"mira": f}, 45, 216)
+                                             {"mira": oido}, {"mira": f}, 45, 216, **opciones)
         # Mismas unidades que las anclas medidas en la prueba local de Vera.
         m, a = F(14063, 9600), F(70123, 48000)
         self.assertEqual(primer_cuadro_permitido(m, a, 45), 66)
-        self.assertEqual(verifica(m, a, 67)[1], ["mira"])
+        self.assertEqual(verifica(m, a, 66)[1], [])
+        self.assertEqual(verifica(m, a, 67, estricto=False)[1], ["mira"])
+        with self.assertRaisesRegex(ValueError, "retraso"):
+            verifica(m, a, 67)
         for x, y, f in [(F("64.58")/45, F("64.58")/45, 67), (m, a, 65), (m, a, 68)]:
             with self.assertRaises(ValueError):
                 verifica(x, y, f)

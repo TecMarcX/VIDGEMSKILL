@@ -7,7 +7,7 @@ import json
 import re
 import zlib
 
-VERSION_VG = "1.1.0"
+VERSION_VG = "1.1.2"
 CIERRE_VG = re.compile(rb"<!-- VG_FIN_SKILL ([0-9]+\.[0-9]+\.[0-9]+) SHA256 ([a-f0-9]{64}) -->\n\Z")
 NOMBRE_VG = rb"(?:[a-z][a-z0-9_-]*/)?[a-zA-Z0-9_-]+\.(?:glb|sculta|png|wav|json|py|mjs)"
 BLOQUE_VG = re.compile(rb"^(VG_GLTF_1|VG_DATA_1) (" + NOMBRE_VG +
@@ -21,7 +21,7 @@ def abrir_vg(ruta):
         raise ValueError("Tamaño del original fuera de intervalo")
     b = ruta.read_bytes()
     sello = CIERRE_VG.search(b)
-    if not sello or sello[1].decode() not in {VERSION_VG,"1.0.2","1.0.1","1.0.0"} or huella(b[:sello.start()]) != sello[2].decode():
+    if not sello or sello[1].decode() not in {VERSION_VG,"1.1.0","1.0.2","1.0.1","1.0.0"} or huella(b[:sello.start()]) != sello[2].decode():
         raise ValueError("Sello incompleto o contenido distinto. Recupera el MD original en UTF-8 con LF.")
     if not b.startswith(b"---\nname: vidgemskill\n") or b.count(b"<!-- VIDGEMSKILL " + sello[1] + b" -->") != 1:
         raise ValueError("Cabecera inválida")

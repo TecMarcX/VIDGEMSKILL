@@ -204,7 +204,10 @@ def primer_cierre_vg(ruta,candidatos,*,con_voz=True):
     return dict(id=clave,fin_s=str(t),fps=str(fps),total_frames=n,ultimo=n-1,duracion_s=str(n/fps))
 
 def ventanas_vg(plan,palabras):
-    """Vista calculada del plan. No escribe, redondea ni realinea el audio."""
+    """Plan de trabajo con cadencia nominal. El cierre utiliza los PTS medidos."""
+    return _ventanas_vg(plan,palabras,None)
+
+def _ventanas_vg(plan,palabras,reloj):
     fps,n,margen,voz=_reloj(plan)
     planos=_unicos(plan["planos"])
     hitos=_unicos(plan["sync_events"])
@@ -236,6 +239,8 @@ def ventanas_vg(plan,palabras):
             if "hablante" in t:
                 _exige(e.get("hablante")==t["hablante"], k+": otra voz")
             tipo=e.get("ancla","inicio")
+            if tipo!="inicio":
+                _literal(e.get("motivo_ancla"))
             if tipo in ("inicio","fin"):
                 _exige(m==_tiempo(t[tipo]),k+": instante verbal incorrecto")
             else:
@@ -244,16 +249,25 @@ def ventanas_vg(plan,palabras):
         else:
             _exige(not e.get("palabra_id") and not e.get("palabra"),k+": voz en tramo mudo")
             _literal(e.get("senal"))
-        f0=ceil(m*fps)
+        f0=ceil(m*fps) if reloj is None else bisect_left(reloj,m)
         fin=e["fin"]
         _exige(_indice(fin) and p["inicio"]<=f0<fin<=n,k+": corte, lectura o salida imposible")
         if fin>p["fin"]:
             _literal(e.get("continuidad"))
-        limite=min(fin-1,p["fin"]-1,floor(m*fps+margen))
+        ultimo_m=floor(m*fps+margen) if reloj is None else bisect_right(reloj,m+margen/fps)-1
+        limite=min(fin-1,p["fin"]-1,ultimo_m)
         _exige(f0<=limite,k+": el reloj no permite esa precisión")
+        if "entrada_enfasis" in e:
+            apoyo=e["entrada_enfasis"]
+            _exige(voz and e.get("tipo")=="texto" and isinstance(apoyo,dict),
+                    k+": el apoyo excepcional solo acompaña a una palabra con voz")
+            _literal(apoyo.get("apoyo"))
+            _literal(apoyo.get("motivo"))
         prep=e.get("preparacion")
         if prep is not None:
-            _exige(_indice(prep) and 0<=prep<f0 and f0-prep<=fps/2,k+": entrada demasiado larga")
+            _exige(_indice(prep) and prep<f0,k+": preparación fuera de plano")
+            lapso=(f0-prep)/fps if reloj is None else reloj[f0]-reloj[prep]
+            _exige(lapso<=F(1,2),k+": entrada demasiado larga")
             _literal(e.get("apoyo_previo"))
         filas.append(dict(id=k,plano=p["id"],ideal=f0,ultimo=limite,fin=fin,clave=e["clave"],
                           frase=e["frase_id"],segundo=str(m),prueba_visible=e["prueba_visible"]))
@@ -274,31 +288,43 @@ def auditar_vg(plan,palabras,pts,observado,origen=0,error_pts=0):
     tabla=_unicos(observado)
     previstos=_unicos(plan["sync_events"])
     _exige(tabla.keys()==previstos.keys(),"Cobertura distinta de los hitos")
-    filas=ventanas_vg(plan,palabras)
+    filas=_ventanas_vg(plan,palabras,reloj)
     salida=[]
     for fila in filas:
         k=fila["id"]
         e,v=previstos[k],tabla[k]
         m=_tiempo(fila["segundo"])
         if voz:
+            _exige(v.get("audio_pts") is not None,k+": PENDIENTE, falta medir la voz")
             a=_tiempo(v["audio_pts"])-base
             _literal(v.get("evidencia_audio"))
             _exige(v.get("palabra_id")==e["palabra_id"],k+": otra aparición oída")
         else:
             _exige(v.get("audio_pts") is None,k+": no corresponde una ancla de voz")
             a=m
+        _exige(v.get("primera_lectura") is not None,k+": PENDIENTE, falta medir la primera lectura")
         j=v["primera_lectura"]
         _exige(_indice(j) and fila["ideal"]<=j<=fila["ultimo"],k+": ventana de lectura")
         _literal(v.get("evidencia_visual"))
         _exige(v.get("clave")==e["clave"],k+": estado observado distinto")
         _exige(v.get("anterior_limpio") is True,k+": adelanto visible o sin revisar")
         _exige(0<=a<n/fps and abs(a-m)<=margen/fps,k+": deriva de la mezcla")
+        primero=bisect_left(reloj,a)
         ini=bisect_left(reloj,max(m,a))
         fin=bisect_right(reloj,min(m,a)+margen/fps)-1
         _exige(ini<=j<=fin,k+": imagen fuera de ambas anclas")
         if "preparacion" in e:
-            _exige(v.get("preparacion_neutra") is True and reloj[j]-reloj[e["preparacion"]]<=F(1,2),
+            _exige(v.get("preparacion_neutra") is True and 0<reloj[j]-reloj[e["preparacion"]]<=F(1,2),
                     k+": preparación reveladora o larga")
+        _exige(("entrada_enfasis" in e)==("entrada_enfasis" in v),k+": apoyo no previsto o sin observar")
+        if "entrada_enfasis" in e:
+            apoyo=v["entrada_enfasis"]
+            _exige(isinstance(apoyo,dict) and apoyo.get("neutra") is True and
+                    apoyo.get("apoyo")==e["entrada_enfasis"]["apoyo"],k+": apoyo distinto o revelador")
+            p,antes=apoyo.get("inicio"),apoyo.get("primera_vista")
+            _exige(_indice(antes) and _indice(p) and antes<p<j and reloj[p]<min(m,a)
+                    and max(m,a)-reloj[p]<=margen/fps and reloj[j]-reloj[p]<=F(1,2),
+                    k+": apoyo nuevo o fuera de margen")
         if "sfx" in e:
             s=v.get("efecto")
             _exige(isinstance(s,dict) and s.get("objetivo")==e["sfx"]["objetivo"], k+": objeto sonoro incorrecto")
@@ -318,7 +344,8 @@ def auditar_vg(plan,palabras,pts,observado,origen=0,error_pts=0):
         else:
             _exige(not v.get("efecto"),k+": efecto sin causa")
         salida.append(dict(id=k,cuadro=j,ideal=ini,desvio_M=str(reloj[j]-m),
-                           desvio_A=str(reloj[j]-a) if voz else None,revisar=j!=ini))
+                           desvio_A=str(reloj[j]-a) if voz else None,primero_senal=primero,
+                           revisar=j!=ini or primero!=ini or abs(a-m)>1/fps))
     return salida
 
 def colocar_foley_vg(marca,fps,primera_accion,impacto,fin):
@@ -427,10 +454,10 @@ def cierre_de_timing_vg(plan,palabras,pts,observado,*,origen=0,error_pts=0):
         v=tabla[k]
         e=prev[k]
         f=r["cuadro"]
-        _exige(not r["revisar"] and f==r["ideal"],k+": reconstruir en el primer PTS compartido")
         if voz:
-            _exige(abs(_tiempo(v["audio_pts"])-_tiempo(origen)-_tiempo(e["segundo_maestro"]))<=1/fps,
-                    k+": realinear la mezcla con el maestro")
+            _exige(abs(_tiempo(v["audio_pts"])-_tiempo(origen)-_tiempo(e["segundo_maestro"]))<=1/fps
+                    and r["primero_senal"]==r["ideal"],k+": realinear la mezcla con el maestro")
+        _exige(not r["revisar"] and f==r["ideal"],k+": reconstruir en el primer PTS compartido")
         if "predecesor" in e:
             anterior=e["predecesor"]
             _exige(anterior in por_id and por_id[anterior]["cuadro"]<f,k+": consecuencia antes de su causa")
@@ -609,6 +636,9 @@ def revisar_vinetas_vg(plan,palabras,pts,observado,unidades,evidencias,mov,*,ver
         cambios.add((f,r))
     _exige(len(cambios)==len(avances),"Doble conteo de un avance")
     duenos={}
+    hitos_dva=list(mov.get("hitos_dva",()))
+    lectura_dva={h:(f,r) for h,f,_,_,_,_,r in hitos_dva}
+    _exige(len(lectura_dva)==len(hitos_dva),"Hito DVA duplicado")
     for k,u in partes.items():
         v=visto[k]
         _literal(u.get("idea"))
@@ -647,6 +677,7 @@ def revisar_vinetas_vg(plan,palabras,pts,observado,unidades,evidencias,mov,*,ver
             _exige(h not in asignados,k+": hito duplicado")
             asignados.add(h)
             f,r=v["aparece"][h]
+            _exige(h not in lectura_dva or lectura_dva[h]==(f,r),k+": rastro DVA distinto o a destiempo")
             _exige(_indice(f) and f==tiempos[h] and (f,r) in cambios and duenos.get(r)==k,
                    k+": acción local ausente o a destiempo")
             if voz: _exige(eventos[h]["palabra_id"] in ids,k+": palabra de otra viñeta")
@@ -670,7 +701,7 @@ def revisar_vinetas_vg(plan,palabras,pts,observado,unidades,evidencias,mov,*,ver
         _exige(any(i<=a<b<=j for i,j in visto[duenos[r]]["presencia"]),
                r+": movimiento contabilizado fuera de pantalla")
     res=verificar_mov(fps,n,actividad,avances,pausas,rastros=rastros,
-                      hitos_dva=mov.get("hitos_dva",()),plan_local=controles)
+                      hitos_dva=hitos_dva,plan_local=controles)
     _exige(res["estado"]=="PASS","Actividad insuficiente o sin prueba "+str(res.get("fallos",[])))
     return dict(unidades=len(partes),hitos=len(asignados),palabras=len(atribuidas),
                 representaciones_distintas=len(formas),avances=len(cambios),cuadros=n)

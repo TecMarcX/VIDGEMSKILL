@@ -1,6 +1,10 @@
-# Para la siguiente IA · VIDGEMSKILL 1.1.0
+# Para la siguiente IA · VIDGEMSKILL 1.1.2
 
-Trabaja desde la última versión de `main` de TecMarcX/VIDGEMSKILL. Compara las huellas de la guía, el ZIP, el APK y el EXE con el lanzamiento correspondiente. La 1.1.0 trae una copia idéntica del MD en ambos instaladores. El código de las aplicaciones y los materiales de firma son privados. No publiques claves. Revisa [las pruebas](QA-RIGS.md).
+Trabaja desde la última versión de `main` de TecMarcX/VIDGEMSKILL. Compara las huellas de la guía, el ZIP, el APK y el EXE con el lanzamiento correspondiente. La guía 1.1.2 es independiente de los instaladores. Android 1.1.1 y Windows 1.1.0 conservan el MD de fábrica 1.1.0. Revisa la guía actual junto con su lectura e índice de la misma versión. El código de las aplicaciones y los materiales de firma son privados. No publiques claves. Revisa [las pruebas](QA-RIGS.md).
+
+## Prueba de timing
+
+Ejecuta `python3 -B tests/test_timing_112.py` y `node tests/actuar.mjs` en el repositorio. Verifica el primer cuadro al oír la señal, la identidad del gesto y la diferencia respecto del cuadro anterior. Si la voz ha cruzado una presentación antes del maestro, realinea la mezcla. Comprueba el corte en los PTS del MP4. Un aviso de retraso bloquea la aprobación aunque quede dentro del margen numérico. Las pruebas con datos de calibración no acreditan videos de terceros.
 
 ## Cómo repetir la revisión
 

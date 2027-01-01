@@ -29,7 +29,8 @@ class Android(unittest.TestCase):
             self.assertEqual(json.loads(z.read("assets/AUTORIA.json"))["certificadoPublicoSHA256"], FIRMA)
             guia = z.read("assets/VIDGEMSKILL.md")
             self.assertTrue(5_000_000 < len(guia) <= 10_000_000)
-            self.assertEqual(guia, (ROOT / "VIDGEMSKILL.md").read_bytes())
+            # La actualización del MD es independiente del APK firmado.
+            self.assertEqual(hashlib.sha256(guia).hexdigest(), "afd2b90c49fba3898fefb200ad3cb196dfb5b1d64582cb7d42a7fb93cb882d3f")
             self.assertIn(b"<!-- VIDGEMSKILL 1.1.0 -->", guia)
             self.assertFalse(any(n.lower().endswith((".p12", ".jks", ".pem", ".keystore")) for n in z.namelist()))
             dex = b"".join(z.read(f) for f in z.namelist() if re.fullmatch(r"classes\d*\.dex", f))
@@ -43,12 +44,29 @@ class Android(unittest.TestCase):
     def test_guia_y_lectura_forman_un_par(self):
         with zipfile.ZipFile(APK) as z:
             guia = z.read("assets/VIDGEMSKILL.md")
-            lectura = (ROOT / "assets" / "LECTURA.txt").read_bytes()
+            # Conserva el control de la pareja de fábrica con el lector compatible.
+            import sys
+            from tempfile import TemporaryDirectory
+            sys.path.insert(0, str(ROOT / "assets"))
+            from abrir import abrir_vg
+            with TemporaryDirectory() as tmp:
+                fabrica = Path(tmp) / "VIDGEMSKILL.md"
+                fabrica.write_bytes(guia)
+                lectura, activos, _ = abrir_vg(fabrica)
             huella = hashlib.sha256(guia).hexdigest().encode("ascii")
             self.assertTrue(lectura.endswith(b"<!-- VG_LECTURA 1.1.0 ORIGINAL " + huella + b" ACTIVOS 67 -->\n"))
             self.assertEqual(sum(linea.startswith(b"VG_EXTERNO ") for linea in lectura.splitlines()), 67)
             self.assertEqual(hashlib.sha256(lectura).hexdigest(),
                              "01fa2aa54f65879b22826def4c407b340f4b1ed471dfeca2aa66edbdb65d6e3e")
+
+        nueva = ROOT / "VIDGEMSKILL.md"
+        lectura, recursos, indice = abrir_vg(nueva)
+        self.assertEqual(recursos, activos)
+        self.assertEqual(lectura, (ROOT / "assets" / "LECTURA.txt").read_bytes())
+        self.assertEqual(indice, json.loads((ROOT / "assets" / "indice.json").read_bytes()))
+        sello = b"<!-- VG_LECTURA 1.1.2 ORIGINAL " + hashlib.sha256(nueva.read_bytes()).hexdigest().encode()
+        self.assertTrue(lectura.endswith(sello + b" ACTIVOS 67 -->\n"))
+        self.assertNotEqual(nueva.read_bytes(), guia)
 
     @unittest.skipUnless(shutil.which("aapt"), "Requiere aapt del SDK de Android")
     def test_version_y_permisos(self):

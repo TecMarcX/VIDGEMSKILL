@@ -9,6 +9,14 @@ for(const fps of [30,45,60]){
   assert.equal(T,Math.ceil(1.210*fps))
   assert.throws(()=>hitoVG(pts,57840*15,58080*15,0,T))
   assert.equal(hitoVG(pts,0,0),0)
+  const tick=pts[1]
+  assert.throws(()=>hitoVG(pts,tick+1,tick-1),/antes del maestro/)
+  assert.throws(()=>hitoVG(pts,tick,2*tick+1),/Realinear/)
+  assert.equal(hitoVG(pts,tick-1,tick+1),2)
+  assert.equal(hitoVG(pts,tick,tick),1)
+  assert.equal(hitoVG(pts,tick+1,tick+1),2)
+  assert.throws(()=>hitoVG(pts,tick,tick,2),/Reencuadrar/)
+  assert.equal(hitoVG([0,12006,23997],12001,12002,0,3,12000),1)
   assert.equal(hitoVG(pts,pts.at(-1),pts.at(-1)),pts.length-1)
   const paso={pre:fps,T,apertura:T+Math.round(.4*fps),soltar:fps*2,fin:Math.round(2.8*fps),
               umbral:8,recorrido:76,peso:1.2}
@@ -25,6 +33,9 @@ for(const fps of [30,45,60]){
     return {etapa,pieza,cola,ruedas,motor}
   }
   const muestras=pts.map((_,f)=>muestra(f))
+  assert.equal(muestras[paso.soltar-1].etapa.avance,paso.recorrido)
+  assert.equal(muestras[paso.soltar].etapa.avance,paso.recorrido-paso.umbral)
+  assert.ok(muestras[paso.soltar+1].etapa.avance<muestras[paso.soltar].etapa.avance)
   for(const [f,{etapa,pieza,cola,ruedas,motor}] of muestras.entries()){
     assert.equal(etapa.avance===0,f<T || f>=paso.fin)
     if(f===T)assert.equal(etapa.avance,paso.umbral)

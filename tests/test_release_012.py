@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GUIA = ROOT / "VIDGEMSKILL.md"
 EXE = ROOT / "VIDGEM-PRO-1.1.0-Windows-x64.exe"
 DATOS = ROOT / "assets"
-ZIP = DATOS / "VIDGEMSKILL-v1.1.0-Activos.zip"
+ZIP = DATOS / "VIDGEMSKILL-v1.1.2-Activos.zip"
 FIRMA = "0e3cb0ed109d9e446e0a238de16d454b6509d6115fb7e38f3b2e728df4da9d8f"
 
 def sha(b):
@@ -31,8 +31,8 @@ class Publicacion(unittest.TestCase):
         self.assertTrue(5_000_000 < len(b) <= 10_000_000)
         self.assertFalse(b"\r" in b)
         self.assertTrue(b.startswith(b"---\nname: vidgemskill\n"))
-        self.assertEqual(b.count(b"<!-- VIDGEMSKILL 1.1.0 -->"), 1)
-        cuerpo, sello = b.rsplit(b"<!-- VG_FIN_SKILL 1.1.0 SHA256 ", 1)
+        self.assertEqual(b.count(b"<!-- VIDGEMSKILL 1.1.2 -->"), 1)
+        cuerpo, sello = b.rsplit(b"<!-- VG_FIN_SKILL 1.1.2 SHA256 ", 1)
         self.assertEqual(sello, sha(cuerpo).encode() + b" -->\n")
         self.assertEqual(len(re.findall(b"^VG_(?:GLTF|DATA)_1 ", b, re.M)), 67)
         self.assertEqual(sha(b), json.loads((DATOS / "indice.json").read_bytes())["sha256"])
@@ -92,7 +92,7 @@ class Publicacion(unittest.TestCase):
         # La referencia exacta del EXE firmado es la misma guía de fábrica que trae el APK.
         with zipfile.ZipFile(ROOT / "VIDGEM-PRO-1.1.1.apk") as apk:
             original = apk.read("assets/VIDGEMSKILL.md")
-        self.assertEqual(original, GUIA.read_bytes())
+        self.assertEqual(sha(original), "afd2b90c49fba3898fefb200ad3cb196dfb5b1d64582cb7d42a7fb93cb882d3f")
         self.assertEqual(b.count(original), 1)
         self.assertIn(struct.pack("<I", 10_000_000), b)
         self.assertIn(struct.pack("<I", 10_000_000 - 1024), b)

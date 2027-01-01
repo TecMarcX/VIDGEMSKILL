@@ -2,11 +2,13 @@
 
 Estos son los mismos 67 recursos que contiene el [Markdown original](../VIDGEMSKILL.md). Elige los que necesite el guion. Puedes abrir los modelos en un visor glTF, escuchar los efectos o usar el código del taller sin tener las aplicaciones instaladas.
 
-[Descargar el ZIP completo](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.0/VIDGEMSKILL-v1.1.0-Activos.zip) · [Vista de lectura](LECTURA.txt) · [Índice de archivos](indice.json)
+[Versiones y paquetes](https://github.com/TecMarcX/VIDGEMSKILL/releases) · [Vista de lectura](LECTURA.txt) · [Índice de archivos](indice.json)
 
-## Animación por código en la guía 1.1.0
+## Animación por código en la guía 1.1.2
 
 Se conservaron los 65 recursos de la edición original con las mismas huellas tras extraerlos. Las vistas de este taller sirven para estudiar la construcción y revisar el modelado. La pista de video predeterminada se construye con piezas animadas. El [historial de 1.0.0](HISTORIAL-1.0.0.txt) conserva un comentario antiguo separado para evitar que se interprete como instrucciones actuales.
+
+El [cuadro de obligaciones y timing](../VIDGEMSKILL.md#cuadro-de-obligaciones-y-timing) abre la guía. `montaje.py` aplica el cierre estricto al MP4 y `actuar.mjs` ubica el primer cuadro con tiempos enteros. Usa `abrir.py` de esta versión para extraer la guía 1.1.2 o las versiones anteriores compatibles.
 
 ## Dirección, actuación y mapas
 

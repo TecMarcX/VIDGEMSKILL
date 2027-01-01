@@ -78,7 +78,7 @@ cartográficas están en assets/geo/FUENTES.md. Consulta LICENSE para el
 material de TecMarcX. Verifica el paquete con SHA256SUMS.txt.
 
 Los comandos de QA y mantenimiento se ejecutan desde el repositorio.
-https://github.com/TecMarcX/VIDGEMSKILL/tree/v{VERSION_VG}
+https://github.com/TecMarcX/VIDGEMSKILL
 """.encode()
     paquete["SHA256SUMS.txt"] = sumas(paquete.items())
     escribir_zip(ROOT/ZIP, paquete)

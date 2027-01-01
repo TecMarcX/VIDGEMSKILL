@@ -1,6 +1,13 @@
 # Cambios de VIDGEMSKILL y VIDGEM PRO
 
-[Descargar la versión actual](https://github.com/TecMarcX/VIDGEMSKILL/releases/tag/v1.1.1) · [Empezar con la guía](README.md) · [Pruebas](QA-RIGS.md)
+[Guía actual](VIDGEMSKILL.md) · [Empezar con la guía](README.md) · [Pruebas](QA-RIGS.md)
+
+## VIDGEMSKILL 1.1.2 · Timing de voz y acción
+
+- El cuadro inicial separa sujeto, verbo, contacto y resultado. Cada cambio debe entenderse en el primer cuadro disponible desde la señal. Una curva aún inmóvil o tapada pierde ese cuadro.
+- Se unificaron los ejemplos, los controles de montaje y el pase D. La revisión se hace por aparición y con los tiempos reales del MP4. El margen de dos cuadros sirve para diagnosticar. Un cuadro tarde ya falla.
+- Se corrigieron la salida del reposo y la liberación de una pieza. El cruce MOV y DVA distingue un cambio presente de otro que solo aparece en el cuadro siguiente. La entrada excepcional de apoyo requiere justificación y observación.
+- Se conservan los 67 recursos, las técnicas, las cadencias y los instaladores de la versión anterior. El [informe de pruebas](QA-RIGS.md) detalla lo medido en dos clips de calibración.
 
 ## Android 1.1.1 · Guardado de la guía
 

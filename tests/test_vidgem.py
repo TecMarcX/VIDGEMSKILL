@@ -28,6 +28,7 @@ for title in ("Referencia m√≠nima para recorte", "Prueba de borde", "Comprobaci√
 class SkillLayout(unittest.TestCase):
     # Original source SHA-256: cafd1d31d516be1e1881a4c96701c38a455290afdc71dba69beb6384cb80b9ca.
     # 1.0.2 mantiene los 13 pilares y las 53 decisiones. Se revisaron solo los controles 1, 2, 24, 36 y 37.
+    # 1.1.2 actualiza el timing en el pilar 12 y en el control 37. Huella de los controles 1.1.0: 678346eab9f4287595d190da31ef7efeeeb4dee4a5e8664959d15c4b38a55416
     # Huella anterior de los 38 controles en 1.0.1: eaaa453e97ac3cfefdd40c3daa6e108b648c31101155fad05c425b7d39a7795e
     def check_section(self, lines, expected):
         self.assertEqual(hashlib.sha256("\n".join(lines).encode()).hexdigest(), expected)
@@ -41,9 +42,9 @@ class SkillLayout(unittest.TestCase):
     def test_pillars_and_controls(self):
         for count, start, end, digest in (
             (13, "Tu prioridad absoluta se sostiene", "## Cascada de renderizado",
-             "a9f487a812a75832a792c68d1c76549d5402db7dda52f9430fe304eeb792ac55"),
+             "ca5e6fdc283d56f69b441bb8c0fbba1197b59efd96afbc886882f1b3c55cc110"),
             (38, "Marca `FAIL` inmediato si falla cualquiera", "### Comprobaciones del control 33",
-             "678346eab9f4287595d190da31ef7efeeeb4dee4a5e8664959d15c4b38a55416"),
+             "ab13a38abd14771968809fd710ddc5689612a9c76f5181104a2fa79c1d657125"),
         ):
             with self.subTest(count=count):
                 section = SKILL.split(start, 1)[1].split(end, 1)[0]
@@ -65,7 +66,7 @@ class SkillLayout(unittest.TestCase):
         source = re.sub(r"<!--.*?-->", "", SKILL, flags=re.S)
         source = re.sub(r"^```[^\n]*\n.*?^```$", "", source, flags=re.M | re.S)
         tables = re.findall(r"(?:^\|[^\n]+\|\n)+", source, re.M)
-        self.assertEqual(len(tables), 203)
+        self.assertEqual(len(tables), 204)
         for block in tables:
             rows = block.splitlines()
             with self.subTest(header=rows[0]):

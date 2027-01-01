@@ -40,7 +40,7 @@ class Direccion(unittest.TestCase):
             for n in (9_999_999, 10_000_000, 10_000_001):
                 extra = n-len(original)
                 previo = cuerpo + b"\n"*extra
-                sello = b"<!-- VG_FIN_SKILL 1.1.0 SHA256 " + sha256(previo).hexdigest().encode() + b" -->\n"
+                sello = b"<!-- VG_FIN_SKILL 1.1.2 SHA256 " + sha256(previo).hexdigest().encode() + b" -->\n"
                 archivo.write_bytes(previo+sello)
                 self.assertEqual(archivo.stat().st_size, n)
                 if n <= 10_000_000:
