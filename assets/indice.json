@@ -1,477 +1,477 @@
 {
   "archivo": "VIDGEMSKILL.md",
-  "sha256": "f3440ad0450a7f2a216064b0852e6fc5a91f3fc510b6c14e85c84d03bbcca5c6",
-  "bytes": 7497443,
-  "sha256_lectura": "fe01543562d965727b2551bbb10d07afcec000fbe644fe7cecfeee5642cb7dc6",
+  "sha256": "24e257bec4dc1f660fb084cf68df226eee9d4584a04734a16fa2cca938cceb5d",
+  "bytes": 7497417,
+  "sha256_lectura": "872a80ff516633de4bcc3247283c71374ae0cb5cd3aad5775c4638b6575b306d",
   "activos": [
     {
       "nombre": "Bruno.glb",
       "bytes": 166032,
       "sha256": "59d5a731e2c97e855ce94ae3fc59e011c176a8ecf819607641e5c5624ad3235d",
-      "inicio": 1379260,
-      "fin": 1470507
+      "inicio": 1379234,
+      "fin": 1470481
     },
     {
       "nombre": "Chispa.glb",
       "bytes": 56868,
       "sha256": "b0cce8c0d1acfbccdbedcf618ba66f238394fe427fc6aa60d43ca583ff0dfb16",
-      "inicio": 1470521,
-      "fin": 1485941
+      "inicio": 1470495,
+      "fin": 1485915
     },
     {
       "nombre": "Farol.glb",
       "bytes": 14956,
       "sha256": "dcb0646ca9c0db854169d89a7f621f1f205beeb155e026530ac6de3e8500bd53",
-      "inicio": 1485955,
-      "fin": 1489402
+      "inicio": 1485929,
+      "fin": 1489376
     },
     {
       "nombre": "chancho.sculta",
       "bytes": 2417,
       "sha256": "9da38ce7d2a0ff6ff25f6f69ba0becf3df2dbf2c0ecbdfb8d1b4f1712d865673",
-      "inicio": 1627034,
-      "fin": 1628269
+      "inicio": 1627008,
+      "fin": 1628243
     },
     {
       "nombre": "farol.sculta",
       "bytes": 1014,
       "sha256": "bfa98c352e5294b3c95e69f46ca511bd1b2221ab86614a096e8405b64207b80a",
-      "inicio": 1628283,
-      "fin": 1628956
+      "inicio": 1628257,
+      "fin": 1628930
     },
     {
       "nombre": "foley/acercar.wav",
       "bytes": 31628,
       "sha256": "7a0bd2f0e151b8b8137e941e39c1ada342a85375bef26368cd983de66b085a32",
-      "inicio": 1628970,
-      "fin": 1664712
+      "inicio": 1628944,
+      "fin": 1664686
     },
     {
       "nombre": "foley/agua.wav",
       "bytes": 23468,
       "sha256": "c1febbafc95b7ca8ec43277b7a8f21aee7179966265e0d136ad62c51f052732a",
-      "inicio": 1664726,
-      "fin": 1687060
+      "inicio": 1664700,
+      "fin": 1687034
     },
     {
       "nombre": "foley/bisagra.wav",
       "bytes": 31724,
       "sha256": "72d0e5dfd61a96b18dabc173c7ebefa801740ce649796540a8feb161a974045b",
-      "inicio": 1687074,
-      "fin": 1725227
+      "inicio": 1687048,
+      "fin": 1725201
     },
     {
       "nombre": "foley/ceramica.wav",
       "bytes": 33260,
       "sha256": "7b3cd621f41a8a88416abb3d9ad746b79847e6b1c378af61451e5074f99b3ba2",
-      "inicio": 1725241,
-      "fin": 1758782
+      "inicio": 1725215,
+      "fin": 1758756
     },
     {
       "nombre": "foley/cristal.wav",
       "bytes": 60044,
       "sha256": "714c3e063ba664812cb4a47073b0d45c1961b8e36a7dfa3da2fe0e7953b92877",
-      "inicio": 1758796,
-      "fin": 1822461
+      "inicio": 1758770,
+      "fin": 1822435
     },
     {
       "nombre": "foley/deslizar.wav",
       "bytes": 28748,
       "sha256": "d62fafb1e2226f500dc6478e502f310912f248755ec59321edd41f2098d03ce6",
-      "inicio": 1822475,
-      "fin": 1856372
+      "inicio": 1822449,
+      "fin": 1856346
     },
     {
       "nombre": "foley/interruptor.wav",
       "bytes": 12620,
       "sha256": "86fe9b36c7900810630d7ad4e41879e3a804c7b2d91d3b65dd953e8ec5b0fe9a",
-      "inicio": 1856386,
-      "fin": 1869834
+      "inicio": 1856360,
+      "fin": 1869808
     },
     {
       "nombre": "foley/lapiz.wav",
       "bytes": 29900,
       "sha256": "91da9d4b746c3d9bc615a1014dbd143577cdc03cb76c6cf2a187605777c01279",
-      "inicio": 1869848,
-      "fin": 1905536
+      "inicio": 1869822,
+      "fin": 1905510
     },
     {
       "nombre": "foley/marcas.json",
       "bytes": 1729,
       "sha256": "4169460c22c8c1a46af24d1e434115d2c6b3f86d1e3fd3d75b1ae728e2e5f25d",
-      "inicio": 1905550,
-      "fin": 1906320
+      "inicio": 1905524,
+      "fin": 1906294
     },
     {
       "nombre": "foley/mesa.wav",
       "bytes": 21068,
       "sha256": "991406034e217ad6b1ce5f117c0d81dc91b4137a4dbf9b7978fbeddb25dedf3b",
-      "inicio": 1906334,
-      "fin": 1922839
+      "inicio": 1906308,
+      "fin": 1922813
     },
     {
       "nombre": "foley/papel.wav",
       "bytes": 40364,
       "sha256": "7eaeb8b964d9e55bd299ee7a65fe075ef43eb3927058fb478a94688a26be5d85",
-      "inicio": 1922853,
-      "fin": 1968796
+      "inicio": 1922827,
+      "fin": 1968770
     },
     {
       "nombre": "foley/paso-blando.wav",
       "bytes": 23948,
       "sha256": "4297673fb2a7bb69442574856d1d4fc1a9148353063f46ef56720cdf13fb6aab",
-      "inicio": 1968810,
-      "fin": 1994270
+      "inicio": 1968784,
+      "fin": 1994244
     },
     {
       "nombre": "foley/paso-duro.wav",
       "bytes": 22796,
       "sha256": "7ec04bbb24970fb40d16b0aec6da9d2eacdef93981c1af7af12327592d7a62b2",
-      "inicio": 1994284,
-      "fin": 2016242
+      "inicio": 1994258,
+      "fin": 2016216
     },
     {
       "nombre": "foley/rotulo.wav",
       "bytes": 10316,
       "sha256": "c16a28ba4ef739657f576fd17e29fe4675d732919ccefe452557d80c48f451df",
-      "inicio": 2016256,
-      "fin": 2027080
+      "inicio": 2016230,
+      "fin": 2027054
     },
     {
       "nombre": "foley/tela.wav",
       "bytes": 39116,
       "sha256": "309784f3f361a3a8796d8b6a9dbdb7976ec014dfa88c8441395ff74777cbe4a1",
-      "inicio": 2027094,
-      "fin": 2074080
+      "inicio": 2027068,
+      "fin": 2074054
     },
     {
       "nombre": "fuentes/foley.py",
       "bytes": 4977,
       "sha256": "9aa923b9e94eb890d112510ae6a85e0259e2906607951a080f90b260b07611f3",
-      "inicio": 2074094,
-      "fin": 2077227
+      "inicio": 2074068,
+      "fin": 2077201
     },
     {
       "nombre": "fuentes/malla.py",
       "bytes": 7959,
       "sha256": "5add2162b33b5fa6b7d6fec0d6cbf88e96e9df6e0e9319b369ad21c2c94ccbf5",
-      "inicio": 2077241,
-      "fin": 2081470
+      "inicio": 2077215,
+      "fin": 2081444
     },
     {
       "nombre": "fuentes/materiales.py",
       "bytes": 7105,
       "sha256": "6ba06bf0de9556054ed9d0036e01e46d009987059fa366aa7df283c7362e8bc5",
-      "inicio": 2081484,
-      "fin": 2085771
+      "inicio": 2081458,
+      "fin": 2085745
     },
     {
       "nombre": "fuentes/objetos.py",
       "bytes": 5372,
       "sha256": "4dbcbd514610590a3d265d0e1c4fc16f27250f26020e59559072e806297fb28a",
-      "inicio": 2085785,
-      "fin": 2088947
+      "inicio": 2085759,
+      "fin": 2088921
     },
     {
       "nombre": "fuentes/vera.py",
       "bytes": 9856,
       "sha256": "cf5a7873408e2678563207bb169e167366dc1dd6de9457912aa9ef1f8fcafde0",
-      "inicio": 2088961,
-      "fin": 2094263
+      "inicio": 2088935,
+      "fin": 2094237
     },
     {
       "nombre": "modelos/Cuaderno.glb",
       "bytes": 147156,
       "sha256": "3083ca897ec66db176ac239765566094603eef2a5cd52df8a36d9a848ea4ff68",
-      "inicio": 2094277,
-      "fin": 2107853
+      "inicio": 2094251,
+      "fin": 2107827
     },
     {
       "nombre": "modelos/Iris.glb",
       "bytes": 154592,
       "sha256": "b5d946d064545f38d01db911efc0af60e801697324e5474dfe31cd2f79cd3750",
-      "inicio": 2107867,
-      "fin": 2151284
+      "inicio": 2107841,
+      "fin": 2151258
     },
     {
       "nombre": "modelos/Vera.glb",
       "bytes": 452584,
       "sha256": "6f9e343e0c07efb9167e1bf57353fb5f9784a969474ce22c3c29f71e5420ba8c",
-      "inicio": 2151298,
-      "fin": 2359015
+      "inicio": 2151272,
+      "fin": 2358989
     },
     {
       "nombre": "pbr/acero-base.png",
       "bytes": 22374,
       "sha256": "f0be0005bed29beffbfe2a6a9e6ef8b33d3462f5d6e45a0142b51d69389520e6",
-      "inicio": 2359029,
-      "fin": 2389025
+      "inicio": 2359003,
+      "fin": 2388999
     },
     {
       "nombre": "pbr/acero-normal.png",
       "bytes": 23511,
       "sha256": "3c052d81900f55ee86bd16f688567e0afee2835f78b656c07517b01080577bc0",
-      "inicio": 2389039,
-      "fin": 2420555
+      "inicio": 2389013,
+      "fin": 2420529
     },
     {
       "nombre": "pbr/acero-orm.png",
       "bytes": 41638,
       "sha256": "99fce27863803df0fb5bc80a64f799436e76be5c32d615e9dbbb7cd7cc573825",
-      "inicio": 2420569,
-      "fin": 2476282
+      "inicio": 2420543,
+      "fin": 2476256
     },
     {
       "nombre": "pbr/atlas.json",
       "bytes": 2657,
       "sha256": "ef0e9e7ee295e0b11ae133c950690c2f8634511355d5b81d813c5704f077a606",
-      "inicio": 2476296,
-      "fin": 2477271
+      "inicio": 2476270,
+      "fin": 2477245
     },
     {
       "nombre": "pbr/corcho-base.png",
       "bytes": 64563,
       "sha256": "c5d880ce071e8a5efff24d84778ad1cfd68ccb28c1e7fb02628c162199ed454a",
-      "inicio": 2477285,
-      "fin": 2563611
+      "inicio": 2477259,
+      "fin": 2563585
     },
     {
       "nombre": "pbr/corcho-normal.png",
       "bytes": 98632,
       "sha256": "e813386b96b55baee04208b62cfc5882226ac3f53c3e77558da705adecc9b80e",
-      "inicio": 2563625,
-      "fin": 2695434
+      "inicio": 2563599,
+      "fin": 2695408
     },
     {
       "nombre": "pbr/corcho-orm.png",
       "bytes": 66943,
       "sha256": "ad92b6d0ca5267ab18c8697ed5829d3c630b4550c5bd3e51193dd3a92bb43a9c",
-      "inicio": 2695448,
-      "fin": 2784957
+      "inicio": 2695422,
+      "fin": 2784931
     },
     {
       "nombre": "pbr/cuero-base.png",
       "bytes": 58873,
       "sha256": "d2f8663919eb47d384cb922ff84b98b736f8a9c4f9b6b33041ec0b8516b3f997",
-      "inicio": 2784971,
-      "fin": 2863697
+      "inicio": 2784945,
+      "fin": 2863671
     },
     {
       "nombre": "pbr/cuero-normal.png",
       "bytes": 90826,
       "sha256": "e6837a944e00aecf37a18ba9fe2921c89048d6a41084325fe42a3cc9b7f7d209",
-      "inicio": 2863711,
-      "fin": 2985101
+      "inicio": 2863685,
+      "fin": 2985075
     },
     {
       "nombre": "pbr/cuero-orm.png",
       "bytes": 70373,
       "sha256": "a7219109d2c368254dee521284b462e7e025c809989121c3338d979b3ca3d8b1",
-      "inicio": 2985115,
-      "fin": 3079201
+      "inicio": 2985089,
+      "fin": 3079175
     },
     {
       "nombre": "pbr/fieltro-base.png",
       "bytes": 88641,
       "sha256": "f9419f94fe7288998f1a1133124d76766a212ee6ea0394f5b0104f36c0426181",
-      "inicio": 3079215,
-      "fin": 3197665
+      "inicio": 3079189,
+      "fin": 3197639
     },
     {
       "nombre": "pbr/fieltro-normal.png",
       "bytes": 130056,
       "sha256": "41c17975ddce5f605addb9b7955faa3122ffa7be34fef475df127e230b415968",
-      "inicio": 3197679,
-      "fin": 3371460
+      "inicio": 3197653,
+      "fin": 3371434
     },
     {
       "nombre": "pbr/fieltro-orm.png",
       "bytes": 87119,
       "sha256": "ebfb9f29299a60fd4786faa8f772a3e680b27f3f936d31c2e6a2f170894149ad",
-      "inicio": 3371474,
-      "fin": 3487912
+      "inicio": 3371448,
+      "fin": 3487886
     },
     {
       "nombre": "pbr/goma-base.png",
       "bytes": 47633,
       "sha256": "8656ac5d8bcdae04bb1f696f524acc5cba63d559d70cfb500aa9c5c00481258f",
-      "inicio": 3487926,
-      "fin": 3551647
+      "inicio": 3487900,
+      "fin": 3551621
     },
     {
       "nombre": "pbr/goma-normal.png",
       "bytes": 61963,
       "sha256": "4a3fb5f7ef028f1479e623ea94e91c8f816b2bf7ae01a7af3a6cdf6eab22b4b2",
-      "inicio": 3551661,
-      "fin": 3634513
+      "inicio": 3551635,
+      "fin": 3634487
     },
     {
       "nombre": "pbr/goma-orm.png",
       "bytes": 42471,
       "sha256": "09845f911039e17ae68e4394175b30f0a88ba0d317914b37f005d08bca311b45",
-      "inicio": 3634527,
-      "fin": 3691354
+      "inicio": 3634501,
+      "fin": 3691328
     },
     {
       "nombre": "pbr/gres-base.png",
       "bytes": 38558,
       "sha256": "d1ffeb4bb866ba98ccf5153ed90296063c1fd3cd7c95bdba2cb5fe71b184481f",
-      "inicio": 3691368,
-      "fin": 3742972
+      "inicio": 3691342,
+      "fin": 3742946
     },
     {
       "nombre": "pbr/gres-normal.png",
       "bytes": 26203,
       "sha256": "4ec2e068b25a87c415b4a8e4d214790f5975ec55a66d6d23138479dee367efb6",
-      "inicio": 3742986,
-      "fin": 3778093
+      "inicio": 3742960,
+      "fin": 3778067
     },
     {
       "nombre": "pbr/gres-orm.png",
       "bytes": 27052,
       "sha256": "7dc6c6c68417c90abc481db9281ac7be4a9f8f8fdece48c77cf1aae63e28617d",
-      "inicio": 3778107,
-      "fin": 3814346
+      "inicio": 3778081,
+      "fin": 3814320
     },
     {
       "nombre": "pbr/lino-base.png",
       "bytes": 72681,
       "sha256": "69c9770e2797917822eda56ceea5344671db2961e40a17e4ca31d796e6f8f19b",
-      "inicio": 3814360,
-      "fin": 3911522
+      "inicio": 3814334,
+      "fin": 3911496
     },
     {
       "nombre": "pbr/lino-normal.png",
       "bytes": 88488,
       "sha256": "d5af6b148e519ce5c740dc78d90627f31e765126d4c91d7f0ce2835904c984e3",
-      "inicio": 3911536,
-      "fin": 4029813
+      "inicio": 3911510,
+      "fin": 4029787
     },
     {
       "nombre": "pbr/lino-orm.png",
       "bytes": 63883,
       "sha256": "608349620ae1b262bd8d745d9759fe62df2c4fb2032066887bc6aec52c2625a8",
-      "inicio": 4029827,
-      "fin": 4115240
+      "inicio": 4029801,
+      "fin": 4115214
     },
     {
       "nombre": "pbr/papel-base.png",
       "bytes": 28680,
       "sha256": "07d87f3c5f5956c94424dcc00933b76ccfdbe0f22b2faeefd983582bc3f0fe2f",
-      "inicio": 4115254,
-      "fin": 4153669
+      "inicio": 4115228,
+      "fin": 4153643
     },
     {
       "nombre": "pbr/papel-normal.png",
       "bytes": 65073,
       "sha256": "276a7f9d9f665709baf5e66b62b200e7c972692439cd5e1f25a72b2e80432f00",
-      "inicio": 4153683,
-      "fin": 4240690
+      "inicio": 4153657,
+      "fin": 4240664
     },
     {
       "nombre": "pbr/papel-orm.png",
       "bytes": 84281,
       "sha256": "810da1258e61e1d414ab14760148ef71dda646296547a287202a47c1e7fb4fcc",
-      "inicio": 4240704,
-      "fin": 4353311
+      "inicio": 4240678,
+      "fin": 4353285
     },
     {
       "nombre": "pbr/pizarra-base.png",
       "bytes": 44797,
       "sha256": "d545ea0324b3cc192355be15815519fde3138ef979e7ca4f3ebfd6072469be06",
-      "inicio": 4353325,
-      "fin": 4413260
+      "inicio": 4353299,
+      "fin": 4413234
     },
     {
       "nombre": "pbr/pizarra-normal.png",
       "bytes": 63074,
       "sha256": "08aed58bbab0a24fde12a1f98381b00c8340edcf09d14f4774ff8480ed40430c",
-      "inicio": 4413274,
-      "fin": 4497616
+      "inicio": 4413248,
+      "fin": 4497590
     },
     {
       "nombre": "pbr/pizarra-orm.png",
       "bytes": 59943,
       "sha256": "9a16306f62fd7136b55ea7985fb4f3c6e65b8e48a965d35daf99fa70536ebc41",
-      "inicio": 4497630,
-      "fin": 4577787
+      "inicio": 4497604,
+      "fin": 4577761
     },
     {
       "nombre": "pbr/roble-base.png",
       "bytes": 38021,
       "sha256": "b8e3bf77a34fd133ba06ae78e89e8c36c1abcf846d858f492786d6f7a724b814",
-      "inicio": 4577801,
-      "fin": 4628548
+      "inicio": 4577775,
+      "fin": 4628522
     },
     {
       "nombre": "pbr/roble-normal.png",
       "bytes": 23290,
       "sha256": "bac82cf4ab83c5e8febe84ab890204bded7a9f8c4071273de531cb5d68f3fdce",
-      "inicio": 4628562,
-      "fin": 4659770
+      "inicio": 4628536,
+      "fin": 4659744
     },
     {
       "nombre": "pbr/roble-orm.png",
       "bytes": 37061,
       "sha256": "48accda77dc4bbcd7ce2330da04565b6d2d15a171ff53ee81f14d46a3dba4ede",
-      "inicio": 4659784,
-      "fin": 4709389
+      "inicio": 4659758,
+      "fin": 4709363
     },
     {
       "nombre": "pbr/sarga-base.png",
       "bytes": 74786,
       "sha256": "0e35a012d62d1c930c615ecb3598f8431aeba2d7d6f254f41d9ea0474da2d4f3",
-      "inicio": 4709403,
-      "fin": 4809338
+      "inicio": 4709377,
+      "fin": 4809312
     },
     {
       "nombre": "pbr/sarga-normal.png",
       "bytes": 91709,
       "sha256": "90289326a7c0a1e9117e19b901cf4770caac2c24023271052d9572f1078afb5a",
-      "inicio": 4809352,
-      "fin": 4931880
+      "inicio": 4809326,
+      "fin": 4931854
     },
     {
       "nombre": "pbr/sarga-orm.png",
       "bytes": 65940,
       "sha256": "b6060793ec3a7fb323bbd99841528b9021555c6f2c7a8d543cb05aea7a1f1fa7",
-      "inicio": 4931894,
-      "fin": 5020064
+      "inicio": 4931868,
+      "fin": 5020038
     },
     {
       "nombre": "pbr/yeso-base.png",
       "bytes": 31275,
       "sha256": "c4f7967b100358966c61056b8946af40013d31e12b60f7497aa0a4ae2817c0f9",
-      "inicio": 5020078,
-      "fin": 5061957
+      "inicio": 5020052,
+      "fin": 5061931
     },
     {
       "nombre": "pbr/yeso-normal.png",
       "bytes": 61076,
       "sha256": "1ffec8495dc72963fac9ab520530580f3f0953b95f4c0d59e94bd243cff93150",
-      "inicio": 5061971,
-      "fin": 5143642
+      "inicio": 5061945,
+      "fin": 5143616
     },
     {
       "nombre": "pbr/yeso-orm.png",
       "bytes": 49694,
       "sha256": "5ffaf78d404a39438f04526d0517a4fd1b694ac0e33c9d2b5ab705f961ab6c48",
-      "inicio": 5143656,
-      "fin": 5210127
+      "inicio": 5143630,
+      "fin": 5210101
     },
     {
       "nombre": "geo/mundo.json",
       "bytes": 4745157,
       "sha256": "91de21fb8bf1f0b661664d76efcf5a0ad94c8ec85d0d31050df0dd45428b1b97",
-      "inicio": 5210141,
-      "fin": 7285360
+      "inicio": 5210115,
+      "fin": 7285334
     },
     {
       "nombre": "geo/lima.json",
       "bytes": 418995,
       "sha256": "b86ee56fff86f877abca8c27828530aad685877ed7568e3d44dd12025b6ac637",
-      "inicio": 7285374,
-      "fin": 7496275
+      "inicio": 7285348,
+      "fin": 7496249
     }
   ]
 }

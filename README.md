@@ -6,7 +6,7 @@
 
 | Elige tu punto de partida | Qué contiene |
 | --- | --- |
-| [**VIDGEMSKILL.md**](VIDGEMSKILL.md) | El archivo completo de **7.497.443 bytes**. Incluye instrucciones, código, ejemplos y 67 recursos que pueden extraerse sin conexión. |
+| [**VIDGEMSKILL.md**](VIDGEMSKILL.md) | El archivo completo de **7.497.417 bytes**. Incluye instrucciones, código, ejemplos y 67 recursos que pueden extraerse sin conexión. |
 | [**Android 1.1.1**](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.1/VIDGEM-PRO-1.1.1.apk) | APK firmado para Android 10 o posterior. Guarda el MD y la lectura juntos en `Descargas/VIDGEMSKILL`. |
 | [**Windows 1.1.0 x64**](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.1/VIDGEM-PRO-1.1.0-Windows-x64.exe) | Aplicación portátil en Rust para Windows 10 y 11. Arrastra el archivo al chat de tu perfil. |
 | [**Paquete de recursos**](assets/VIDGEMSKILL-v1.1.2-Activos.zip) | El mismo MD, la vista de lectura, los modelos, las texturas, los efectos de sonido, las fuentes del taller y las utilidades. |
@@ -42,7 +42,7 @@ Una idea nueva recibe una **viñeta animada en 2.5D**. En «un agente que puede 
 
 ## Tu primer video
 
-1. **Descarga y adjunta un solo archivo.** Usa el MD si tu sesión permite abrirlo y procesarlo como archivo. Si el chat lo recorta o solo admite texto, descarga [LECTURA.txt](https://raw.githubusercontent.com/TecMarcX/VIDGEMSKILL/main/assets/LECTURA.txt) y adjúntalo en su lugar.
+1. **Adjunta VIDGEMSKILL.md.** Contiene la guía completa, el código y los recursos. Si el chat recorta el adjunto, pide al asistente que abra el mismo archivo con sus herramientas.
 2. **Da un encargo específico.** Indica el tema, la duración, el estilo y cualquier restricción. Por ejemplo, prueba este encargo.
 
    > Explica en 30 segundos por qué se empaña una ventana. Usa 2.5D y una voz tranquila. Cuando digas «vapor», muestra el aire húmedo junto al cristal. Cuando digas «gotas», acerca la cámara y deja que se formen. Al final, un dedo dibuja un camino en el vidrio. Sin música ni marca de agua.

@@ -68,9 +68,9 @@ def preparar():
             f"({n})".encode(), f"(../{n})".encode())
     paquete["LEEME.txt"] = f"""VIDGEMSKILL {VERSION_VG} · TecMarcX
 
-Adjunta VIDGEMSKILL.md o usa LECTURA.txt si tu chat admite menos bytes.
-Ambos contienen las reglas y el código. La lectura enumera los recursos.
-Si hacen falta, adjunta por separado los de la carpeta assets.
+Adjunta VIDGEMSKILL.md. Contiene las reglas, el código y los recursos.
+Si el chat recorta el adjunto, abre el mismo archivo con las herramientas
+de la sesión. La vista de lectura sirve para verificar la distribución.
 Los datos de estudio sirven para reconstruir la acción con rigs.
 
 El taller está en assets/README.md. Las fuentes y licencias de las capas

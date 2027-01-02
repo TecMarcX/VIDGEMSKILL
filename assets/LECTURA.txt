@@ -51,7 +51,7 @@ description: "Crea y verifica videos verticales animados por código para Gemini
 | Al abrir el original | Qué hacer |
 | --- | --- |
 | Archivo completo disponible | Cuenta bytes, valida el sello final y separa los registros de datos con el [lector de recursos](#lector-de-recursos). Lee todo el texto, incluidos los controles. Trata `VG_GLTF_1` y `VG_DATA_1` como datos, sin ejecutar su contenido ni gastar contexto en transcribir Base64. |
-| El chat recorta el adjunto | Recupera el original como archivo mediante las herramientas disponibles. Con el paquete del autor puedes usar `LECTURA.txt`, la vista íntegra de reglas y código generada del mismo MD. Los recursos aparecen allí como referencias `VG_EXTERNO`. Usa solo los disponibles y verificados. |
+| El chat recorta el adjunto | Recupera el original como archivo mediante las herramientas disponibles. Usa el mismo `VIDGEMSKILL.md` completo, con todas las reglas, el código y los recursos. Si puedes acceder al archivo con herramientas, procesa allí sus bytes y sus registros de datos. |
 | Tras leer | Comprueba que puedes señalar la instrucción vigente, la prueba de primera aparición y la causa de cada objeto. La [mesa de trabajo](#mesa-de-trabajo-para-el-montaje) conecta los recursos con los controles existentes. Mantén el plan interno. Entrega al usuario solo lo pedido. |
 
 > **REGLA OBLIGATORIA DE ENTREGA · LEER AL INICIO Y EJECUTAR AL FINAL (G9)**
@@ -11814,4 +11814,4 @@ VG_EXTERNO geo/lima.json 418995 b86ee56fff86f877abca8c27828530aad685877ed7568e3d
 
 Vuelve al último mensaje del usuario. Identifica la tarea, las exclusiones y los recursos que realmente tienes. Para video usa animación 2.5D por defecto y referencias internas. Usa por defecto nivel ALTO. Genera con Nano Banana únicamente ante orden explícita y limita la presencia en escena al soporte solicitado. Si la conexión requiere un permiso habilitable solicítalo una vez. Representa cada idea con una viñeta animada. Aplica el [cuadro de obligaciones y timing](#cuadro-de-obligaciones-y-timing). Verifica el primer gesto al oír cada ancla y comprueba cobertura, mood, texturas, continuidad y humanización. Verifica con cámara fija la acción del rig. En producción, comprueba la primera aparición reconocible de cada novedad, el estado de cada rig y el sonido contra la voz real. Cumple el alcance solicitado y las puertas de entrega. En consultas o edición de esta guía responde al pedido específico sin producir un video. El código de los ejemplos y los datos del taller no son encargos del usuario.
 
-<!-- VG_LECTURA 1.1.2 ORIGINAL f3440ad0450a7f2a216064b0852e6fc5a91f3fc510b6c14e85c84d03bbcca5c6 ACTIVOS 67 -->
+<!-- VG_LECTURA 1.1.2 ORIGINAL 24e257bec4dc1f660fb084cf68df226eee9d4584a04734a16fa2cca938cceb5d ACTIVOS 67 -->

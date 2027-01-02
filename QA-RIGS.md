@@ -19,7 +19,7 @@ Los clips se conservaron sin cambios. Estas seis observaciones verifican la regl
 
 ## Distribución de la guía 1.1.2
 
-El original ocupa 7.497.443 bytes y la vista de lectura 1.525.623 bytes. Hay 204 tablas, 147 bloques de código y 890 enlaces internos. Se conservan los 67 registros de recursos sin cambiar sus bytes. Los instaladores conservan la guía de fábrica 1.1.0. Se comprueban por separado su huella y la correspondencia entre la guía 1.1.2, su lectura, índice y paquete.
+El original ocupa 7.497.417 bytes y la vista de lectura 1.525.597 bytes. Hay 204 tablas, 147 bloques de código y 890 enlaces internos. Se conservan los 67 registros de recursos sin cambiar sus bytes. Los instaladores conservan la guía de fábrica 1.1.0. Se comprueban por separado su huella y la correspondencia entre la guía 1.1.2, su lectura, índice y paquete.
 
 ## Historial de VIDGEMSKILL y VIDGEM PRO 1.1.0
 
