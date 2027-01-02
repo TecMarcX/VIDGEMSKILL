@@ -1,0 +1,39 @@
+name: Probar y publicar VIDGEM PRO Unificado 1.1.2
+on:
+  push:
+    branches: [release/android-unificado-112]
+
+permissions:
+  contents: read
+
+env:
+  APK: .release/VIDGEM-PRO-1.1.2-Unificado.apk
+  APK_SHA256: b87ce0fcfda26068b36c841f5906c5503ad60c6e900f1a1d34c3c5cc38e69ceb
+  GUIDE_SHA256: 24e257bec4dc1f660fb084cf68df226eee9d4584a04734a16fa2cca938cceb5d
+
+jobs:
+  verificar:
+    if: github.repository == 'TecMarcX/VIDGEMSKILL'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Comprobar firma, instalación en paralelo y exportación
+        run: bash .release/verificar-android.sh
+
+  publicar:
+    needs: verificar
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Adjuntar el APK certificado y actualizar SHA256SUMS.txt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .release/publicar-android.sh
