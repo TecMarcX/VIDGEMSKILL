@@ -8,7 +8,7 @@ const path = require("node:path");
 const T = require("three");
 
 const raiz = path.resolve(__dirname, "..");
-const archivo = path.join(raiz, "assets", "LECTURA.txt");
+const archivo = path.join(raiz, "VIDGEMSKILL.md");
 const texto = fs.readFileSync(archivo, "utf8");
 const programas = Array.from(texto.matchAll(/^```js\n([\s\S]*?)^```$/mg), m => m[1])
   .filter(s => /function (mundoVoxel|fichaCorporalVG|personajeTallerVG|aplicarBrazoVG|pruebaRepartoVG)\(/.test(s));

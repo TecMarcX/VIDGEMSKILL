@@ -14,7 +14,7 @@ ASSETS = ROOT / "assets"
 sys.path.insert(0, str(ASSETS))
 from montaje import fuentes_rig_vg
 
-GUIA = (ASSETS / "LECTURA.txt").read_text(encoding="utf-8")
+GUIA = (ROOT / "VIDGEMSKILL.md").read_text(encoding="utf-8")
 NOMBRES = {"plan_medios_vg", "ruta_produccion_vg", "elegir_malla_vg", "prueba_ruta_vg", "verifica_iconos"}
 funciones = {}
 for bloque in re.findall(r"^```python\n(.*?)^```$", GUIA, re.M | re.S):

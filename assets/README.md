@@ -2,13 +2,13 @@
 
 Estos son los mismos 67 recursos que contiene el [Markdown original](../VIDGEMSKILL.md). Elige los que necesite el guion. Puedes abrir los modelos en un visor glTF, escuchar los efectos o usar el código del taller sin tener las aplicaciones instaladas.
 
-[Versiones y paquetes](https://github.com/TecMarcX/VIDGEMSKILL/releases) · [Vista de lectura](LECTURA.txt) · [Índice de archivos](indice.json)
+[Versiones y paquetes](https://github.com/TecMarcX/VIDGEMSKILL/releases) · [Índice de archivos](indice.json)
 
-## Animación por código en la guía 1.1.2
+## Animación por código en la guía 1.1.3
 
 Se conservaron los 65 recursos de la edición original con las mismas huellas tras extraerlos. Las vistas de este taller sirven para estudiar la construcción y revisar el modelado. La pista de video predeterminada se construye con piezas animadas. El [historial de 1.0.0](HISTORIAL-1.0.0.txt) conserva un comentario antiguo separado para evitar que se interprete como instrucciones actuales.
 
-El [cuadro de obligaciones y timing](../VIDGEMSKILL.md#cuadro-de-obligaciones-y-timing) abre la guía. `montaje.py` aplica el cierre estricto al MP4 y `actuar.mjs` ubica el primer cuadro con tiempos enteros. Usa `abrir.py` de esta versión para extraer la guía 1.1.2 o las versiones anteriores compatibles.
+El [cuadro de obligaciones y timing](../VIDGEMSKILL.md#cuadro-de-obligaciones-y-timing) abre la guía. `montaje.py` aplica el cierre estricto al MP4 y `actuar.mjs` ubica el primer cuadro con tiempos enteros. Usa `abrir.py` de esta versión para extraer la guía 1.1.3 o las versiones anteriores compatibles.
 
 ## Dirección, actuación y mapas
 
@@ -27,7 +27,7 @@ El ejemplo de siete segundos usa 420 cuadros. El test compara la dirección del 
 
 ![Ensayo del globo, el planisferio y dos vistas de la costa](vistas/Cartografia.png)
 
-Las dos capas geográficas nuevas están dentro del MD. Los módulos están también en los bloques de código de la vista de lectura. Se conservan las medidas de 5.000.000 de bytes por recurso individual descomprimido y de 16.000.000 en total para la extracción con Python. El límite de **10.000.000 de bytes** corresponde al documento completo en disco.
+Las dos capas geográficas nuevas están dentro del MD. Los módulos están también en los bloques de código de VIDGEMSKILL.md. Se conservan las medidas de 5.000.000 de bytes por recurso individual descomprimido y de 16.000.000 en total para la extracción con Python. El límite de **10.000.000 de bytes** corresponde al documento completo en disco.
 
 ## Ejemplo de movimiento
 
@@ -95,12 +95,12 @@ En la carpeta que contiene el MD, con Python 3.9 o posterior y un destino nuevo,
 
 ```sh
 python3 assets/abrir.py VIDGEMSKILL.md extraccion
-python3 assets/abrir.py VIDGEMSKILL.md para-chat --solo-texto
+python3 assets/abrir.py VIDGEMSKILL.md inventario --solo-indice
 ```
 
-El [lector](abrir.py) verifica el cierre, los tamaños y las huellas antes de escribir. El primer comando genera `LECTURA.txt`, `indice.json` y `assets/`. El segundo genera solo la lectura y el índice. Conserva los saltos de línea LF del archivo original. No guardes el HTML del visor de GitHub como Markdown.
+El [lector](abrir.py) verifica el cierre, los tamaños y las huellas antes de escribir. El primer comando genera `indice.json` y `assets/`. El segundo genera solo el índice. Conserva los saltos de línea LF del archivo original. No guardes el HTML del visor de GitHub como Markdown.
 
-En el ZIP, `LECTURA.txt`, `indice.json` y `SHA256SUMS.txt` están en la raíz junto al MD. Los accesos a esos documentos en esta página corresponden a la [carpeta pública](https://github.com/TecMarcX/VIDGEMSKILL/tree/main/assets).
+En el ZIP, `indice.json` y `SHA256SUMS.txt` están en la raíz junto al MD. Los accesos a esos documentos en esta página corresponden a la [carpeta pública](https://github.com/TecMarcX/VIDGEMSKILL/tree/main/assets).
 
 ## Herramientas para adaptar el proyecto
 

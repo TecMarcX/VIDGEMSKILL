@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {lupaEnCanvas,marcoLente} from "../assets/animar.mjs";
 
-const texto=readFileSync(new URL("../assets/LECTURA.txt",import.meta.url),"utf8");
+const texto=readFileSync(new URL("../VIDGEMSKILL.md",import.meta.url),"utf8");
 const code=texto.match(/^```ts\n\/\/ CANDADO DE CÓDIGO[^\n]*\n([\s\S]*?)^```$/m)[1];
 const boca=new Function("activeAudioTurn","character","smoothedRmsBySpeaker","frame",code+"\nreturn mouthOpen;");
 const persona={id:"uno",genderStyle:"a"};

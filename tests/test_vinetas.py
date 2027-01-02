@@ -9,7 +9,7 @@ ASSETS = Path(__file__).resolve().parents[1]/"assets"
 sys.path.insert(0,str(ASSETS))
 from montaje import revisar_vinetas_vg
 
-texto=(ASSETS/"LECTURA.txt").read_text(encoding="utf-8")
+texto=(ASSETS.parent/"VIDGEMSKILL.md").read_text(encoding="utf-8")
 bloque=next(b for b in re.findall(r"^```python\n(.*?)^```$",texto,re.M|re.S)
             if "def verifica_movimiento_grafico(" in b)
 namespace={}

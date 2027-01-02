@@ -62,9 +62,9 @@ class Android(unittest.TestCase):
         nueva = ROOT / "VIDGEMSKILL.md"
         lectura, recursos, indice = abrir_vg(nueva)
         self.assertEqual(recursos, activos)
-        self.assertEqual(lectura, (ROOT / "assets" / "LECTURA.txt").read_bytes())
+        self.assertEqual(hashlib.sha256(lectura).hexdigest(), indice["sha256_lectura"])
         self.assertEqual(indice, json.loads((ROOT / "assets" / "indice.json").read_bytes()))
-        sello = b"<!-- VG_LECTURA 1.1.2 ORIGINAL " + hashlib.sha256(nueva.read_bytes()).hexdigest().encode()
+        sello = b"<!-- VG_LECTURA 1.1.3 ORIGINAL " + hashlib.sha256(nueva.read_bytes()).hexdigest().encode()
         self.assertTrue(lectura.endswith(sello + b" ACTIVOS 67 -->\n"))
         self.assertNotEqual(nueva.read_bytes(), guia)
 

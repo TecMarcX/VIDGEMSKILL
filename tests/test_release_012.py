@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GUIA = ROOT / "VIDGEMSKILL.md"
 EXE = ROOT / "VIDGEM-PRO-1.1.2-Windows-x64.exe"
 DATOS = ROOT / "assets"
-ZIP = DATOS / "VIDGEMSKILL-v1.1.2-Activos.zip"
+ZIP = DATOS / "VIDGEMSKILL-v1.1.3-Activos.zip"
 FIRMA = "0e3cb0ed109d9e446e0a238de16d454b6509d6115fb7e38f3b2e728df4da9d8f"
 
 def sha(b):
@@ -31,8 +31,8 @@ class Publicacion(unittest.TestCase):
         self.assertTrue(5_000_000 < len(b) <= 10_000_000)
         self.assertFalse(b"\r" in b)
         self.assertTrue(b.startswith(b"---\nname: vidgemskill\n"))
-        self.assertEqual(b.count(b"<!-- VIDGEMSKILL 1.1.2 -->"), 1)
-        cuerpo, sello = b.rsplit(b"<!-- VG_FIN_SKILL 1.1.2 SHA256 ", 1)
+        self.assertEqual(b.count(b"<!-- VIDGEMSKILL 1.1.3 -->"), 1)
+        cuerpo, sello = b.rsplit(b"<!-- VG_FIN_SKILL 1.1.3 SHA256 ", 1)
         self.assertEqual(sello, sha(cuerpo).encode() + b" -->\n")
         self.assertEqual(len(re.findall(b"^VG_(?:GLTF|DATA)_1 ", b, re.M)), 67)
         self.assertEqual(sha(b), json.loads((DATOS / "indice.json").read_bytes())["sha256"])
@@ -44,7 +44,7 @@ class Publicacion(unittest.TestCase):
             self.assertEqual(len(z.namelist()), len(set(z.namelist())))
             self.assertEqual(z.read("VIDGEMSKILL.md"), GUIA.read_bytes())
             self.assertEqual(z.read("LICENSE"), (ROOT / "LICENSE").read_bytes())
-            self.assertEqual(z.read("LECTURA.txt"), (DATOS / "LECTURA.txt").read_bytes())
+            self.assertNotIn("LECTURA.txt", z.namelist())
             self.assertEqual(z.read("HISTORIAL-1.0.0.txt"), (DATOS / "HISTORIAL-1.0.0.txt").read_bytes())
             self.assertEqual(z.read("indice.json"), (DATOS / "indice.json").read_bytes())
             indice = json.loads(z.read("indice.json"))
@@ -74,7 +74,7 @@ class Publicacion(unittest.TestCase):
             self.assertTrue(ROOT in path.parents)
             self.assertEqual(valor, sha(path.read_bytes()), nombre)
         self.assertTrue({GUIA.name, ZIP.relative_to(ROOT).as_posix(), EXE.name, "VIDGEM-PRO-1.1.1.apk",
-                         "vidgem-pro.json", "vidgem-windows.json", "assets/LECTURA.txt"} <= ficheros)
+                         "vidgem-pro.json", "vidgem-windows.json"} <= ficheros)
 
     def test_windows(self):
         m = json.loads((ROOT / "vidgem-windows.json").read_bytes())
@@ -89,9 +89,12 @@ class Publicacion(unittest.TestCase):
         self.assertEqual(struct.unpack_from("<H", b, pe+24+68)[0], 2)
         self.assertGreater(b.find(b'level="asInvoker"'), 0)
         self.assertEqual(b.find(b'requireAdministrator'), -1)
-        guia = GUIA.read_bytes()
-        self.assertEqual(b.count(guia), 1)
-        self.assertNotIn(b"LECTURA.txt", b.replace(guia, b"", 1))
+        marca = b"---\nname: vidgemskill\n"
+        inicio = b.index(marca)
+        fabrica = b[inicio:inicio + 7_497_417]
+        self.assertEqual(sha(fabrica), "24e257bec4dc1f660fb084cf68df226eee9d4584a04734a16fa2cca938cceb5d")
+        self.assertNotIn(b"LECTURA.txt", b.replace(fabrica, b"", 1))
+        self.assertIn(b"https://raw.githubusercontent.com/TecMarcX/VIDGEMSKILL/main/", b)
         self.assertIn(struct.pack("<I", 10_000_000), b)
         self.assertGreater(b.find(EXE.name.encode("utf-16le")), 0)
         self.assertGreaterEqual(len(base64.b64decode(m["signature"], validate=True)), 256)

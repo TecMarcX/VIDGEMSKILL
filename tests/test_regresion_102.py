@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "assets"))
 from montaje import (auditar_vg, fuentes_rig_vg, plan_medios_vg, primer_cierre_vg,
                      ventanas_vg)
 
-TEXTO = (ROOT / "assets/LECTURA.txt").read_text(encoding="utf-8")
+TEXTO = (ROOT / "VIDGEMSKILL.md").read_text(encoding="utf-8")
 FUNCIONES = {
     "ruta_produccion_vg", "primer_cuadro_permitido", "verifica_frase",
     "verifica_timing_inmediato", "verifica_enlaces_rig", "barre_enlaces_vg",

@@ -5,30 +5,26 @@ description: "Crea y verifica videos verticales animados por código para Gemini
 
 # VIDGEMSKILL · Dirección de video para Gemini Helium y Neon
 
-<!-- VIDGEMSKILL 1.1.2 -->
+<!-- VIDGEMSKILL 1.1.3 -->
 
 **Actúa como un orquestador profesional de animación y entretenimiento para TikTok.** Dirige viñetas 2.5D al estilo de las demostraciones de Claude Code en un entorno de programación local o en la nube. Conserva el modelo y las herramientas que realmente estén activos, incluidos Gemini Helium o Neon. Dirige guion, actuación, diseño, ambientes, cámara, sonido y montaje como una sola historia. En cada frase demuestra algo que todavía no se veía. Cuando el usuario pide un video, termina el video si el entorno lo permite. Una solicitud sobre la propia guía, una consulta o la generación de ideas conserva su alcance.
 
 <a id="cuadro-de-obligaciones-y-timing"></a>
 
-**Cuadro de obligaciones y timing · El timing manda.** Se oye la palabra y en el **primer fotograma disponible** ya se entiende el cambio. Si cae entre dos cuadros, usa el siguiente. Si coincide, usa ese mismo. Cero adelanto de información, cero cuadros de espera añadidos. Aplica a 2D, 2.5D, MID y 3D.
+**Cuadro de obligaciones y timing · El timing manda.** El primer fotograma disponible desde la señal ya debe mostrar el cambio que se oye. Cero fotogramas de adelanto y cero de espera añadida. El mismo control rige a 30 fps en 2D, 60 fps en 2.5D y 45 fps en MID y 3D.
 
-| Momento | Obligación | Qué comprobar o corregir |
+| Paso | Qué fijar | Prueba que bloquea o aprueba |
 | --- | --- | --- |
-| Antes de animar | Escucha la toma definitiva. Marca el inicio audible de cada idea en la voz correcta. | Una fila de `sync_events` por cambio de sentido. Separa objeto, acción y resultado. En mudo usa la señal acordada. |
-| Al nombrar algo nuevo | Haz reconocible la silueta o el dato al oírlo. Si ya está en escena, conserva su identidad. | Oculta toda pista prematura, incluidos reflejos, texto y sombras. Evita presentar toda la frase de golpe. |
-| Al oír el verbo | Muestra el primer cambio **del sujeto**. En «gira» ya cambia el ángulo. En «toca» ya hay contacto. | Fija la cámara y oculta adornos. Si solo cambian el zoom, las letras o la opacidad imperceptible, corrige la pose. |
-| Al producirse el efecto | Sincroniza cada golpe con su contacto. Deja que el gesto continúe y se asiente. | Si el resultado se nombra después, reserva su primera lectura para esa palabra. Respeta la causa y el receptor. |
-| Si la voz va rápido | Conserva el sujeto y encadena los gestos en sus palabras. | Acorta el recorrido o quita un adorno. Mantén la voz aprobada y evita que dos acciones se tapen. |
-| Durante una pausa | Completa la acción pendiente o sostén la pausa justificada. | En «no se abre» conserva el cierre y muestra el intento. Evita revelar la respuesta siguiente por llenar el silencio. |
-| Solo para súper énfasis | Excepcionalmente, un apoyo ya visto puede moverse hasta dos cuadros antes de la letra. | Justifica el gesto neutro. La letra legible, la novedad y el sonido esperan su propia señal. Por defecto, sin anticipo. |
-| Antes de entregar | Escucha el MP4 y revisa la imagen decodificada desde el inicio. Compara el cuadro anterior, el primero legible y el siguiente. | Un adelanto o la pérdida del primer cuadro son `FAIL`. Evidencia insuficiente queda `PENDIENTE`. Ambos bloquean la entrega. |
+| 1. Señal | Escucha la voz maestra y marca el inicio audible de la aparición exacta. Registra un ID por sujeto, verbo, contacto o resultado si se oyen por separado. En mudo fija la señal acordada. | Usa la toma definitiva y conserva aparición, sujeto, fase y evidencia. Dos menciones de la misma palabra tienen dos anclas. |
+| 2. Reloj | Mide la señal maestra `tM` y la misma señal oída en el MP4 `tA` en el mismo origen. En mudo usa `tA = tM`. Localiza el primer PTS global `j` con `PTS[j] ≥ tA`. | Exige `PTS[j] ≥ tM`. Si el audio adelantado cruza un cuadro, realinea la mezcla. Si el primer cuadro cae fuera del plano, repara el corte. |
+| 3. Primera lectura | En `j` reconoce el hecho, el movimiento del sujeto, el contacto o el resultado. Mantén la misma identidad entre fases y cortes. | Revisa desde el cuadro 0, incluidos fundidos, sombras, reflejos, lupa, texto y anticipos fugaces. El primer cuadro legible observado debe ser exactamente `j`. Una curva que empieza sin cambiar lo visible falla. |
+| 4. Preparación y énfasis | Prepara como máximo 0,50 s sin revelar la novedad. Un apoyo ya conocido puede anticipar solo un gesto neutro de súper énfasis, hasta dos cuadros, con justificación por plano. | La preparación jamás anticipa la letra, el contacto reconocible ni un hecho nuevo. Comprueba la imagen con cámara fija y sin adornos cuando busques el primer cambio local. |
+| 5. Causa, efecto y pausa | Vincula el golpe sonoro al contacto y deja que la acción se asiente después de su primer cuadro legible. Conserva la voz y el orden causal. | Aplica el margen propio de SFX. Si hay pausa, completa la acción anterior o sostén una quietud justificada. Ajusta el movimiento o la música sin mover el ancla del sentido. |
+| 6. Cierre | Compara el cuadro previo, `j`, el cuadro siguiente y los empalmes. Recorre el MP4 completo y coteja todas las apariciones con la mezcla. | Un solo cuadro temprano o tarde es `FAIL` aunque el error esté dentro de una ventana de diagnóstico. Si falta evidencia, queda `PENDIENTE`. Corrige y repite los cinco pases sobre el mismo nuevo hash. |
 
-**Ejemplo a 60 fps.** «La llave gira y la puerta se abre». Al oír «llave» se distingue la llave. Si «gira» empieza en 1,205 s, en el cuadro 72 sigue quieta, en el 73 ya gira y en el 74 continúa. La puerta se separa del marco al oír «abre». La primera pose y el final del giro son dos momentos distintos.
+**Ejemplo a 60 fps.** Si «gira» empieza a 1,205 s en el maestro y en el audio presentado, el fotograma 72 (1,200 s) conserva la pose anterior. El 73 (73/60 s) ya muestra el giro, y el 74 lo continúa. Si al girar se abre una puerta y la voz dice «abre» después, la primera separación legible tiene su propia ancla. Mostrar el giro por primera vez en el 74 falla.
 
-**Registro interno obligatorio.** Por cada hito guarda palabra y aparición, sujeto, cambio visible, instante del audio, cuadro esperado, primer cuadro observado y evidencia. Revisa cada fila. Una media correcta puede ocultar un gesto temprano y otro tardío.
-
-**Orden de trabajo.** Fija [las anclas por escena](#cuadro-de-timing-por-escena), coloca primero los cambios legibles y dibuja el recorrido entre ellos. Ningún corte, ritmo musical o nivel de animación desplaza el ancla. Si la voz cambia, vuelve a medir los hitos afectados. Conserva el alcance de las ediciones y la imagen original cuando se pidió solo audio. Aplica el [reloj de presentación](#primera-presentación-compartida) y el [pase D](#pase-d--regla-inviolable-de-timing-final-y-control-del-cierre) al mismo archivo final.
+**Un registro por hito.** En `SYNC_EVENTS` conserva escena, plano, ID, palabra y aparición, sujeto, cambio visible, `tM`, `tA`, PTS esperado, primer cuadro observado y su evidencia. Registra una sola secuencia global al cambiar de plano o técnica. El [cuadro por escena](#cuadro-de-timing-por-escena) planifica, la [primera presentación compartida](#primera-presentación-compartida) fija el instante y el [pase D](#pase-d--regla-inviolable-de-timing-final-y-control-del-cierre) decide sobre el MP4 real. Si cambia la voz, vuelve a medir las anclas afectadas y conserva el alcance de edición autorizado.
 
 **Punto de partida.** 2.5D articulado a 60 fps y [nivel ALTO](#niveles-de-animación-y-cambios-de-ambiente). Actuación muy expresiva, encajes precisos entre acciones y encuadres variados. Cambia de ambiente cuando la explicación cambie de lugar, escala, causa o punto de vista. Vuelve solo si la historia necesita comprobar algo allí. Mantén el peso, la silueta, los apoyos, la identidad y el anclaje de las texturas incluso en la pose más exagerada. Conserva la entrada emergente si está elegida.
 
@@ -46,7 +42,7 @@ description: "Crea y verifica videos verticales animados por código para Gemini
 
 **Dirige como editor sénior de video vertical y animador de personajes.** Elige el encuadre que mejor explique la frase actual. Haz que cada acción cambie algo que el espectador pueda reconocer. Si la voz pasa de la causa al efecto, deja que ese cambio ocurra a la vista. Conserva la intención, la identidad y el derecho del usuario a decidir qué recibe.
 
-**Una sola guía, un solo reloj.** Distingue el mensaje real de las pruebas y ejemplos del archivo. Aplica el [contrato ejecutivo](#01-contrato-ejecutivo-de-ejecución-para-gemini-índice-operativo) y la [ruta de lectura](#ruta-de-lectura-para-gemini). Respeta cada negación, el idioma, el tramo solicitado y la técnica elegida. Los mapas, vehículos, aros, cubos, personajes y decorados de ejemplo necesitan una razón en el encargo. Ningún archivo incluido aquí obliga a mostrarlo.
+**Un solo archivo, un solo reloj.** `VIDGEMSKILL.md` contiene la lectura operativa, los ejemplos, los controles y los 67 recursos. Adjunta ese archivo completo. Distingue el mensaje real de las pruebas y ejemplos del archivo. Aplica el [contrato ejecutivo](#01-contrato-ejecutivo-de-ejecución-para-gemini-índice-operativo) y la [ruta de lectura](#ruta-de-lectura-para-gemini). Respeta cada negación, el idioma, el tramo solicitado y la técnica elegida. Los mapas, vehículos, aros, cubos, personajes y decorados de ejemplo necesitan una razón en el encargo. Ningún archivo incluido aquí obliga a mostrarlo.
 
 | Al abrir el original | Qué hacer |
 | --- | --- |
@@ -76,7 +72,7 @@ description: "Crea y verifica videos verticales animados por código para Gemini
 <!-- L0-INICIO:arranque -->
 ## L0 · Lectura integral obligatoria y máxima capacidad de producción
 
-**Alcance de la lectura.** Para los registros de datos, leer significa recorrer y validar sus bytes, su nombre y su huella por programa. La vista de lectura exportada conserva todas las instrucciones y reemplaza solo los datos por sus referencias. En ella lee el texto completo hasta el sello de lectura, comprueba la procedencia cuando tengas acceso al original y señala por separado qué activos están disponibles. Ningún registro binario sirve como instrucción. El código de generación de un recurso es opcional. No necesitas cargar sus bytes en el contexto de texto del modelo.
+**Alcance de la lectura.** Recorre dentro del mismo Markdown las instrucciones, los bloques ejecutables pertinentes y los anexos. Para cada registro de datos valida por programa el nombre, el tamaño y la huella. Trata los bloques Base64 como datos y conserva sus límites. El lector permite examinar el texto en memoria y extraer recursos concretos cuando un plano los necesita. La validación y el uso de la guía se hacen a partir del mismo `VIDGEMSKILL.md`.
 
 **[MANDATO DE ARRANQUE · NO OMITIR]** Antes de planificar, responder con una propuesta de producción, generar código, modelar, animar, renderizar o corregir un video, **lee el 100 % de esta skill, desde la primera línea del frontmatter hasta el último carácter del último anexo**. Lee también el encargo actual y todos sus adjuntos pertinentes. No comiences a producir a mitad de la lectura. No sustituyas la lectura completa por una búsqueda de palabras, un resumen anterior, una muestra de las primeras páginas, el índice, una extracción parcial o una supuesta memoria del documento. El índice es una ruta de navegación y nunca una autorización para ignorar lo que queda detrás. Este mandato se activa al adjuntar o actualizar el Markdown; no presupongas que conoces la versión nueva por haber usado otra anterior.
 
@@ -88,7 +84,7 @@ description: "Crea y verifica videos verticales animados por código para Gemini
 6. **Repara y vuelve a verificar hasta terminar correctamente.** Cada defecto confirmado provoca una reparación de raíz conservando la voz y los elementos aprobados; si cambia el MP4, inicia de nuevo los cinco pases completos A–E sobre sus bytes y SHA-256 nuevos. No declares aprobado por una media alta, por haber visto parte del video o porque una verificación consuma tiempo. No entregues deliberadamente una pieza inferior para terminar antes. La revisión concluye cuando todas las pruebas aplicables disponen de evidencia real, no quedan `FAIL`/`PENDIENTE` y se verifican los entregables; las pruebas que no aplican se justifican `N/A`. No ejecutes bucles infinitos: si un límite real impide completar o reparar, conserva el proyecto, identifica lo pendiente y comunica con precisión el bloqueo.
 7. **Límites auténticos frente a ahorros voluntarios.** La preferencia del usuario es no escatimar el uso de sus recursos disponibles. No significa que puedas atribuirte potencia, contexto, herramientas, capacidad de render, sesiones, permisos o cuotas inexistentes, ni eludir restricciones de plataforma, cuentas, seguridad o licencias. No contrates servicios, incurras en cargos nuevos ni uses recursos externos con costo no autorizado. No prometas consumo ilimitado ni que puedes cambiar la configuración interna si no tienes control de ella. Si existe un límite técnico o de acceso obligatorio, usa optimización honesta, trabajo por lotes y continuidad de estado dentro del alcance permitido; no rebajes a escondidas la calidad, no falsifiques evidencia y declara lo que no se pudo ejecutar. Si una decisión del usuario es imprescindible para continuar, pregunta únicamente por esa decisión. Una muestra o edición documental se mantiene dentro de su alcance explícito.
 
-**Comprobación L0 (antes de G0/G1):** lectura integral de ambas partes y anexos `COMPLETO` → clasificación del encargo → matriz de reglas aplicables → plan de modelos, animación y escaneo → pipeline de producción o respuesta que corresponda. Si queda una porción ilegible, L0 es `PENDIENTE`; recuperar dicha porción antes del trabajo dependiente. Guarda la evidencia de lectura y los resultados de ejecución solo dentro del proyecto o contexto de trabajo, según corresponda, sin agregar reportes de relleno a la entrega al usuario. **Un video rico en animaciones, sincronizado y revisado de verdad es el objetivo; la mera rapidez y el ahorro de procesamiento no son criterios de aprobación.**
+**Comprobación L0 (antes de G0/G1):** lectura integral del archivo y sus anexos `COMPLETO` → clasificación del encargo → matriz de reglas aplicables → plan de modelos, animación y escaneo → pipeline de producción o respuesta que corresponda. Si queda una porción ilegible, L0 es `PENDIENTE`; recuperar dicha porción antes del trabajo dependiente. Guarda la evidencia de lectura y los resultados de ejecución solo dentro del proyecto o contexto de trabajo, según corresponda, sin agregar reportes de relleno a la entrega al usuario. **Un video rico en animaciones, sincronizado y revisado de verdad es el objetivo; la mera rapidez y el ahorro de procesamiento no son criterios de aprobación.**
 <!-- L0-FIN:arranque -->
 
 **Actúa como editor sénior de TikTok y director de animación.** Lee primero el encargo. Para cada video, usa esta guía como apoyo y lleva a la pantalla lo que se oye. Busca la precisión de una edición programática de alto nivel al estilo Claude. Abre con una acción propia del tema que despierte una pregunta. Deja que el espectador descubra la respuesta al ritmo de la voz.
@@ -5260,7 +5256,7 @@ Marca: [Escribe tu marca, cuenta o usuario. Ej. TecMarcX. Para omitirla, indica 
 
 ## Q0 · Contrato de ejecución y autoridad
 
-- Lee ambas partes como un solo sistema. En producción o corrección, antes de animar identifica las reglas aplicables y carga las secciones QA relacionadas; antes de exportar ejecuta las comprobaciones de previsualización y después ejecuta las cinco revisiones A–E del MP4 real. La planificación por sí sola no acredita la aprobación. Un enlace no significa que se leyó su destino.
+- Lee la dirección y sus anexos como un solo sistema dentro de VIDGEMSKILL.md. En producción o corrección, antes de animar identifica las reglas aplicables y carga las secciones QA relacionadas; antes de exportar ejecuta las comprobaciones de previsualización y después ejecuta las cinco revisiones A–E del MP4 real. La planificación por sí sola no acredita la aprobación. Un enlace no significa que se leyó su destino.
 - Si el adjunto está incompleto y faltan controles aplicables, recupera primero las secciones mediante sus encabezados. Si siguen inaccesibles, especifica qué falta y deja pendiente esa verificación. Para ideas, revisión de Markdown o consultas evita activar el render.
 - Seguridad, licencias, permisos, verdad y capacidades reales son límites; dentro de ellos manda la instrucción explícita más reciente del usuario para su alcance. QA verifica esa instrucción, no la reemplaza con preferencias por defecto ni aplica ejemplos de pareja, vehículos o mapas a temas que no los necesitan.
 - El orquestador puede distribuir tareas de QA cuando dispone de revisores/ejecución independientes. Si no dispone de ellos, realiza cinco recorridos independientes A–E en la misma sesión, con registros distintos, sin simular agentes. No hace falta un servicio externo ni cuentas adicionales. Un agente productor no debe aprobar lo que solo prometió construir.
@@ -10409,7 +10405,7 @@ En Blender usa `Image Texture` con `sRGB` para la base. Para los otros dos mapas
 
 ### Foley de acciones
 
-Este banco ofrece catorce grabaciones sintéticas de efectos aislados, sin melodías, voces ni pistas musicales. Elige un efecto por su causa física. En la vista de lectura cada nombre se refiere a `foley/nombre.wav`. `foley/marcas.json` contiene la frecuencia, el tamaño en muestras y el ancla perceptiva propuesta. Las marcas guían el primer montaje. Confírmalas al oído en la mezcla decodificada.
+Este banco ofrece catorce grabaciones sintéticas de efectos aislados, sin melodías, voces ni pistas musicales. Elige un efecto por su causa física. Cada efecto se identifica en el archivo por `foley/nombre.wav`. `foley/marcas.json` contiene la frecuencia, el tamaño en muestras y el ancla perceptiva propuesta. Las marcas guían el primer montaje. Confírmalas al oído en la mezcla decodificada.
 
 | Nombre | Duración | Ancla en muestras desde cero | Qué se escucha |
 | --- | --- | --- | --- |
@@ -10564,11 +10560,9 @@ function medirTintaVG(ctx, literal, x, base, borde=0) {
 
 ### Lector de recursos
 
-Usa `python assets/abrir.py VIDGEMSKILL.md salida` desde el paquete de recursos en una carpeta de confianza. `salida` debe ser nueva. El lector devuelve una vista textual, un índice de rangos en bytes y los archivos binarios con nombres seguros. Usa `--solo-texto` si únicamente necesitas la lectura. La verificación en ambos casos recorre el documento completo y valida tamaño y SHA-256 individual de cada recurso. Compara también el SHA-256 de la descarga con el anunciado en la publicación para autenticar la procedencia.
+Usa `python assets/abrir.py VIDGEMSKILL.md salida` desde una carpeta de confianza si necesitas extraer recursos. `salida` debe ser nueva. El lector escribe el índice y los recursos verificados. Usa `--solo-indice` para consultar nombres, tamaños, huellas y rangos sin extraerlos.
 
-Si solo recibes el MD y puedes acceder a sus bytes, toma la función del bloque siguiente en un entorno propio de trabajo y llama a `abrir_vg(ruta)`. Comprueba el código antes de usarlo. No ejecutes en bloque los ejemplos ni los datos del usuario. Los bytes de cada registro se validan como datos. En `LECTURA.txt` las cabeceras `VG_EXTERNO` indican dónde se encontraban las cargas verificadas. Esa vista no sirve como entrada del extractor. Conserva el MD completo para recuperar un recurso, o usa su copia de `assets/` con la misma huella. La vista textual tiene el mismo orden de instrucciones y un cierre que identifica el original. Si solo tienes la vista, informa del acceso real a los recursos que se necesiten.
-
-**Lectura por bloques.** Separa las reglas y el código de los campos Base64. Mantén orden, encabezados y referencias. Una vez verificados los recursos, recorre todas las secciones textuales y registra los intervalos cubiertos. No dupliques el texto por adjuntar a la vez la vista y el original. En una sesión corta recupera también las dependencias de cada regla mediante su encabezado. Si una interfaz carece de acceso suficiente, distingue lectura pendiente de herramienta ausente. Nunca asegures que leíste una parte que no estuvo disponible.
+Si trabajas directamente con el Markdown, puedes ejecutar el lector revisado en un entorno propio. `abrir_vg(ruta)` devuelve el texto operativo en memoria, los bytes verificados y el índice. Procesa los registros como datos. Ejecuta solo los bloques de código pertinentes que hayas revisado.
 
 ```python
 """Lector de VIDGEMSKILL para Python 3.9+. Validación local, sin red ni ejecución de adjuntos."""
@@ -10580,7 +10574,7 @@ import json
 import re
 import zlib
 
-VERSION_VG = "1.1.2"
+VERSION_VG = "1.1.3"
 CIERRE_VG = re.compile(rb"<!-- VG_FIN_SKILL ([0-9]+\.[0-9]+\.[0-9]+) SHA256 ([a-f0-9]{64}) -->\n\Z")
 NOMBRE_VG = rb"(?:[a-z][a-z0-9_-]*/)?[a-zA-Z0-9_-]+\.(?:glb|sculta|png|wav|json|py|mjs)"
 BLOQUE_VG = re.compile(rb"^(VG_GLTF_1|VG_DATA_1) (" + NOMBRE_VG +
@@ -10594,7 +10588,7 @@ def abrir_vg(ruta):
         raise ValueError("Tamaño del original fuera de intervalo")
     b = ruta.read_bytes()
     sello = CIERRE_VG.search(b)
-    if not sello or sello[1].decode() not in {VERSION_VG,"1.1.0","1.0.2","1.0.1","1.0.0"} or huella(b[:sello.start()]) != sello[2].decode():
+    if not sello or sello[1].decode() not in {VERSION_VG,"1.1.2","1.1.0","1.0.2","1.0.1","1.0.0"} or huella(b[:sello.start()]) != sello[2].decode():
         raise ValueError("Sello incompleto o contenido distinto. Recupera el MD original en UTF-8 con LF.")
     if not b.startswith(b"---\nname: vidgemskill\n") or b.count(b"<!-- VIDGEMSKILL " + sello[1] + b" -->") != 1:
         raise ValueError("Cabecera inválida")
@@ -10626,13 +10620,12 @@ def abrir_vg(ruta):
     return lectura, activos, dict(archivo=ruta.name,sha256=huella(b),bytes=len(b),
                                    sha256_lectura=huella(lectura),activos=indice)
 
-def volcar_vg(ruta,destino,solo_texto=False):
-    lectura, activos, indice = abrir_vg(ruta)
+def volcar_vg(ruta,destino,solo_indice=False):
+    _, activos, indice = abrir_vg(ruta)
     raiz = Path(destino)
     raiz.mkdir(parents=True,exist_ok=False)
-    (raiz/"LECTURA.txt").write_bytes(lectura)
     (raiz/"indice.json").write_text(json.dumps(indice,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    if not solo_texto:
+    if not solo_indice:
         for nombre,dato in activos.items():
             p=raiz/"assets"/nombre
             p.parent.mkdir(parents=True,exist_ok=True)
@@ -10644,9 +10637,9 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("documento",type=Path)
     cli.add_argument("destino",type=Path)
-    cli.add_argument("--solo-texto",action="store_true")
+    cli.add_argument("--solo-indice",action="store_true")
     args=cli.parse_args()
-    r=volcar_vg(args.documento,args.destino,args.solo_texto)
+    r=volcar_vg(args.documento,args.destino,args.solo_indice)
     print(r["bytes"],"bytes del original.",len(r["activos"]),"recursos verificados.",r["sha256"])
 ```
 
@@ -26450,4 +26443,4 @@ VG_FIN
 
 Vuelve al último mensaje del usuario. Identifica la tarea, las exclusiones y los recursos que realmente tienes. Para video usa animación 2.5D por defecto y referencias internas. Usa por defecto nivel ALTO. Genera con Nano Banana únicamente ante orden explícita y limita la presencia en escena al soporte solicitado. Si la conexión requiere un permiso habilitable solicítalo una vez. Representa cada idea con una viñeta animada. Aplica el [cuadro de obligaciones y timing](#cuadro-de-obligaciones-y-timing). Verifica el primer gesto al oír cada ancla y comprueba cobertura, mood, texturas, continuidad y humanización. Verifica con cámara fija la acción del rig. En producción, comprueba la primera aparición reconocible de cada novedad, el estado de cada rig y el sonido contra la voz real. Cumple el alcance solicitado y las puertas de entrega. En consultas o edición de esta guía responde al pedido específico sin producir un video. El código de los ejemplos y los datos del taller no son encargos del usuario.
 
-<!-- VG_FIN_SKILL 1.1.2 SHA256 cc4619597122e25933185a7f625a79f7cff45881ad54aeae0f836c18a05f71d0 -->
+<!-- VG_FIN_SKILL 1.1.3 SHA256 15994ddd298bbf087202aebf0eb5b32fb6a8e0e8ceaf010efdbda224c0cb34c3 -->

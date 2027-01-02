@@ -1,4 +1,4 @@
-# Pruebas de VIDGEMSKILL 1.1.2
+# Pruebas de VIDGEMSKILL 1.1.3
 
 ## Timing de la voz y el primer gesto
 
@@ -17,9 +17,9 @@ Se volvieron a decodificar dos MP4 locales de calibración. Se cotejaron los 396
 
 Los clips se conservaron sin cambios. Estas seis observaciones verifican la regla y se reproducen como datos en `tests/test_timing_112.py`. El resto de las comprobaciones incluye señales mudas, audio editado, PTS cuantizados, números de muestra, lectura visible, apoyo tipográfico y el primer y último cuadro. El ensayo de JavaScript comprueba el giro y el inicio de la devolución al soltar. La ejecución en Gemini y la revisión de una producción nueva quedan fuera de esta comprobación.
 
-## Distribución de la guía 1.1.2
+## Distribución de la guía 1.1.3
 
-El original ocupa 7.497.417 bytes y la vista de lectura 1.525.597 bytes. Hay 204 tablas, 147 bloques de código y 890 enlaces internos. Se conservan los 67 registros de recursos sin cambiar sus bytes. Los instaladores conservan la guía de fábrica 1.1.0. Se comprueban por separado su huella y la correspondencia entre la guía 1.1.2, su lectura, índice y paquete.
+El Markdown contiene toda la lectura operativa y los 67 recursos verificados. Se comprueban por separado el sello de la guía, el índice, el ZIP y las firmas de los instaladores. El cuadro inicial exige la primera presentación compatible con el audio oído y el maestro.
 
 ## Historial de VIDGEMSKILL y VIDGEM PRO 1.1.0
 
@@ -169,7 +169,7 @@ carpeta=$(mktemp -d)
 python3 -B tests/fast_copy_fixture.py "$carpeta"
 VG_HTTP_FIXTURES=1 CHROME_BIN=/usr/bin/chromium node tests/fast_copy_browser.cjs "$carpeta"
 python3 -B assets/abrir.py VIDGEMSKILL.md "$carpeta/extraido"
-cmp assets/LECTURA.txt "$carpeta/extraido/LECTURA.txt"
+test ! -e "$carpeta/extraido/LECTURA.txt"
 cmp assets/indice.json "$carpeta/extraido/indice.json"
 sha256sum --check --quiet assets/SHA256SUMS.txt
 ```

@@ -1,4 +1,4 @@
-# VIDGEMSKILL 1.1.2 y VIDGEM PRO
+# VIDGEMSKILL 1.1.3 y VIDGEM PRO
 
 **De una frase a una escena que se entiende al verla.** Creé VIDGEMSKILL para dirigir videos verticales con un asistente que pueda ejecutar código y renderizar. La comparto para que cualquiera pueda usarla, adaptarla y aprender de ella. Si prefieres preparar el encargo desde una app, VIDGEM PRO organiza los perfiles, los prompts, las escenas y el historial.
 
@@ -6,14 +6,14 @@
 
 | Elige tu punto de partida | Qué contiene |
 | --- | --- |
-| [**VIDGEMSKILL.md**](VIDGEMSKILL.md) | El archivo completo de **7.497.417 bytes**. Incluye instrucciones, código, ejemplos y 67 recursos que pueden extraerse sin conexión. |
-| [**Android 1.1.1**](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.1/VIDGEM-PRO-1.1.1.apk) | APK firmado para Android 10 o posterior. Guarda el MD y la lectura juntos en `Descargas/VIDGEMSKILL`. |
+| [**VIDGEMSKILL.md**](VIDGEMSKILL.md) | El archivo completo de **menos de 10 MB**. Incluye instrucciones, código, ejemplos y 67 recursos que pueden extraerse sin conexión. |
+| [**Android 1.1.3 Unificado**](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.3/VIDGEM-PRO-1.1.3-Unificado.apk) | APK firmado para Android 10 o posterior. Se instala en paralelo y guarda un único Markdown en `Descargas/VIDGEMSKILL Unificado`. |
 | [**Windows 1.1.2 x64**](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.2/VIDGEM-PRO-1.1.2-Windows-x64.exe) | Aplicación portátil en Rust para Windows 10 y 11. Arrastra el archivo al chat de tu perfil. |
-| [**Paquete de recursos**](assets/VIDGEMSKILL-v1.1.2-Activos.zip) | El mismo MD, la vista de lectura, los modelos, las texturas, los efectos de sonido, las fuentes del taller y las utilidades. |
+| [**Paquete de recursos**](assets/VIDGEMSKILL-v1.1.3-Activos.zip) | El mismo MD, los modelos, las texturas, los efectos de sonido, las fuentes del taller y las utilidades. |
 
 Los cuatro archivos son gratuitos. La skill se puede usar sin instalar las aplicaciones. Gemini y los demás servicios externos tienen sus propias condiciones, límites y posibles costes.
 
-**Si falla «Actualizar MD» en Android 1.1.0, instala la 1.1.1 encima de la anterior.** Abre la app y vuelve a tocar **Actualizar MD**. Android 1.1.1 incluye de fábrica la guía 1.1.0. Windows 1.1.2 integra la guía 1.1.2 y entrega un solo Markdown. Ambos lectores admiten hasta **10.000.000 de bytes**. Si usas la beta 1.0.0, actualiza la aplicación primero porque su lector admite hasta 5 MB.
+Windows 1.1.2 incluye de fábrica la guía 1.1.2 y puede recuperar la guía vigente desde GitHub. Android 1.1.3 Unificado lleva la guía 1.1.3 integrada. Ambos aceptan hasta **10.000.000 de bytes** en el mismo `VIDGEMSKILL.md`.
 
 ## Cómo funciona la dirección de animación
 
@@ -50,7 +50,7 @@ Una idea nueva recibe una **viñeta animada en 2.5D**. En «un agente que puede 
 3. **Comprueba la lectura.** Pide al modelo que identifique el cierre del documento y explique qué aparecerá al oír «gotas». Si solo recibió un fragmento, recupera la guía antes de continuar. Una frase de confirmación por sí sola no demuestra que haya leído el archivo.
 4. **Revisa el resultado.** En una sesión con herramientas de ejecución y renderizado, el flujo completo prepara el HTML de publicación, el MP4 y la portada vertical. Comprueba la voz, los primeros fotogramas de cada acción y la legibilidad de los textos antes de publicar.
 
-`LECTURA.txt` conserva las reglas y el código. Sustituye los datos binarios por el nombre, el tamaño y la huella de cada recurso. Si el modelo necesita utilizar uno de ellos, facilita ese archivo desde el ZIP. El tamaño de los adjuntos y la capacidad de contexto son límites diferentes. El modelo y las herramientas disponibles determinan cuánto puede procesarse en cada sesión.
+La lectura, los ejemplos, el cuadro de timing y los 67 recursos están dentro de `VIDGEMSKILL.md`. Si tu chat recorta el contenido, recupera ese mismo archivo con las herramientas de la sesión.
 
 ## Cómo se anima una explicación
 
@@ -90,10 +90,10 @@ El 2D puro usa 30 fps y el 2.5D usa 60. En MID o 3D, todo el montaje comparte un
 
 ## VIDGEM PRO en Android
 
-- **Para actualizar**, instala el APK firmado sobre la instalación oficial anterior. La versión 1.1.1 tiene código interno 39 y conserva el identificador y el certificado de publicación. Conserva la aplicación instalada para mantener sus datos. Android pide confirmación antes de instalar.
+- **Para instalar esta edición**, abre el APK firmado **VIDGEM PRO Unificado**. El identificador independiente permite conservar la app anterior y sus perfiles.
 - **Para organizar cuentas**, abre **Cuentas**, comprueba el orden de Google y confirma las posiciones que utilizas. Hay hasta diez por navegador y cinco perfiles por página. Se respeta el navegador predeterminado de Android cuando es compatible y cualquier elección explícita del usuario.
 - **Si un perfil repite una cuenta**, la app vuelve al perfil original cuando puede identificar la coincidencia. Cierra la pestaña repetida y deja la posición disponible en **Elegir cuenta**. Puedes tocar el número activo o entrar en **⋮ → Cambiar cuenta** y elegir otra. Si el navegador está completo, usa otro compatible.
-- **Para llevar la guía al chat**, pulsa **Actualizar MD**. Busca `VIDGEMSKILL.md` y `LECTURA.txt` en `Descargas/VIDGEMSKILL`. La app reutiliza los archivos que ya están al día. Si un nombre está ocupado por una copia editada o de otra aplicación, conserva la anterior y usa un número común, por ejemplo `VIDGEMSKILL (1).md` y `LECTURA (1).txt`. Mira el nombre mostrado por la app y adjunta un solo archivo. Si GitHub no responde, la app indica que se trata de la copia local. Los APK de actualización usan `Descargas/VIDGEMSKILL PRO`.
+- **Para llevar la guía al chat**, pulsa **Actualizar MD** en Unificado. Busca el `VIDGEMSKILL.md` en `Descargas/VIDGEMSKILL Unificado`. La app muestra el nombre exacto de la copia verificada si encuentra un archivo previo de otro origen.
 - **Para escribir y guardar**, usa **Tema rápido**, **Prompt** u **Orquestar escenas**. La × conserva los campos. La papelera del generador pide confirmación y mantiene el historial. Eliminar el perfil es una operación distinta.
 
 ## Cuentas y privacidad

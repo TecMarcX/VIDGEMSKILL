@@ -49,7 +49,7 @@ def preparar():
         comprobar(not n.lower().endswith((".jks", ".keystore", ".p12", ".pem", ".key", ".pfx")),
                   "Revisa el índice de Git antes de publicar")
     vista, activos, indice = abrir_vg(ROOT/"VIDGEMSKILL.md")
-    comprobar(vista == leer("assets/LECTURA.txt"), "Regenera la lectura")
+    comprobar("assets/LECTURA.txt" not in nombres, "Distribuye una sola guía")
     comprobar(indice == json.loads(leer("assets/indice.json")), "Regenera el índice")
     comprobar(f"<!-- VG_LECTURA {VERSION_VG} ".encode() in vista, "Versión inesperada")
     paquete = {n: leer(n) for n in ("VIDGEMSKILL.md", "LICENSE", "QA-RIGS.md", "CONTINUAR.md")}
@@ -57,20 +57,20 @@ def preparar():
         n = "assets/" + nombre
         comprobar(n in nombres and leer(n) == b, "Recurso sin registrar o modificado " + n)
         paquete[n] = b
-    for n in ("LECTURA.txt", "indice.json", "HISTORIAL-1.0.0.txt"):
+    for n in ("indice.json", "HISTORIAL-1.0.0.txt"):
         paquete[n] = leer("assets/" + n)
     for n in ("README.md", "abrir.py", "montaje.py", "animar.mjs", "actuar.mjs", "cartografia.mjs", "vinetas.mjs",
               "geo/FUENTES.md", "geo/LICENSE-MIT.txt", "geo/LICENSE-MPL-2.0.txt",
               "vistas/Escritorio.jpg", "vistas/Vera.jpg", "vistas/Cartografia.png", "vistas/Vinetas.png"):
         paquete["assets/" + n] = leer("assets/" + n)
-    for n in ("LECTURA.txt", "indice.json", "HISTORIAL-1.0.0.txt"):
+    for n in ("indice.json", "HISTORIAL-1.0.0.txt"):
         paquete["assets/README.md"] = paquete["assets/README.md"].replace(
             f"({n})".encode(), f"(../{n})".encode())
     paquete["LEEME.txt"] = f"""VIDGEMSKILL {VERSION_VG} · TecMarcX
 
 Adjunta VIDGEMSKILL.md. Contiene las reglas, el código y los recursos.
 Si el chat recorta el adjunto, abre el mismo archivo con las herramientas
-de la sesión. La vista de lectura sirve para verificar la distribución.
+de la sesión. Toda la lectura operativa está en ese Markdown.
 Los datos de estudio sirven para reconstruir la acción con rigs.
 
 El taller está en assets/README.md. Las fuentes y licencias de las capas

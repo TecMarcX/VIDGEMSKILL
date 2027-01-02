@@ -2,6 +2,12 @@
 
 [Guía actual](VIDGEMSKILL.md) · [Empezar con la guía](README.md) · [Pruebas](QA-RIGS.md)
 
+## VIDGEMSKILL 1.1.3 · Archivo único
+
+- `VIDGEMSKILL.md` reúne lectura, controles y 67 recursos. El paquete de esta versión distribuye ese Markdown como entrada única.
+- El cuadro inicial enlaza el ancla audible, la primera presentación válida, la evidencia por hito y el pase D.
+- Android Unificado y Windows actualizan el mismo nombre de archivo desde GitHub.
+
 ## VIDGEMSKILL 1.1.2 · Timing de voz y acción
 
 - El cuadro inicial separa sujeto, verbo, contacto y resultado. Cada cambio debe entenderse en el primer cuadro disponible desde la señal. Una curva aún inmóvil o tapada pierde ese cuadro.
@@ -60,7 +66,7 @@ Hay **seis modelos GLB**, dos ejemplos Sculta, doce materiales con mapas de colo
 
 ## Qué adjuntar en Gemini
 
-Usa **un archivo por vez**. Si la sesión puede leer archivos por programa, adjunta el [MD completo](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.0.0/VIDGEMSKILL.md). Si procesa el contenido como texto, empieza por [LECTURA.txt](assets/LECTURA.txt). Esa vista ocupa **1.258.202 bytes**, conserva las instrucciones y el código y referencia los 65 recursos por nombre, tamaño y huella. Adjunta desde el ZIP los que necesites.
+Usa **un archivo por vez**. Si la sesión puede leer archivos por programa, adjunta el [MD completo](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.0.0/VIDGEMSKILL.md). Si procesa el contenido como texto, empieza por [vista de lectura histórica](https://github.com/TecMarcX/VIDGEMSKILL/blob/v1.0.0/assets/LECTURA.txt). Esa vista ocupa **1.258.202 bytes**, conserva las instrucciones y el código y referencia los 65 recursos por nombre, tamaño y huella. Adjunta desde el ZIP los que necesites.
 
 Una estimación local con SentencePiece y el vocabulario Gemma 3 usado por el tokenizador local de Gemini 2.5 dio aproximadamente **340.000 tokens** para la vista de lectura y **2,99 millones** si se interpreta el MD entero como texto, incluidos los recursos codificados. El conteo del servicio puede variar. Hay sesiones que tampoco admitirán la vista. En ese caso utiliza las secciones correspondientes al encargo y aclara qué quedó pendiente de lectura.
 

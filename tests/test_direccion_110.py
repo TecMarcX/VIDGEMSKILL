@@ -19,7 +19,7 @@ from montaje import (auditar_vg, cierre_de_timing_vg, continuidad_de_planos_vg,
 
 class Direccion(unittest.TestCase):
     def test_repertorio_y_ordenes(self):
-        vista = (ASSETS / "LECTURA.txt").read_text(encoding="utf-8")
+        vista = (ROOT / "VIDGEMSKILL.md").read_text(encoding="utf-8")
         acciones = re.findall(r"^\| (AC\d\d) · ([^|]+)\|", vista, re.M)
         self.assertEqual([a for a, _ in acciones], [f"AC{i:02}" for i in range(1, 97)])
         self.assertTrue(all(re.search(r"\bR\d\d\b", v) for _, v in acciones))
@@ -40,7 +40,7 @@ class Direccion(unittest.TestCase):
             for n in (9_999_999, 10_000_000, 10_000_001):
                 extra = n-len(original)
                 previo = cuerpo + b"\n"*extra
-                sello = b"<!-- VG_FIN_SKILL 1.1.2 SHA256 " + sha256(previo).hexdigest().encode() + b" -->\n"
+                sello = b"<!-- VG_FIN_SKILL 1.1.3 SHA256 " + sha256(previo).hexdigest().encode() + b" -->\n"
                 archivo.write_bytes(previo+sello)
                 self.assertEqual(archivo.stat().st_size, n)
                 if n <= 10_000_000:

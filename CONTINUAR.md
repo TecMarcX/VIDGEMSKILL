@@ -1,6 +1,6 @@
-# Para la siguiente IA · VIDGEMSKILL 1.1.2
+# Para la siguiente IA · VIDGEMSKILL 1.1.3
 
-Trabaja desde la última versión de `main` de TecMarcX/VIDGEMSKILL. Compara las huellas de la guía, el ZIP, el APK y el EXE con el lanzamiento correspondiente. La guía 1.1.2 es independiente de los instaladores. Android 1.1.1 y Windows 1.1.0 conservan el MD de fábrica 1.1.0. Revisa la guía actual junto con su lectura e índice de la misma versión. El código de las aplicaciones y los materiales de firma son privados. No publiques claves. Revisa [las pruebas](QA-RIGS.md).
+Trabaja desde la última versión de `main`. Comprueba el sello de `VIDGEMSKILL.md`, su índice y las huellas de los binarios publicados. La lectura y los recursos están en el Markdown. Verifica la descarga completa y el límite de 10.000.000 de bytes. Revisa [las pruebas](QA-RIGS.md).
 
 ## Prueba de timing
 
@@ -17,6 +17,6 @@ Ejecuta `python3 -B tests/test_timing_112.py` y `node tests/actuar.mjs` en el re
 
 ## Mantenimiento
 
-La fuente distribuida es `VIDGEMSKILL.md`. Conserva UTF-8, LF, el máximo de 10.000.000 de bytes y los 67 recursos. Evita editar manualmente los bloques de datos. Si cambia código compartido, sincroniza los módulos externos e internos. Calcula el SHA-256 del cuerpo anterior a `VG_FIN_SKILL` y verifica el sello. Ejecuta `python3 -B assets/abrir.py VIDGEMSKILL.md salida-nueva`. Compara y actualiza la lectura, el índice y el ZIP. Renueva las sumas de comprobación después de todos los cambios.
+La fuente distribuida es `VIDGEMSKILL.md`. Conserva UTF-8, LF, el máximo de 10.000.000 de bytes y los 67 recursos. Evita editar manualmente los bloques de datos. Si cambia código compartido, sincroniza los módulos externos e internos. Calcula el SHA-256 del cuerpo anterior a `VG_FIN_SKILL` y verifica el sello. Ejecuta `python3 -B assets/abrir.py VIDGEMSKILL.md salida-nueva`. Actualiza el índice y el ZIP. Renueva las sumas de comprobación después de todos los cambios.
 
 Repite los comandos de [QA](QA-RIGS.md) desde el repositorio actualizado. Usa `python3 -B tests/empaquetar.py` para regenerar el ZIP y las sumas con los nuevos archivos ya registrados en Git. Mantén las pruebas de calibración separadas de la publicación. Conserva el historial de las versiones anteriores y comprueba cada descarga.

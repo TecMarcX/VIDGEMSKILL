@@ -4,7 +4,7 @@
 
 La aplicación portátil está escrita en Rust. Necesitas Windows 10 u 11 de 64 bits, un controlador gráfico con OpenGL y un navegador actualizado. Puedes abrirla con tu usuario habitual. El manifiesto usa `asInvoker` y la aplicación no solicita elevación de administrador.
 
-El EXE integra VIDGEMSKILL 1.1.2 y acepta guías de hasta **10.000.000 de bytes**, incluido el sello. Usa el único archivo VIDGEMSKILL.md para el chat.
+El EXE incluye VIDGEMSKILL 1.1.2 de fábrica y obtiene la guía vigente desde GitHub. Actualiza únicamente `VIDGEMSKILL.md` y valida el sello con un límite de **10.000.000 de bytes**.
 
 ## Primera apertura o cambio de versión
 

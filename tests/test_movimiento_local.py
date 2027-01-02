@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "assets"))
 from montaje import auditar_vg, leer_json_vg, ventanas_vg
 
-GUÍA = (ROOT / "assets/LECTURA.txt").read_text(encoding="utf-8")
+GUÍA = (ROOT / "VIDGEMSKILL.md").read_text(encoding="utf-8")
 NOMBRES = {
     "cuadro_global", "verifica_deriva", "verifica_revelaciones", "verifica_ancla",
     "verifica_timing_inmediato", "cruza_mov_dva", "verifica_dva", "verifica_movimiento_grafico",

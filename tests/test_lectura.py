@@ -4,11 +4,16 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-MD = (ROOT / "VIDGEMSKILL.md").read_bytes()
-VISTA = (ROOT / "assets" / "LECTURA.txt").read_text(encoding="utf-8")
+sys.path.insert(0, str(ROOT / "assets"))
+from abrir import abrir_vg
+
+GUIA = ROOT / "VIDGEMSKILL.md"
+MD = GUIA.read_bytes()
+VISTA = abrir_vg(GUIA)[0].decode("utf-8")
 INDICE = json.loads((ROOT / "assets" / "indice.json").read_bytes())
 
 class Lectura(unittest.TestCase):
@@ -21,14 +26,14 @@ class Lectura(unittest.TestCase):
         self.assertEqual({k: anclas[k] for k in enlaces if anclas[k] != 1}, {})
 
     def test_orden_y_cierre(self):
-        partes = ["# VIDGEMSKILL · ", "Una sola guía, un solo reloj.", "## L0 · ",
+        partes = ["# VIDGEMSKILL · ", "Un solo archivo, un solo reloj.", "## L0 · ",
                   "## Inicio directo y prioridad de Sculta", "## Mesa de trabajo para el montaje",
                   "### Lector de recursos", "## Datos de los recursos del taller",
                   "## Fin de la lectura operativa", "Vuelve al último mensaje del usuario."]
         sitios = [VISTA.index(p) for p in partes]
         self.assertEqual(sorted(sitios), sitios)
         sha = hashlib.sha256(MD).hexdigest()
-        self.assertTrue(VISTA.endswith(f"<!-- VG_LECTURA 1.1.2 ORIGINAL {sha} ACTIVOS 67 -->\n"))
+        self.assertTrue(VISTA.endswith(f"<!-- VG_LECTURA 1.1.3 ORIGINAL {sha} ACTIVOS 67 -->\n"))
 
     def test_el_texto_conserva_todo_el_contenido_operativo(self):
         pos = 0

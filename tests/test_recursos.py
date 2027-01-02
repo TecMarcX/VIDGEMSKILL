@@ -23,7 +23,7 @@ class Recursos(unittest.TestCase):
         self.assertEqual(self.indice["bytes"], self.original.stat().st_size)
         self.assertTrue(5_000_000 < self.indice["bytes"] <= 10_000_000)
         self.assertEqual(len(self.datos), 67)
-        self.assertEqual(self.texto, (ASSETS / "LECTURA.txt").read_bytes())
+        self.assertFalse((ASSETS / "LECTURA.txt").exists())
         self.assertEqual(self.texto.count(b"\nVG_EXTERNO "), len(self.datos))
         self.assertEqual(self.indice, json.loads((ASSETS / "indice.json").read_bytes()))
         for nombre, datos in self.datos.items():
@@ -33,21 +33,21 @@ class Recursos(unittest.TestCase):
             self.assertIn((ASSETS / modulo).read_bytes().strip(), self.texto)
         self.assertNotIn(b"\nVG_DATA_1 ", self.texto)
         self.assertNotIn(b"\nVG_GLTF_1 ", self.texto)
-        self.assertIn(b"VG_LECTURA 1.1.2 ORIGINAL " + self.indice["sha256"].encode(), self.texto)
+        self.assertIn(b"VG_LECTURA 1.1.3 ORIGINAL " + self.indice["sha256"].encode(), self.texto)
 
     def test_recuperacion_sin_sobrescribir(self):
         with TemporaryDirectory() as temp:
             salida = Path(temp) / "salida"
             volcar_vg(self.original, salida)
-            self.assertEqual((salida / "LECTURA.txt").read_bytes(), self.texto)
+            self.assertEqual({f.name for f in salida.iterdir()}, {"assets", "indice.json"})
             for k, v in self.datos.items():
                 self.assertEqual((salida / "assets" / k).read_bytes(), v)
             with self.assertRaises(FileExistsError):
                 volcar_vg(self.original, salida)
-            otra = Path(temp) / "vista"
-            volcar_vg(self.original, otra, solo_texto=True)
+            otra = Path(temp) / "indice"
+            volcar_vg(self.original, otra, solo_indice=True)
             self.assertFalse((otra / "assets").exists())
-            self.assertEqual((otra / "LECTURA.txt").read_bytes(), self.texto)
+            self.assertEqual({f.name for f in otra.iterdir()}, {"indice.json"})
 
     def test_truncado_y_corrupcion(self):
         original = self.original.read_bytes()
@@ -63,7 +63,7 @@ class Recursos(unittest.TestCase):
             cuerpo, cola = original.rsplit(b"<!-- VG_FIN_SKILL ", 1)
             modificado = cuerpo.replace(b"VG_DATA_1 modelos/Vera.glb ", b"VG_DATA_1 ../Vera.glb ", 1)
             self.assertNotEqual(cuerpo, modificado)
-            muestra.write_bytes(modificado + b"<!-- VG_FIN_SKILL 1.1.2 SHA256 " +
+            muestra.write_bytes(modificado + b"<!-- VG_FIN_SKILL 1.1.3 SHA256 " +
                                 huella(modificado).encode() + b" -->\n")
             with self.assertRaises(ValueError):
                 abrir_vg(muestra)

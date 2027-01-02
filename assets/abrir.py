@@ -7,7 +7,7 @@ import json
 import re
 import zlib
 
-VERSION_VG = "1.1.2"
+VERSION_VG = "1.1.3"
 CIERRE_VG = re.compile(rb"<!-- VG_FIN_SKILL ([0-9]+\.[0-9]+\.[0-9]+) SHA256 ([a-f0-9]{64}) -->\n\Z")
 NOMBRE_VG = rb"(?:[a-z][a-z0-9_-]*/)?[a-zA-Z0-9_-]+\.(?:glb|sculta|png|wav|json|py|mjs)"
 BLOQUE_VG = re.compile(rb"^(VG_GLTF_1|VG_DATA_1) (" + NOMBRE_VG +
@@ -21,7 +21,7 @@ def abrir_vg(ruta):
         raise ValueError("Tamaño del original fuera de intervalo")
     b = ruta.read_bytes()
     sello = CIERRE_VG.search(b)
-    if not sello or sello[1].decode() not in {VERSION_VG,"1.1.0","1.0.2","1.0.1","1.0.0"} or huella(b[:sello.start()]) != sello[2].decode():
+    if not sello or sello[1].decode() not in {VERSION_VG,"1.1.2","1.1.0","1.0.2","1.0.1","1.0.0"} or huella(b[:sello.start()]) != sello[2].decode():
         raise ValueError("Sello incompleto o contenido distinto. Recupera el MD original en UTF-8 con LF.")
     if not b.startswith(b"---\nname: vidgemskill\n") or b.count(b"<!-- VIDGEMSKILL " + sello[1] + b" -->") != 1:
         raise ValueError("Cabecera inválida")
@@ -53,13 +53,12 @@ def abrir_vg(ruta):
     return lectura, activos, dict(archivo=ruta.name,sha256=huella(b),bytes=len(b),
                                    sha256_lectura=huella(lectura),activos=indice)
 
-def volcar_vg(ruta,destino,solo_texto=False):
-    lectura, activos, indice = abrir_vg(ruta)
+def volcar_vg(ruta,destino,solo_indice=False):
+    _, activos, indice = abrir_vg(ruta)
     raiz = Path(destino)
     raiz.mkdir(parents=True,exist_ok=False)
-    (raiz/"LECTURA.txt").write_bytes(lectura)
     (raiz/"indice.json").write_text(json.dumps(indice,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    if not solo_texto:
+    if not solo_indice:
         for nombre,dato in activos.items():
             p=raiz/"assets"/nombre
             p.parent.mkdir(parents=True,exist_ok=True)
@@ -71,7 +70,7 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("documento",type=Path)
     cli.add_argument("destino",type=Path)
-    cli.add_argument("--solo-texto",action="store_true")
+    cli.add_argument("--solo-indice",action="store_true")
     args=cli.parse_args()
-    r=volcar_vg(args.documento,args.destino,args.solo_texto)
+    r=volcar_vg(args.documento,args.destino,args.solo_indice)
     print(r["bytes"],"bytes del original.",len(r["activos"]),"recursos verificados.",r["sha256"])

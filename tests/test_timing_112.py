@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "assets"))
 from montaje import auditar_vg, cierre_de_timing_vg, ventanas_vg
 
-TEXTO = (ROOT / "assets/LECTURA.txt").read_text(encoding="utf-8")
+TEXTO = (ROOT / "VIDGEMSKILL.md").read_text(encoding="utf-8")
 BLOQUES = re.findall(r"^```python\n(.*?)^```$", TEXTO, re.S | re.M)
 A_PROBAR = {"verifica_timing_final_pts", "verifica_timing_inmediato", "primer_cuadro_permitido",
             "posa_gesto", "cuadro_global", "verifica_deriva", "verifica_revelaciones"}
@@ -207,8 +207,10 @@ class Timing(unittest.TestCase):
         cabecera = TEXTO.split("**Punto de partida.**", 1)[0]
         self.assertIn("Cuadro de obligaciones y timing", cabecera)
         self.assertIn("primer fotograma disponible", cabecera)
-        for caso in ("Al nombrar", "Al oír el verbo", "Al producirse el efecto",
-                     "Solo para súper énfasis", "Antes de entregar", "PENDIENTE"):
+        for caso in ("`PTS[j] ≥ tA`", "`PTS[j] ≥ tM`",
+                     "primer cuadro legible observado debe ser exactamente `j`",
+                     "un gesto neutro de súper énfasis", "Un solo cuadro temprano o tarde",
+                     "cinco pases sobre el mismo nuevo hash", "PENDIENTE"):
             self.assertIn(caso, cabecera)
         for obsoleto in ("PASS temporal si fin>12", "V=321 ó 322", "assert validate_event(10, 11, 12"):
             self.assertNotIn(obsoleto, TEXTO)
