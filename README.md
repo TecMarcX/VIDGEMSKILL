@@ -8,12 +8,12 @@
 | --- | --- |
 | [**VIDGEMSKILL.md**](VIDGEMSKILL.md) | El archivo completo de **7.497.417 bytes**. Incluye instrucciones, código, ejemplos y 67 recursos que pueden extraerse sin conexión. |
 | [**Android 1.1.1**](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.1/VIDGEM-PRO-1.1.1.apk) | APK firmado para Android 10 o posterior. Guarda el MD y la lectura juntos en `Descargas/VIDGEMSKILL`. |
-| [**Windows 1.1.0 x64**](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.1/VIDGEM-PRO-1.1.0-Windows-x64.exe) | Aplicación portátil en Rust para Windows 10 y 11. Arrastra el archivo al chat de tu perfil. |
+| [**Windows 1.1.2 x64**](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.2/VIDGEM-PRO-1.1.2-Windows-x64.exe) | Aplicación portátil en Rust para Windows 10 y 11. Arrastra el archivo al chat de tu perfil. |
 | [**Paquete de recursos**](assets/VIDGEMSKILL-v1.1.2-Activos.zip) | El mismo MD, la vista de lectura, los modelos, las texturas, los efectos de sonido, las fuentes del taller y las utilidades. |
 
 Los cuatro archivos son gratuitos. La skill se puede usar sin instalar las aplicaciones. Gemini y los demás servicios externos tienen sus propias condiciones, límites y posibles costes.
 
-**Si falla «Actualizar MD» en Android 1.1.0, instala la 1.1.1 encima de la anterior.** Abre la app y vuelve a tocar **Actualizar MD**. Android 1.1.1 y Windows 1.1.0 incluyen de fábrica la guía 1.1.0. La guía 1.1.2 se distribuye por separado. Ambos lectores admiten hasta **10.000.000 de bytes**. Si usas la beta 1.0.0, actualiza la aplicación primero porque su lector admite hasta 5 MB.
+**Si falla «Actualizar MD» en Android 1.1.0, instala la 1.1.1 encima de la anterior.** Abre la app y vuelve a tocar **Actualizar MD**. Android 1.1.1 incluye de fábrica la guía 1.1.0. Windows 1.1.2 integra la guía 1.1.2 y entrega un solo Markdown. Ambos lectores admiten hasta **10.000.000 de bytes**. Si usas la beta 1.0.0, actualiza la aplicación primero porque su lector admite hasta 5 MB.
 
 ## Cómo funciona la dirección de animación
 

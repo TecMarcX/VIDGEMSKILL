@@ -13,7 +13,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 GUIA = ROOT / "VIDGEMSKILL.md"
-EXE = ROOT / "VIDGEM-PRO-1.1.0-Windows-x64.exe"
+EXE = ROOT / "VIDGEM-PRO-1.1.2-Windows-x64.exe"
 DATOS = ROOT / "assets"
 ZIP = DATOS / "VIDGEMSKILL-v1.1.2-Activos.zip"
 FIRMA = "0e3cb0ed109d9e446e0a238de16d454b6509d6115fb7e38f3b2e728df4da9d8f"
@@ -79,7 +79,7 @@ class Publicacion(unittest.TestCase):
     def test_windows(self):
         m = json.loads((ROOT / "vidgem-windows.json").read_bytes())
         self.assertEqual(list(ROOT.glob("*.exe")), [EXE])
-        self.assertEqual(m["version"], "1.1.0")
+        self.assertEqual(m["version"], "1.1.2")
         b = EXE.read_bytes()
         self.assertEqual(m["size"], len(b))
         self.assertEqual(m["sha256"], sha(b))
@@ -89,14 +89,10 @@ class Publicacion(unittest.TestCase):
         self.assertEqual(struct.unpack_from("<H", b, pe+24+68)[0], 2)
         self.assertGreater(b.find(b'level="asInvoker"'), 0)
         self.assertEqual(b.find(b'requireAdministrator'), -1)
-        # La referencia exacta del EXE firmado es la misma guía de fábrica que trae el APK.
-        with zipfile.ZipFile(ROOT / "VIDGEM-PRO-1.1.1.apk") as apk:
-            original = apk.read("assets/VIDGEMSKILL.md")
-        self.assertEqual(sha(original), "afd2b90c49fba3898fefb200ad3cb196dfb5b1d64582cb7d42a7fb93cb882d3f")
-        self.assertEqual(b.count(original), 1)
+        guia = GUIA.read_bytes()
+        self.assertEqual(b.count(guia), 1)
+        self.assertNotIn(b"LECTURA.txt", b.replace(guia, b"", 1))
         self.assertIn(struct.pack("<I", 10_000_000), b)
-        self.assertIn(struct.pack("<I", 10_000_000 - 1024), b)
-        self.assertGreater(b.find(original), 0)
         self.assertGreater(b.find(EXE.name.encode("utf-16le")), 0)
         self.assertGreaterEqual(len(base64.b64decode(m["signature"], validate=True)), 256)
 
