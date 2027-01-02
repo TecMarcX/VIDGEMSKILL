@@ -10,27 +10,23 @@ env:
   GUIDE_SHA256: 6389d017a55191a83d9e283db617f64607f3e6ca84e436992648958c60ae1898
 
 jobs:
-  android:
-    if: github.repository == 'TecMarcX/VIDGEMSKILL'
-    runs-on: ubuntu-latest
-    timeout-minutes: 16
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
-      - name: Verificar la actualización desde una instalación que ya tiene el MD anterior
-        run: bash .release/verificar-113.sh
-
   publicar:
-    needs: android
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Confirmar la prueba de actualización del mismo commit y APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/TecMarcX/VIDGEMSKILL/actions/runs/53334797558 --jq .head_sha)" = ef55b5441c8c9a819110cca0b77c71fce6f929b7
+          test "$(gh api repos/TecMarcX/VIDGEMSKILL/actions/jobs/165173424452 --jq .conclusion)" = success
+          printf '%s  %s\n' "$APK_SHA256" "$APK" "$GUIDE_SHA256" VIDGEMSKILL.md | sha256sum -c
       - name: Publicar el Markdown único, el APK, el EXE y las sumas
         env:
           GH_TOKEN: ${{ github.token }}

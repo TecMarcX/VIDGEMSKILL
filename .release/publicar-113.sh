@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -Eeuo pipefail
+fase=validacion
+trap 'rc=$?; printf "::error::Falló %s en la línea %s (código %s).\n" "$fase" "$LINENO" "$rc"' ERR
 repo=TecMarcX/VIDGEMSKILL
 tag=v1.1.3
 out=$(mktemp -d)
@@ -28,22 +30,25 @@ cat > notas.md <<'MARKDOWN'
 El cuadro de timing obliga a medir la señal audible en el MP4 y a mostrar el cambio reconocible en el primer PTS compatible con el maestro. Un cuadro temprano o tarde bloquea la entrega. La compuerta final aplica los cinco pases al mismo MP4.
 MARKDOWN
 
-if ! gh release view "$tag" --repo "$repo" --json tagName >/dev/null 2>&1; then
-  gh release create "$tag" --verify-tag --draft --title 'VIDGEMSKILL 1.1.3 · Archivo único y timing estricto' --notes-file notas.md --repo "$repo"
-fi
-# La API se consulta por ID porque el borrador puede estar oculto mientras se suben sus archivos.
-release_id="$(gh api "repos/$repo/releases" --paginate --jq ".[] | select(.tag_name == \"$tag\") | .id")"
-test -n "$release_id"
-release="repos/$repo/releases/$release_id"
+fase=verificar-borrador
+release="repos/$repo/releases/507902763"
+test "$(gh api "$release" --jq .tag_name)" = "$tag"
+test "$(gh api "repos/$repo/git/ref/tags/$tag" --jq .object.sha)" = ee7afd2e2f0812df2f601fe8db002bceddf64779
+fase=adjuntar
 for name in VIDGEMSKILL.md VIDGEM-PRO-1.1.2-Windows-x64.exe "$apk_name" VIDGEMSKILL-v1.1.3-Activos.zip SHA256SUMS.txt; do
   expected="sha256:$(sha256sum "$name" | cut -d' ' -f1)"
   actual="$(gh api "$release" --jq ".assets[] | select(.name == \"$name\") | .digest")"
   if [[ -z "$actual" ]]; then
-    gh release upload "$tag" "$name" --repo "$repo"
+    curl --fail-with-body --silent --show-error --max-time 120 \
+      --header "Authorization: Bearer $GH_TOKEN" --header 'Content-Type: application/octet-stream' \
+      --data-binary "@$name" "https://uploads.github.com/repos/$repo/releases/507902763/assets?name=$name" \
+      --output "respuesta-$name.json"
   fi
   test "$(gh api "$release" --jq ".assets[] | select(.name == \"$name\") | .digest")" = "$expected"
 done
-gh release edit "$tag" --draft=false --latest --repo "$repo"
+fase=publicar-borrador
+gh api --method PATCH "$release" --field draft=false --raw-field make_latest=true --field body=@notas.md --jq .html_url
+fase=retirar-lectura-anterior
 
 # Retira también el adjunto de lectura que quedó en la publicación anterior.
 old=507710820
