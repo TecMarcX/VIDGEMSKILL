@@ -1,0 +1,37 @@
+name: Verificar y publicar VIDGEMSKILL 1.1.3
+on:
+  push:
+    branches: [release/vidgemskill-113]
+permissions:
+  contents: read
+env:
+  APK: .release/VIDGEM-PRO-1.1.3-Unificado.apk
+  APK_SHA256: 9ae2061fda01e97989ad59035acaa632d53235c2334311315e24774df61644fb
+  GUIDE_SHA256: 6389d017a55191a83d9e283db617f64607f3e6ca84e436992648958c60ae1898
+
+jobs:
+  android:
+    if: github.repository == 'TecMarcX/VIDGEMSKILL'
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verificar la actualización desde una instalación que ya tiene el MD anterior
+        run: bash .release/verificar-113.sh
+
+  publicar:
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Publicar el Markdown único, el APK, el EXE y las sumas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .release/publicar-113.sh
