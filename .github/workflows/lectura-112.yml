@@ -1,0 +1,76 @@
+name: Adjuntar lectura y sumas de VIDGEMSKILL 1.1.2
+on:
+  push:
+    branches: [release/lectura-sha-112]
+
+permissions:
+  contents: write
+
+jobs:
+  adjuntar:
+    if: github.repository == 'TecMarcX/VIDGEMSKILL'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 1d6d783c001176012421a524d4b118929ef11c78
+          persist-credentials: false
+
+      - name: Verificar los archivos de la versión
+        run: |
+          set -euo pipefail
+          sha256sum --check --quiet assets/SHA256SUMS.txt
+          mkdir "$RUNNER_TEMP/vidgem-release"
+          cp VIDGEMSKILL.md VIDGEM-PRO-1.1.2-Windows-x64.exe \
+            assets/LECTURA.txt assets/VIDGEMSKILL-v1.1.2-Activos.zip \
+            "$RUNNER_TEMP/vidgem-release/"
+          cd "$RUNNER_TEMP/vidgem-release"
+          sha256sum VIDGEMSKILL.md LECTURA.txt VIDGEM-PRO-1.1.2-Windows-x64.exe \
+            VIDGEMSKILL-v1.1.2-Activos.zip > SHA256SUMS.txt
+
+      - name: Adjuntar lectura y sumas y actualizar la publicación
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo=TecMarcX/VIDGEMSKILL
+          release="repos/$repo/releases/507710820"
+          cd "$RUNNER_TEMP/vidgem-release"
+          test "$(gh api "$release" --jq '.tag_name == "v1.1.2" and (.draft | not)')" = true
+
+          digest() {
+            gh api "$release" --jq ".assets[] | select(.name == \"$1\") | .digest"
+          }
+
+          for file in VIDGEMSKILL.md VIDGEM-PRO-1.1.2-Windows-x64.exe VIDGEMSKILL-v1.1.2-Activos.zip; do
+            test "$(digest "$file")" = "sha256:$(sha256sum "$file" | cut -d' ' -f1)"
+          done
+
+          for file in LECTURA.txt SHA256SUMS.txt; do
+            expected="sha256:$(sha256sum "$file" | cut -d' ' -f1)"
+            actual="$(digest "$file")"
+            if [[ -z "$actual" ]]; then
+              gh release upload v1.1.2 "$file" --repo "$repo"
+            fi
+            test "$(digest "$file")" = "$expected"
+          done
+
+          cat > notas.md <<'MARKDOWN'
+          ## Descargas
+
+          | Archivo | Contenido |
+          | --- | --- |
+          | [VIDGEMSKILL.md](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.2/VIDGEMSKILL.md) | Guía 1.1.2 con los 67 recursos integrados. Adjunta este Markdown para usar la skill. |
+          | [LECTURA.txt](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.2/LECTURA.txt) | Vista de lectura de la guía 1.1.2 sin los bloques binarios. |
+          | [VIDGEM PRO para Windows · EXE 1.1.2](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.2/VIDGEM-PRO-1.1.2-Windows-x64.exe) | Aplicación portátil para Windows 10 y 11 de 64 bits. |
+          | [Paquete de recursos](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.2/VIDGEMSKILL-v1.1.2-Activos.zip) | Guía, vista de lectura, modelos, texturas y efectos de sonido. |
+          | [SHA256SUMS.txt](https://github.com/TecMarcX/VIDGEMSKILL/releases/download/v1.1.2/SHA256SUMS.txt) | Sumas SHA-256 de las cuatro descargas. |
+
+          ## Timing de voz y animación
+
+          El cuadro de obligaciones abre la guía. Cada cambio debe reconocerse en el primer fotograma disponible al oír su señal. Los controles de montaje bloquean un cuadro de retraso añadido y verifican los tiempos del MP4.
+
+          Pasaron 126 pruebas de Python. En dos clips de calibración, los controles rechazaron tres acciones que llegaban un cuadro tarde.
+          MARKDOWN
+          gh api --method PATCH "$release" --field body=@notas.md --jq .html_url
